@@ -1,0 +1,360 @@
+{
+  "app": "COLORPOPMART — AI BUSINESS FACTORY",
+  "storeDomain": "fkg1bk-1s.myshopify.com",
+  "metaobjectGid": "gid://shopify/Metaobject/696680743100",
+  "updatedAt": "2026-12-10T12:54:52.406Z",
+  "strategy": {
+    "catalogFocus": "Digital products first, physical goods second",
+    "bossAiAuthority": "Prepare everything; owner approves important actions",
+    "primaryObjective": "Build a complete AI-operated ecommerce business"
+  },
+  "endpoints": {
+    "shopifyUrl": "",
+    "shopifyVerified": false,
+    "shopifyStatus": "Unverified / Offline (no URL configured)",
+    "aiUrl": "",
+    "aiVerified": false,
+    "aiStatus": "Unverified / Offline (no URL configured)",
+    "supabaseUrl": "",
+    "supabaseVerified": false,
+    "supabaseStatus": "Unverified / Offline (no URL configured)"
+  },
+  "verifiedTelemetry": {
+    "hasVerifiedStoreSync": false,
+    "ordersCount": null,
+    "grossRevenue": null,
+    "lastSyncAt": ""
+  },
+  "agents": [
+    {
+      "id": "AGT-01",
+      "name": "Product Scout",
+      "stage": 1,
+      "stageLabel": "Stage 1 — Research Opportunity",
+      "status": "Working on Job",
+      "activeJob": "[ESTIMATED/DRAFT] Research",
+      "verifiedCompletedJobs": 0,
+      "history": [
+        {
+          "at": "2026-12-10T12:44:34.886Z",
+          "note": "Ready in Stage 1 (Research Opportunity)"
+        },
+        {
+          "at": "2026-12-10T12:45:03.819Z",
+          "note": "Assigned JOB-77467 (Working on Job) in Stage 1: \"Research\""
+        }
+      ]
+    },
+    {
+      "id": "AGT-02",
+      "name": "Trend Hunter",
+      "stage": 1,
+      "stageLabel": "Stage 1 — Research Opportunity",
+      "status": "Idle",
+      "activeJob": "None assigned",
+      "verifiedCompletedJobs": 0,
+      "history": [
+        {
+          "at": "2026-12-10T12:44:34.886Z",
+          "note": "Ready in Stage 1 (Research Opportunity)"
+        }
+      ]
+    },
+    {
+      "id": "AGT-03",
+      "name": "Product Architect",
+      "stage": 2,
+      "stageLabel": "Stage 2 — Plan Product Specs",
+      "status": "Idle",
+      "activeJob": "None assigned",
+      "verifiedCompletedJobs": 0,
+      "history": [
+        {
+          "at": "2026-12-10T12:44:34.886Z",
+          "note": "Ready in Stage 2 (Plan Product Specs)"
+        }
+      ]
+    },
+    {
+      "id": "AGT-04",
+      "name": "Product Designer",
+      "stage": 3,
+      "stageLabel": "Stage 3 — Manufacture Assets",
+      "status": "Idle",
+      "activeJob": "None assigned",
+      "verifiedCompletedJobs": 0,
+      "history": [
+        {
+          "at": "2026-12-10T12:44:34.886Z",
+          "note": "Ready in Stage 3 (Manufacture Assets)"
+        }
+      ]
+    },
+    {
+      "id": "AGT-05",
+      "name": "Content Creator",
+      "stage": 3,
+      "stageLabel": "Stage 3 — Manufacture Assets",
+      "status": "Idle",
+      "activeJob": "None assigned",
+      "verifiedCompletedJobs": 0,
+      "history": [
+        {
+          "at": "2026-12-10T12:44:34.886Z",
+          "note": "Ready in Stage 3 (Manufacture Assets)"
+        }
+      ]
+    },
+    {
+      "id": "AGT-06",
+      "name": "Quality Inspector",
+      "stage": 4,
+      "stageLabel": "Stage 4 — Inspect Quality",
+      "status": "Idle",
+      "activeJob": "None assigned",
+      "verifiedCompletedJobs": 0,
+      "history": [
+        {
+          "at": "2026-12-10T12:44:34.886Z",
+          "note": "Ready in Stage 4 (Inspect Quality)"
+        }
+      ]
+    },
+    {
+      "id": "AGT-07",
+      "name": "Listing Specialist",
+      "stage": 5,
+      "stageLabel": "Stage 5 — Stage Shopify Listing",
+      "status": "Idle",
+      "activeJob": "None assigned",
+      "verifiedCompletedJobs": 0,
+      "history": [
+        {
+          "at": "2026-12-10T12:44:34.886Z",
+          "note": "Ready in Stage 5 (Stage Shopify Listing)"
+        }
+      ]
+    },
+    {
+      "id": "AGT-08",
+      "name": "SEO Specialist",
+      "stage": 5,
+      "stageLabel": "Stage 5 — Stage Shopify Listing",
+      "status": "Idle",
+      "activeJob": "None assigned",
+      "verifiedCompletedJobs": 0,
+      "history": [
+        {
+          "at": "2026-12-10T12:44:34.886Z",
+          "note": "Ready in Stage 5 (Stage Shopify Listing)"
+        }
+      ]
+    },
+    {
+      "id": "AGT-09",
+      "name": "Airlock Gatekeeper",
+      "stage": 6,
+      "stageLabel": "Stage 6 — Clear Approval Airlock",
+      "status": "Idle",
+      "activeJob": "None assigned",
+      "verifiedCompletedJobs": 0,
+      "history": [
+        {
+          "at": "2026-12-10T12:44:34.886Z",
+          "note": "Ready in Stage 6 (Clear Approval Airlock)"
+        }
+      ]
+    },
+    {
+      "id": "AGT-10",
+      "name": "Marketing Director",
+      "stage": 7,
+      "stageLabel": "Stage 7 — Launch & Market",
+      "status": "Idle",
+      "activeJob": "None assigned",
+      "verifiedCompletedJobs": 0,
+      "history": [
+        {
+          "at": "2026-12-10T12:44:34.886Z",
+          "note": "Ready in Stage 7 (Launch & Market)"
+        }
+      ]
+    },
+    {
+      "id": "AGT-11",
+      "name": "Sales Analyst",
+      "stage": 8,
+      "stageLabel": "Stage 8 — Measure Verified Profit",
+      "status": "Idle",
+      "activeJob": "None assigned",
+      "verifiedCompletedJobs": 0,
+      "history": [
+        {
+          "at": "2026-12-10T12:44:34.886Z",
+          "note": "Ready in Stage 8 (Measure Verified Profit)"
+        }
+      ]
+    },
+    {
+      "id": "AGT-12",
+      "name": "Finance Controller",
+      "stage": 8,
+      "stageLabel": "Stage 8 — Measure Verified Profit",
+      "status": "Idle",
+      "activeJob": "None assigned",
+      "verifiedCompletedJobs": 0,
+      "history": [
+        {
+          "at": "2026-12-10T12:44:34.886Z",
+          "note": "Ready in Stage 8 (Measure Verified Profit)"
+        }
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "JOB-77467",
+      "title": "[ESTIMATED/DRAFT] Research",
+      "rawObjective": "Research",
+      "agentId": "AGT-01",
+      "agentName": "Product Scout",
+      "stage": 1,
+      "stageName": "Research Opportunity",
+      "priority": "HIGH",
+      "status": "Working on Job",
+      "gated": false,
+      "gateReason": "Prepared as [ESTIMATED/DRAFT] work",
+      "createdAt": "2026-12-10T12:45:03.819Z"
+    }
+  ],
+  "approvals": [
+    {
+      "id": "APR-756060",
+      "linkedJobId": "",
+      "agentId": "AGT-09",
+      "stage": 6,
+      "title": "Publish initial ColorPopMart digital planner draft to fkg1bk-1s.myshopify.com",
+      "reason": "Live store publication requires Owner Approval",
+      "decision": "Pending",
+      "requestedAt": "2026-12-10T12:44:34.886Z",
+      "decidedAt": ""
+    }
+  ],
+  "stagedListings": [],
+  "campaigns": [],
+  "profitEntries": [],
+  "assetsLog": [],
+  "mission": {
+    "currentVerified": 0,
+    "targetVerified": 20,
+    "note": "0 verified milestones recorded. Only verified progress increments this bar."
+  },
+  "pipelineStages": [
+    {
+      "stage": 1,
+      "name": "Research Opportunity",
+      "short": "RESEARCH",
+      "icon": "🔍",
+      "summary": "Product Scout & Trend Hunter identify demand, keywords & gaps."
+    },
+    {
+      "stage": 2,
+      "name": "Plan Product Specs",
+      "short": "SPECS",
+      "icon": "📐",
+      "summary": "Product Architect defines format, variants, pricing assumptions & QA targets."
+    },
+    {
+      "stage": 3,
+      "name": "Manufacture Assets",
+      "short": "ASSETS",
+      "icon": "🎨",
+      "summary": "Product Designer & Content Creator produce [ESTIMATED/DRAFT] files & copy."
+    },
+    {
+      "stage": 4,
+      "name": "Inspect Quality",
+      "short": "QA CHECK",
+      "icon": "✅",
+      "summary": "Quality Inspector validates spelling, layout, trim/dimensions & usability."
+    },
+    {
+      "stage": 5,
+      "name": "Stage Shopify Listing",
+      "short": "DRAFT LISTING",
+      "icon": "🛍️",
+      "summary": "Listing & SEO Specialists stage DRAFT listings on fkg1bk-1s.myshopify.com."
+    },
+    {
+      "stage": 6,
+      "name": "Clear Approval Airlock",
+      "short": "AIRLOCK",
+      "icon": "🛡️",
+      "summary": "Owner approves or rejects live publication, paid spend, refunds & messages."
+    },
+    {
+      "stage": 7,
+      "name": "Launch & Market",
+      "short": "LAUNCH",
+      "icon": "📣",
+      "summary": "Marketing Director schedules approved campaigns, posts & launch calendars."
+    },
+    {
+      "stage": 8,
+      "name": "Measure Verified Profit",
+      "short": "PROFIT LEDGER",
+      "icon": "💰",
+      "summary": "Sales Analyst & Finance Controller reconcile verified store orders & costs."
+    }
+  ],
+  "machines": [
+    {
+      "id": "MCH-01",
+      "name": "Opportunity & Trend Harvester",
+      "stage": 1,
+      "role": "Collects keyword & niche research inputs for Stage 1 agents."
+    },
+    {
+      "id": "MCH-02",
+      "name": "Product Spec & Variant Architect",
+      "stage": 2,
+      "role": "Structures draft SKUs, dimensions, and pricing assumptions."
+    },
+    {
+      "id": "MCH-03",
+      "name": "Digital & Print Asset Fabricator",
+      "stage": 3,
+      "role": "Builds downloadable PDFs, ZIPs, PNGs, SVGs, sheets & scripts as drafts."
+    },
+    {
+      "id": "MCH-04",
+      "name": "Quality & Compliance Verifier",
+      "stage": 4,
+      "role": "Checks completeness, bleed/trim specs, and draft labels prior to staging."
+    },
+    {
+      "id": "MCH-05",
+      "name": "Shopify Draft Listing Stager",
+      "stage": 5,
+      "role": "Stages DRAFT product records for fkg1bk-1s.myshopify.com without publishing."
+    },
+    {
+      "id": "MCH-06",
+      "name": "Approval Airlock Gatekeeper",
+      "stage": 6,
+      "role": "Holds live store publishing, ad spend, refunds & external replies for owner sign-off."
+    },
+    {
+      "id": "MCH-07",
+      "name": "Campaign & Launch Orchestrator",
+      "stage": 7,
+      "role": "Organizes launch calendars & gated ad requests after owner approval."
+    },
+    {
+      "id": "MCH-08",
+      "name": "Verified Profit & Cost Reconciler",
+      "stage": 8,
+      "role": "Separates [VERIFIED] store/cost entries from [ESTIMATED/DRAFT] figures."
+    }
+  ]
+}
