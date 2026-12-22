@@ -1,0 +1,15 @@
+name = "NEXUS AI Super Admin"
+client_id = "SET_SHOPIFY_API_KEY"
+application_url = "https://SET_RENDER_APP_URL"
+embedded = true
+
+[access_scopes]
+scopes = "read_products,write_products,read_orders,read_inventory,write_inventory"
+
+[auth]
+redirect_urls = [
+  "https://SET_RENDER_APP_URL/auth/callback"
+]
+
+[webhooks]
+api_version = "2025-01"

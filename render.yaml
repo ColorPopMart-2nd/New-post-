@@ -1,0 +1,52 @@
+services:
+  - type: web
+    name: nexus-shopify-super-admin
+    runtime: node
+    plan: starter
+    region: ohio
+    buildCommand: npm ci && npm run typecheck
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nexus-postgres
+          property: connectionString
+      - key: SHOPIFY_API_KEY
+        sync: false
+      - key: SHOPIFY_API_SECRET
+        sync: false
+      - key: SHOPIFY_SCOPES
+        value: read_products,write_products,read_orders,read_inventory,write_inventory
+      - key: APP_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+  - type: worker
+    name: nexus-agent-worker
+    runtime: node
+    plan: starter
+    region: ohio
+    buildCommand: npm ci && npm run typecheck
+    startCommand: npm run worker
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nexus-postgres
+          property: connectionString
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+databases:
+  - name: nexus-postgres
+    plan: basic-256mb
+    region: ohio
+    databaseName: nexus
+    user: nexus

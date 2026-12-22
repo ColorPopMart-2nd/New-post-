@@ -1,27 +1,30 @@
-# ColorPopMart AI Business Factory HQ
+# NEXUS AI — Shopify Super Admin (Render edition)
 
-Room ID: `colorpopmart-ai-business-factory-hq`  
-Family: `custom`  
-Package status: **Function design draft — approval pending**
+Standalone replacement for the Floot build. This project is designed to run as an embedded Shopify app on Render.
 
-## Locked concept carried forward
-- 18 × 14 × 6 m headquarters
-- Central Boss AI hologram
-- 8 production machines
-- 12 agent stations
-- Product showroom and executive approval chamber
-- Five command zones: CEO Bridge, Minion Fleet, Product Design Lab, Growth, Revenue Operations
-- Bilateral architectural and circulation logic with distinct zone lighting/signage
+## Included
+- Shopify OAuth install flow and encrypted-in-transit token storage in Render Postgres.
+- Shopify session-token verification for embedded API requests.
+- Read-only Shopify overview (shop, recent products, recent orders).
+- Nine specialist departments created paused by default.
+- Approval and audit data model.
+- Separate Render worker process for durable background-job infrastructure.
+- Mobile-first dark command-center UI.
 
-## Safety and spending
-No Meshy submissions were made. The credit budget is deliberately set to zero pending a separate explicit spending decision. Prop images are not generated or approved. No paid service was invoked.
+## Important current limitations
+- The AI command endpoint is deliberately read-only and does not execute store mutations.
+- The worker is a safe foundation only; it does not yet execute business tasks.
+- Higgsfield is not connected by this code. Add an authorized Higgsfield API integration separately; do not paste credentials into source files.
+- Approval UI is intentionally disabled until each action type has a reviewed, tested executor.
+- The Shopify scopes are limited to products, orders and inventory. Add only scopes needed for a specific feature.
 
-## Gate status
-Function, Form, and Runtime are all pending. The package is not approved for asset generation, final composition, export, or publishing.
+## Deploy
+1. Create a private GitHub repository and upload this folder's contents.
+2. In Render, create a Blueprint from the repository using `render.yaml`.
+3. Review the Blueprint plan. Apply it only after reviewing the service and database costs.
+4. Set `SHOPIFY_API_KEY`, `SHOPIFY_API_SECRET`, `APP_URL`, and `OPENAI_API_KEY` in the Render service environment.
+5. Set `APP_URL` to the deployed Render URL, then update `shopify.app.toml` and the Shopify Partner app URL / redirect URL to match.
+6. Deploy and install the app from Shopify Admin.
 
-## Next required evidence
-1. Generate and inspect isolated prop reference images; record explicit approval for each.
-2. Create actual geometry and geometry-derived monochrome floor/ceiling plans and wall elevations.
-3. Create the labeled opening mask contact sheet and cutter JSON for the 3.2 m primary arrival.
-4. Review the design and record explicit human Function approval.
-5. Only after Function approval, consider Meshy. Verify official pricing at that time and require explicit spend authorization for every submission.
+## Secrets
+Never commit `.env`, Shopify API secrets, OpenAI keys, database credentials, or access tokens. Use Render Environment settings.
