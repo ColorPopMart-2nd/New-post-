@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <meta name="description" content="Neural Core — ColorPopMart business command center">
+  <title>Neural Core | ColorPopMart</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div><strong>NEURAL CORE</strong><small>COLORPOPMART</small></div>
+      </div>
+      <div class="system-state"><span class="pulse"></span> LOCAL WORKSPACE</div>
+      <nav id="navigation">
+        <button class="nav-item active" data-page="overview">◈ <span>Command Center</span></button>
+        <button class="nav-item" data-page="departments">⌘ <span>Departments</span></button>
+        <button class="nav-item" data-page="tasks">▤ <span>Task Queue</span><b id="task-count">0</b></button>
+        <button class="nav-item" data-page="approvals">◇ <span>Approval Queue</span><b id="approval-count">0</b></button>
+        <button class="nav-item" data-page="ledger">▥ <span>Revenue Ledger</span></button>
+        <button class="nav-item" data-page="settings">⚙ <span>System Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="owner-card"><span class="owner-dot"></span><div><strong>Owner Workspace</strong><small>External actions locked</small></div></div>
+        <small class="version">NEURAL CORE · V1.1</small>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button id="menu-toggle" class="mobile-menu" aria-label="Open navigation">☰</button>
+        <div><div class="eyebrow">COLORPOPMART / BUSINESS OPERATIONS</div><h1 id="page-title">Command Center</h1></div>
+        <div class="top-status"><span class="pulse"></span><span>SAFE MODE</span></div>
+      </header>
+      <div id="storage-warning" class="storage-warning" role="status" hidden>Browser storage is unavailable. Changes may not persist after you close this page.</div>
+      <section class="page active" id="page-overview">
+        <div class="hero-panel">
+          <div class="hero-copy">
+            <div class="eyebrow green">EXECUTIVE CONTROL SYSTEM</div>
+            <h2>Your business.<br><span>Your command.</span></h2>
+            <p>One workspace for planning, coordinating, reviewing, and tracking ColorPopMart operations.</p>
+            <button class="primary-btn" data-go="tasks">＋ Create a task</button>
+          </div>
+          <div class="core-visual" aria-label="Boss AI connected to seven business departments">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+            <div class="core"><small>BOSS AI</small><strong>CEO</strong><span>CONTROL HUB</span></div>
+            <span class="orbit-dept dept-sales">SALES</span><span class="orbit-dept dept-deals">DEALS</span>
+            <span class="orbit-dept dept-marketing">MARKETING</span><span class="orbit-dept dept-service">SERVICE</span>
+            <span class="orbit-dept dept-ops">OPERATIONS</span><span class="orbit-dept dept-office">BACK OFFICE</span>
+            <span class="orbit-dept dept-intel">INTELLIGENCE</span>
+          </div>
+        </div>
+        <div class="workflow-strip" aria-label="Business workflow">
+          <div class="workflow-step"><span>01</span><strong>DATA AUDIT</strong><small>Verify source data</small></div>
+          <i>→</i><div class="workflow-step"><span>02</span><strong>OPPORTUNITIES</strong><small>Identify next actions</small></div>
+          <i>→</i><div class="workflow-step"><span>03</span><strong>TASK QUEUE</strong><small>Assign and track work</small></div>
+          <i>→</i><div class="workflow-step"><span>04</span><strong>OWNER GATE</strong><small>Approve external actions</small></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">WORKSPACE STATUS</div><h2>Operations overview</h2></div><span class="tag">LOCAL DEVICE DATA</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Open tasks</span><strong id="stat-open">0</strong><small>Tasks in your queue</small></article>
+          <article class="stat-card"><span>Awaiting approval</span><strong id="stat-approval">0</strong><small>Owner review required</small></article>
+          <article class="stat-card"><span>Completed tasks</span><strong id="stat-complete">0</strong><small>Marked complete locally</small></article>
+          <article class="stat-card"><span>Verified revenue</span><strong>—</strong><small>No live financial source connected</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><div class="eyebrow">EXECUTIVE COORDINATION</div><h3>Boss AI</h3></div><span class="tag amber">PLANNING MODE</span></div>
+            <p class="muted">Boss AI is the planned coordinator for the seven departments. In this first version, it does not execute AI tasks or contact external services.</p>
+            <div class="capability-list"><div><span class="mini-icon">✓</span> Organize work by department</div><div><span class="mini-icon">✓</span> Track task status and priorities</div><div><span class="mini-icon">✓</span> Hold external actions for owner approval</div></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><div class="eyebrow">RECENT WORK</div><h3>Task activity</h3></div><button class="text-btn" data-go="tasks">View queue →</button></div>
+            <div id="recent-tasks" class="empty-state">No tasks yet. Create your first task to get started.</div>
+          </article>
+          <article class="panel integration-panel">
+            <div class="panel-heading"><div><div class="eyebrow">STORE CONNECTION</div><h3>Shopify · ColorPopMart</h3></div><span class="tag amber">NOT CONNECTED</span></div>
+            <p class="muted">This dashboard does not currently read your Shopify store. Product, order, inventory, and sales figures will remain blank until a secure Shopify app connection is configured.</p>
+            <div class="connection-line"><span class="connection-dot"></span><strong>Live store data unavailable in this app</strong></div>
+            <button class="text-btn" data-go="settings">View integration settings →</button>
+          </article>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">SEVEN OPERATING UNITS</div><h2>Department network</h2></div><button class="text-btn" data-go="departments">View all →</button></div>
+        <div class="department-grid" id="overview-departments"></div>
+      </section>
+      <section class="page" id="page-departments">
+        <div class="page-intro"><div class="eyebrow">WORKFORCE STRUCTURE</div><h2>Seven departments</h2><p>Organize work by business function. Department cards are planning workspaces, not autonomous agents.</p></div>
+        <div class="department-grid large" id="all-departments"></div>
+      </section>
+      <section class="page" id="page-tasks">
+        <div class="page-intro"><div class="eyebrow">WORK MANAGEMENT</div><h2>Task Queue</h2><p>Create and track work. Tasks are stored in this browser on this device.</p></div>
+        <form id="task-form" class="panel task-form">
+          <div class="form-title"><h3>Create a task</h3><span class="tag green">LOCAL TASK</span></div>
+          <label for="task-title">Task title</label>
+          <input id="task-title" maxlength="120" required placeholder="e.g. Review product descriptions">
+          <div class="form-row">
+            <div><label for="task-department">Department</label><select id="task-department"></select></div>
+            <div><label for="task-priority">Priority</label><select id="task-priority"><option>Normal</option><option>High</option><option>Urgent</option><option>Low</option></select></div>
+          </div>
+          <label for="task-notes">Task notes (optional)</label>
+          <textarea id="task-notes" rows="3" placeholder="What needs to be done?"></textarea>
+          <button class="primary-btn" type="submit">＋ Add to task queue</button>
+        </form>
+        <div class="filter-row"><h3>All tasks</h3><select id="task-filter" aria-label="Filter tasks"><option value="All">All statuses</option><option>Open</option><option>In progress</option><option>Needs approval</option><option>Completed</option></select></div>
+        <div id="task-list" class="stack-list"></div>
+      </section>
+      <section class="page" id="page-approvals">
+        <div class="page-intro"><div class="eyebrow">OWNER CONTROL GATE</div><h2>Approval Queue</h2><p>Review requests before any external action. Approving here only records your local decision; it does not publish, send, spend, refund, or change Shopify.</p></div>
+        <div class="notice"><strong>Owner approval required.</strong> Live actions remain disabled in this version. An approval record is not an executed action.</div>
+        <div id="approval-list" class="stack-list"></div>
+      </section>
+      <section class="page" id="page-ledger">
+        <div class="page-intro"><div class="eyebrow">FINANCIAL RECORDS</div><h2>Revenue Ledger</h2><p>Verified revenue must come from a connected, authoritative transaction source.</p></div>
+        <div class="ledger-banner"><div class="ledger-symbol">▥</div><div><strong>No verified revenue connected</strong><p>There are no financial transactions loaded into this app. No revenue or profit is being estimated or invented.</p></div></div>
+        <div class="stats-grid"><article class="stat-card"><span>Verified revenue</span><strong>—</strong><small>Awaiting source connection</small></article><article class="stat-card"><span>Verified expenses</span><strong>—</strong><small>Awaiting source connection</small></article><article class="stat-card"><span>Net profit</span><strong>—</strong><small>Cannot calculate yet</small></article></div>
+      </section>
+      <section class="page" id="page-settings">
+        <div class="page-intro"><div class="eyebrow">CONFIGURATION</div><h2>System Settings</h2><p>Connection status and workspace controls.</p></div>
+        <div class="settings-list">
+          <article class="setting-row"><div><strong>Shopify</strong><p>Not connected to this app. No store data is being read.</p></div><span class="tag amber">DISCONNECTED</span></article>
+          <article class="setting-row"><div><strong>AI provider</strong><p>No AI provider configured. No AI requests are being sent.</p></div><span class="tag amber">DISCONNECTED</span></article>
+          <article class="setting-row"><div><strong>Cloud database</strong><p>Tasks are saved only in this browser's local storage.</p></div><span class="tag amber">LOCAL ONLY</span></article>
+          <article class="setting-row"><div><strong>External actions</strong><p>Publishing, customer messages, purchases, refunds, and spending are not enabled.</p></div><span class="tag green">LOCKED</span></article>
+        </div>
+        <div class="panel danger-zone"><h3>Workspace data</h3><p class="muted">Export a backup or clear locally saved tasks and approval records from this device.</p><div class="button-row"><button id="export-data" class="secondary-btn">Export backup</button><button id="clear-data" class="danger-btn">Clear local data</button></div></div>
+        <p class="footnote">This is version 1.0. Use a trusted device. Browser storage is not a secure cloud database and may be cleared by the browser.</p>
+      </section>
+      <footer>NEURAL CORE · COLORPOPMART <span>Independent workspace · Owner-controlled safe mode</span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

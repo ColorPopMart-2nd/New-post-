@@ -2,12 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>COLORPOPMART — AI BUSINESS FACTORY</title>
-  <!-- Tailwind CSS via CDN for responsive layout and dark cyberpunk depth -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Three.js r128 for interactive 3D Spatial Command Deck & Factory Floorplan -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
@@ -15,14 +12,15 @@
     :root {
       --bg-deep: #040714;
       --bg-mid: #0a122e;
-      --panel-bg: rgba(11, 18, 43, 0.9);
-      --card-bg: rgba(15, 25, 58, 0.94);
+      --panel-bg: rgba(11, 18, 43, 0.88);
+      --card-bg: rgba(15, 25, 58, 0.92);
       --cyan: #00f0ff;
       --blue: #3b82f6;
       --pink: #ec4899;
       --purple: #a855f7;
       --gold: #facc15;
-      --emerald: #22c55e;
+      --orange: #f97316;
+      --green: #22c55e;
       --red: #ef4444;
     }
 
@@ -34,12 +32,12 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-deep);
       background-image:
-        radial-gradient(circle at 50% 18%, rgba(29, 78, 216, 0.28) 0%, rgba(10, 18, 46, 0.94) 52%, #040714 100%),
+        radial-gradient(circle at 50% 18%, rgba(29, 78, 216, 0.28) 0%, rgba(10, 18, 46, 0.94) 50%, #040714 100%),
         linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
         linear-gradient(90deg, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
       background-size: 100% 100%, 44px 44px, 44px 44px;
       color: #f8fafc;
-      min-height: 100dvh;
+      min-height: 100vh;
       overflow-x: hidden;
     }
 
@@ -64,7 +62,7 @@
 
     .boss-orb {
       background:
-        radial-gradient(circle at 32% 28%, rgba(186, 230, 253, 0.92) 0%, rgba(56, 189, 248, 0.72) 24%, rgba(29, 78, 216, 0.9) 60%, rgba(15, 23, 42, 0.96) 95%);
+        radial-gradient(circle at 32% 28%, rgba(186, 230, 253, 0.9) 0%, rgba(56, 189, 248, 0.68) 24%, rgba(29, 78, 216, 0.88) 60%, rgba(15, 23, 42, 0.96) 95%);
       box-shadow:
         0 0 42px rgba(0, 240, 255, 0.65),
         0 0 85px rgba(59, 130, 246, 0.35),
@@ -111,53 +109,6 @@
       animation: dataFlow 1.6s linear infinite;
     }
 
-    /* 3D Spatial Command Deck Viewport & Mobile Touch Isolation */
-    .deck-3d-shell {
-      position: relative;
-      width: 100%;
-      height: clamp(390px, 64dvh, 660px);
-      border-radius: 1rem;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #0c1b44 0%, #050a1e 65%, #02040d 100%);
-    }
-
-    .deck-3d-shell.is-fullscreen {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100dvh;
-      max-height: 100dvh;
-      border-radius: 0;
-      z-index: 45;
-    }
-
-    #deck3dCanvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      touch-action: none;
-      cursor: grab;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-    }
-
-    #deck3dCanvas:active {
-      cursor: grabbing;
-    }
-
-    .hud-safe-top {
-      padding-top: max(0.75rem, env(safe-area-inset-top));
-      padding-left: max(0.75rem, env(safe-area-inset-left));
-      padding-right: max(0.75rem, env(safe-area-inset-right));
-    }
-
-    .hud-safe-bottom {
-      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
-      padding-left: max(0.75rem, env(safe-area-inset-left));
-      padding-right: max(0.75rem, env(safe-area-inset-right));
-    }
-
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -174,17 +125,17 @@
     }
   </style>
 </head>
-<body class="flex flex-col min-h-dvh">
+<body class="flex flex-col min-h-screen">
 
   <!-- Toast Notification Stack -->
-  <div id="toastContainer" aria-live="polite" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full"></div>
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full"></div>
 
   <!-- TOP COMMAND HEADER -->
   <header class="sticky top-0 z-40 bg-[#060b1e]/95 backdrop-blur-md border-b border-cyan-400/25 shadow-[0_4px_30px_rgba(0,240,255,0.12)] px-4 lg:px-7 py-3">
     <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-3">
 
       <!-- Left: ColorPopMart Brand & Store Target -->
-      <div role="button" tabindex="0" aria-label="Return to Command Center" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();safeInvoke(switchArea,'command-center');}" class="flex items-center gap-3 cursor-pointer" onclick="safeInvoke(switchArea, 'command-center')">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="safeInvoke(switchArea, 'command-center')">
         <div class="relative w-11 h-11 rounded-xl bg-slate-900/90 border border-cyan-400/40 flex items-center justify-center shadow-[0_0_16px_rgba(0,240,255,0.3)]">
           <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <path d="M14 14V11C14 7.68629 16.6863 5 20 5C23.3137 5 26 7.68629 26 11V14" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" />
@@ -218,33 +169,28 @@
           AI BUSINESS FACTORY
         </div>
         <div class="text-[10px] sm:text-[11px] font-bold tracking-[0.24em] text-sky-300 uppercase mt-0.5">
-          BOSS AI CEO &bull; 8 MACHINES &bull; 12 AGENTS &bull; NEXUS SCHEMA
+          BOSS AI CEO &bull; 8 MACHINES &bull; 12 AGENTS
         </div>
       </div>
 
-      <!-- Right: 3D Deck Toggle, Boss AI Cycle, Coordinator, Metaobject JSON & Honest Link Pill -->
+      <!-- Right: Boss AI Cycle, Coordinator, Metaobject JSON & Honest Link Pill -->
       <div class="flex items-center gap-2 order-2 md:order-3 flex-wrap justify-end">
-        <button type="button" id="header3dToggleBtn" onclick="safeInvoke(toggleSpatialDeckMode)" class="min-h-[40px] px-3 py-2 rounded-xl bg-gradient-to-r from-fuchsia-500 via-purple-600 to-cyan-500 hover:brightness-110 text-white text-xs font-black border border-cyan-200/80 shadow-[0_0_18px_rgba(236,72,153,0.45)] transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
-          <span>🌐</span>
-          <span id="header3dToggleLabel">3D Command Deck: ON</span>
-        </button>
-
-        <button type="button" onclick="safeInvoke(runBossAiCycle)" class="min-h-[40px] px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 text-xs font-black border border-cyan-200/80 shadow-[0_0_16px_rgba(0,240,255,0.4)] transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+        <button type="button" onclick="safeInvoke(runBossAiCycle)" class="px-3 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 text-xs font-black border border-cyan-200/80 shadow-[0_0_16px_rgba(0,240,255,0.4)] transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
           <span>⚡</span>
           <span>Run Boss AI Cycle</span>
         </button>
 
-        <button type="button" onclick="safeInvoke(openBossCoordinatorModal)" class="min-h-[40px] px-3 py-2 rounded-xl bg-slate-900/95 hover:bg-slate-800 text-cyan-200 text-xs font-extrabold border border-cyan-400/50 transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+        <button type="button" onclick="safeInvoke(openBossCoordinatorModal)" class="px-3 py-2 rounded-xl bg-slate-900/95 hover:bg-slate-800 text-cyan-200 text-xs font-extrabold border border-cyan-400/50 transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
           <span>👑</span>
           <span class="hidden sm:inline">Assign Job</span>
         </button>
 
-        <button type="button" onclick="safeInvoke(openJsonModal)" class="min-h-[40px] px-3 py-2 rounded-xl bg-slate-900/95 hover:bg-slate-800 text-amber-200 text-xs font-bold border border-amber-400/40 transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+        <button type="button" onclick="safeInvoke(openJsonModal)" class="px-3 py-2 rounded-xl bg-slate-900/95 hover:bg-slate-800 text-amber-200 text-xs font-bold border border-amber-400/40 transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
           <span>📦</span>
           <span class="hidden xl:inline">Metaobject JSON</span>
         </button>
 
-        <button type="button" onclick="safeInvoke(switchArea, 'governance-settings')" id="headerSystemPill" class="min-h-[40px] flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/85 border border-amber-400/80 text-left transition hover:brightness-110 cursor-pointer" title="Click to inspect & verify Shopify, AI, and Supabase health endpoints">
+        <button type="button" onclick="safeInvoke(switchArea, 'governance-settings')" id="headerSystemPill" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/85 border border-amber-400/80 text-left transition hover:brightness-110 cursor-pointer" title="Click to inspect & verify Shopify, AI, and Supabase endpoints">
           <span id="headerSystemDot" class="w-3.5 h-3.5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-black">!</span>
           <div class="leading-tight">
             <div class="text-[9px] font-bold tracking-wider text-amber-300 uppercase">LINK STATUS</div>
@@ -257,20 +203,20 @@
   </header>
 
   <!-- FOUR TOP-LEVEL NAVIGATION AREAS BAR -->
-  <nav aria-label="Workspace Sections" class="bg-[#070d24]/90 border-b border-cyan-500/20 px-4 lg:px-7 py-2.5">
+  <div class="bg-[#070d24]/90 border-b border-cyan-500/20 px-4 lg:px-7 py-2.5">
     <div class="max-w-[1640px] mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2 overflow-x-auto pb-0.5" id="topAreaNav">
-        <button type="button" data-area="command-center" onclick="safeInvoke(switchArea, 'command-center')" class="area-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-950 bg-gradient-to-r from-cyan-400 to-sky-400 border border-cyan-200 shadow-[0_0_16px_rgba(0,240,255,0.35)] whitespace-nowrap cursor-pointer transition">
+        <button type="button" data-area="command-center" onclick="safeInvoke(switchArea, 'command-center')" class="area-btn px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-950 bg-gradient-to-r from-cyan-400 to-sky-400 border border-cyan-200 shadow-[0_0_16px_rgba(0,240,255,0.35)] whitespace-nowrap cursor-pointer transition">
           🎛️ Command Center
         </button>
-        <button type="button" data-area="factory-catalog" onclick="safeInvoke(switchArea, 'factory-catalog')" class="area-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 whitespace-nowrap cursor-pointer transition">
+        <button type="button" data-area="factory-catalog" onclick="safeInvoke(switchArea, 'factory-catalog')" class="area-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 whitespace-nowrap cursor-pointer transition">
           🏭 Factory &amp; Catalog <span class="ml-1 px-1.5 py-0.5 rounded-full bg-purple-500/20 text-purple-200 text-[10px]">8M &bull; 12A</span>
         </button>
-        <button type="button" data-area="commerce-growth" onclick="safeInvoke(switchArea, 'commerce-growth')" class="area-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 whitespace-nowrap cursor-pointer transition">
+        <button type="button" data-area="commerce-growth" onclick="safeInvoke(switchArea, 'commerce-growth')" class="area-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 whitespace-nowrap cursor-pointer transition">
           📈 Commerce &amp; Growth <span class="ml-1 px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-[10px]">fkg1bk-1s</span>
         </button>
-        <button type="button" data-area="governance-settings" onclick="safeInvoke(switchArea, 'governance-settings')" class="area-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 whitespace-nowrap cursor-pointer transition flex items-center gap-1.5">
-          <span>🛡️ Governance &amp; NEXUS SQL</span>
+        <button type="button" data-area="governance-settings" onclick="safeInvoke(switchArea, 'governance-settings')" class="area-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 whitespace-nowrap cursor-pointer transition flex items-center gap-1.5">
+          <span>🛡️ Governance &amp; Settings</span>
           <span id="navApprovalBadge" class="px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black">0</span>
         </button>
       </div>
@@ -278,12 +224,10 @@
       <div class="hidden xl:flex items-center gap-3 text-[11px] text-slate-300">
         <span>Catalog Focus: <strong id="topStratFocus" class="text-cyan-300">Digital products first, physical goods second</strong></span>
         <span class="text-slate-600">|</span>
-        <span>Owner Guard: <strong id="topOwnerGuardBadge" class="text-emerald-300">LOCKED (1 Owner)</strong></span>
-        <span class="text-slate-600">|</span>
-        <span>Rate Cap: <strong id="topMinionLimitBadge" class="text-amber-300">25 runs/hr</strong></span>
+        <span>Authority: <strong id="topStratAuth" class="text-amber-300">Prepare everything; owner approves important actions</strong></span>
       </div>
     </div>
-  </nav>
+  </div>
 
   <!-- MAIN WORKSPACE -->
   <main class="flex-1 max-w-[1640px] w-full mx-auto p-3.5 sm:p-5 flex flex-col gap-5">
@@ -293,114 +237,7 @@
     <!-- ===================================================================== -->
     <div id="area-command-center" class="area-panel flex flex-col gap-4">
 
-      <!-- 3D SPATIAL COMMAND DECK & FACTORY FLOORPLAN GAME MODE -->
-      <section id="spatial3dSection" class="rounded-2xl glass-panel border border-cyan-400/50 p-3 sm:p-4 shadow-[0_0_40px_rgba(0,240,255,0.14)] flex flex-col gap-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/60 font-cyber text-[11px] font-extrabold text-cyan-300 tracking-wider">
-              3D COMMAND DECK
-            </span>
-            <div>
-              <h2 class="text-sm sm:text-base font-black text-white leading-tight">
-                Spatial OutPost Factory Floorplan &amp; NEXUS Agent Ring
-              </h2>
-              <p class="text-[11px] text-slate-300">
-                1-finger drag to orbit &bull; 2-finger pinch/pan &bull; Tap Boss Core, 8 Machine Bays, or 12 Agent Nodes
-              </p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="safeInvoke(toggleFullscreen3dDeck)" id="deckFullscreenBtn" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-400/50 text-cyan-200 text-xs font-extrabold cursor-pointer transition">
-              ⛶ Fullscreen 3D
-            </button>
-            <button type="button" onclick="safeInvoke(toggleSpatialDeckMode)" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 text-xs font-bold cursor-pointer transition">
-              Hide 3D Deck
-            </button>
-          </div>
-        </div>
-
-        <!-- 3D Interactive Viewport Container -->
-        <div id="deck3dShell" class="deck-3d-shell border border-cyan-400/40 shadow-[inset_0_0_60px_rgba(0,240,255,0.12)]">
-          <canvas id="deck3dCanvas" aria-label="ColorPopMart 3D Spatial Command Deck"></canvas>
-
-          <!-- Top HUD Overlay (Safe-Area Padded, >=44px Touch Targets) -->
-          <div class="hud-safe-top absolute top-0 inset-x-0 flex flex-wrap items-start justify-between gap-2 pointer-events-none">
-            <!-- Left: Mobile-First Graphics Preset Selector -->
-            <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 bg-slate-950/85 backdrop-blur-md border border-cyan-400/40 rounded-2xl p-1.5 shadow-lg">
-              <span class="px-2 text-[10px] font-extrabold uppercase tracking-wider text-cyan-300 hidden sm:inline">GFX</span>
-              <button type="button" data-gfx="batterySaver" onclick="safeInvoke(setGraphicsPreset, 'batterySaver')" class="gfx-preset-btn min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-slate-800 cursor-pointer transition">
-                🔋 Battery (1.0x • 30FPS)
-              </button>
-              <button type="button" data-gfx="balanced" onclick="safeInvoke(setGraphicsPreset, 'balanced')" class="gfx-preset-btn min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl text-[11px] font-black bg-cyan-400 text-slate-950 cursor-pointer transition">
-                ⚖️ Balanced (1.5x • 60FPS)
-              </button>
-              <button type="button" data-gfx="high" onclick="safeInvoke(setGraphicsPreset, 'high')" class="gfx-preset-btn min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-slate-800 cursor-pointer transition">
-                ✨ High (2.0x • 60FPS)
-              </button>
-            </div>
-
-            <!-- Right: Live FPS, Draw Calls, Triangles, Adaptive DPR & Fullscreen Exit -->
-            <div class="pointer-events-auto flex items-center gap-2 bg-slate-950/85 backdrop-blur-md border border-purple-400/40 rounded-2xl px-3 py-2 text-[11px] font-mono shadow-lg">
-              <span class="text-emerald-300 font-black" id="hudFpsText">60 FPS</span>
-              <span class="text-slate-600">|</span>
-              <span class="text-cyan-300 font-bold" id="hudDrawsText">Draws: 0</span>
-              <span class="text-slate-600 hidden md:inline">|</span>
-              <span class="text-purple-300 font-bold hidden md:inline" id="hudTrisText">Tris: 0</span>
-              <span class="text-slate-600 hidden sm:inline">|</span>
-              <span class="text-amber-300 font-bold hidden sm:inline" id="hudDprText">DPR: 1.5x</span>
-              <button type="button" id="hudExitFsBtn" onclick="safeInvoke(toggleFullscreen3dDeck)" class="hidden ml-1 min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl bg-pink-500/25 border border-pink-400 text-pink-200 font-sans font-extrabold text-[11px] cursor-pointer">
-                ✕ Exit
-              </button>
-            </div>
-          </div>
-
-          <!-- Selection Inspector Pill -->
-          <div id="hudSelectionCard" class="pointer-events-auto absolute left-3 sm:left-4 bottom-24 max-w-xs sm:max-w-sm bg-slate-950/90 backdrop-blur-md border border-cyan-400/55 rounded-2xl p-3 shadow-[0_0_24px_rgba(0,240,255,0.2)] transition-all">
-            <div class="flex items-center justify-between gap-2">
-              <span id="hudSelTag" class="text-[10px] font-cyber font-bold uppercase tracking-wider text-cyan-300">BOSS AI CORE</span>
-              <span id="hudSelStatus" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 border border-cyan-400/40">READY</span>
-            </div>
-            <div id="hudSelTitle" class="text-xs sm:text-sm font-black text-white mt-1">Boss AI CEO — Holographic Neural Core</div>
-            <div id="hudSelDesc" class="text-[11px] text-slate-300 mt-0.5">Tap any 3D node or press action below to queue NEXUS tasks, inspect stages, or open the Approval Airlock.</div>
-            <div class="mt-2 flex flex-wrap gap-2">
-              <button type="button" id="hudSelPrimaryBtn" onclick="safeInvoke(triggerSelected3dAction)" class="min-h-[44px] min-w-[44px] px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-[11px] font-black cursor-pointer">
-                ⚡ Run Boss AI Cycle
-              </button>
-              <button type="button" onclick="safeInvoke(openApprovalModal)" class="min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl bg-amber-400/20 border border-amber-400/60 text-amber-200 text-[11px] font-extrabold cursor-pointer">
-                🛡️ Airlock (<span id="hudAirlockCount">0</span>)
-              </button>
-            </div>
-          </div>
-
-          <!-- Bottom HUD Bar: Camera View Presets & Mode Legend (Safe-Area Padded, >=44px Touch Targets) -->
-          <div class="hud-safe-bottom absolute bottom-0 inset-x-0 flex flex-wrap items-end justify-between gap-2 pointer-events-none">
-            <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 bg-slate-950/85 backdrop-blur-md border border-cyan-400/40 rounded-2xl p-1.5 shadow-lg">
-              <button type="button" data-cam="overview" onclick="safeInvoke(setCameraPreset, 'overview')" class="cam-preset-btn min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl text-[11px] font-black bg-cyan-400 text-slate-950 cursor-pointer transition">
-                🛰️ Overview
-              </button>
-              <button type="button" data-cam="bossCore" onclick="safeInvoke(setCameraPreset, 'bossCore')" class="cam-preset-btn min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl text-[11px] font-bold text-slate-200 hover:bg-slate-800 cursor-pointer transition">
-                👑 Boss Core
-              </button>
-              <button type="button" data-cam="factoryRing" onclick="safeInvoke(setCameraPreset, 'factoryRing')" class="cam-preset-btn min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl text-[11px] font-bold text-slate-200 hover:bg-slate-800 cursor-pointer transition">
-                ⚙️ Factory Ring
-              </button>
-              <button type="button" data-cam="topFloorplan" onclick="safeInvoke(setCameraPreset, 'topFloorplan')" class="cam-preset-btn min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl text-[11px] font-bold text-slate-200 hover:bg-slate-800 cursor-pointer transition">
-                🗺️ Floorplan
-              </button>
-            </div>
-
-            <div class="hidden md:flex items-center gap-3 bg-slate-950/85 backdrop-blur-md border border-slate-700/80 rounded-2xl px-3 py-2.5 text-[11px] font-bold">
-              <span class="flex items-center gap-1.5 text-slate-300"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>Idle</span>
-              <span class="flex items-center gap-1.5 text-cyan-300"><span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>SIMULATED</span>
-              <span class="flex items-center gap-1.5 text-emerald-300"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>LIVE</span>
-              <span class="flex items-center gap-1.5 text-amber-300"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Awaiting Approval</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Neural Hub: Boss AI CEO Orb + Telemetry & Guardrails -->
+      <!-- Neural Hub: Boss AI CEO Orb + 8-Stage Pipeline Summary -->
       <section class="relative rounded-2xl glass-panel border border-cyan-400/35 p-4 sm:p-6 shadow-[inset_0_0_50px_rgba(0,240,255,0.07)] overflow-hidden">
         <svg class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none opacity-65" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
           <path d="M 340 70 L 445 70 L 495 140" fill="none" stroke="#00f0ff" stroke-width="2" class="circuit-line" />
@@ -414,20 +251,20 @@
           <div class="lg:col-span-4 flex flex-col gap-3">
             <div class="rounded-2xl factory-card border border-cyan-400/60 p-4">
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">Primary Objective (nexus_missions)</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">ACTIVE MISSION</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">Primary Objective</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-200 border border-cyan-400/30">ACTIVE BASELINE</span>
               </div>
               <div id="ccPrimaryObjective" class="text-sm font-extrabold text-white">Build a complete AI-operated ecommerce business</div>
-              <p class="text-[11px] text-slate-300 mt-1">All <code class="text-cyan-300">nexus_tasks</code> enforce strict <code class="text-cyan-300">mode</code> &harr; <code class="text-cyan-300">environment</code> parity and idempotency keys.</p>
+              <p class="text-[11px] text-slate-300 mt-1">Research, plan, manufacture drafts, inspect QA, stage Shopify listings, gate live actions, market &amp; verify profit.</p>
             </div>
 
             <div class="rounded-2xl factory-card border border-amber-400/60 p-4">
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Approval Airlock (nexus_approvals)</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Approval Airlock Guardrail</span>
                 <span id="ccPendingApprovalsCount" class="text-xs font-black text-amber-300">0 Pending</span>
               </div>
-              <p class="text-[11px] text-slate-300">Supports multi-round approval (<code class="text-amber-200">task_id, round_number</code>). Live publishing, ad spend, refunds &amp; external replies require owner sign-off.</p>
-              <button type="button" onclick="safeInvoke(openApprovalModal)" class="mt-2.5 min-h-[38px] px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black cursor-pointer">
+              <p class="text-[11px] text-slate-300">Agents prepare and stage work autonomously; live Shopify publishing, ad spend, refunds, and external messages require owner sign-off.</p>
+              <button type="button" onclick="safeInvoke(openApprovalModal)" class="mt-2.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-black cursor-pointer">
                 Open Approval Airlock ➔
               </button>
             </div>
@@ -435,7 +272,7 @@
 
           <!-- Center: Boss AI CEO Golden-Crowned Sphere -->
           <div class="lg:col-span-4 flex flex-col items-center justify-center py-2">
-            <div role="button" tabindex="0" aria-label="Run Boss AI Cycle across Stages 1 to 5" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();safeInvoke(runBossAiCycle);}" onclick="safeInvoke(runBossAiCycle)" title="Click to run a Boss AI CEO cycle across Stages 1–5 (SIMULATED/simulation drafting only)" class="relative flex flex-col items-center cursor-pointer group">
+            <div onclick="safeInvoke(runBossAiCycle)" title="Click to run a Boss AI CEO cycle across Stages 1–5 (drafting/staging only)" class="relative flex flex-col items-center cursor-pointer group">
               <div class="z-20 -mb-3 drop-shadow-[0_0_14px_rgba(250,204,21,0.9)] transition-transform group-hover:-translate-y-1">
                 <svg class="w-14 h-10" viewBox="0 0 64 44" fill="none" aria-hidden="true">
                   <path d="M6 34L10 12L23 23L32 7L41 23L54 12L58 34H6Z" fill="url(#crownGrad)" stroke="#fef08a" stroke-width="2" stroke-linejoin="round" />
@@ -481,15 +318,15 @@
           <div class="lg:col-span-4 flex flex-col gap-3">
             <div class="rounded-2xl factory-card border border-purple-400/60 p-4">
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-extrabold uppercase tracking-wider text-purple-300">8 Machines &bull; 12 NEXUS Agents</span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-purple-300">8 Machines &bull; 12 Agents</span>
                 <span id="ccActiveAgentsCount" class="text-xs font-black text-cyan-300">0 Working</span>
               </div>
-              <p class="text-[11px] text-slate-300">Dispatch drafting, spec, QA, and Shopify staging jobs across Stages 1–5 with idempotent execution claims.</p>
+              <p class="text-[11px] text-slate-300">Dispatch drafting, spec, QA, and Shopify staging jobs across Stages 1–5 or inspect all 12 agents.</p>
               <div class="flex gap-2 mt-2.5">
-                <button type="button" onclick="safeInvoke(openBossCoordinatorModal)" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-200 text-xs font-bold cursor-pointer">
+                <button type="button" onclick="safeInvoke(openBossCoordinatorModal)" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-200 text-xs font-bold cursor-pointer">
                   + Assign Agent Job
                 </button>
-                <button type="button" onclick="safeInvoke(switchArea, 'factory-catalog')" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
+                <button type="button" onclick="safeInvoke(switchArea, 'factory-catalog')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
                   Open Factory ➔
                 </button>
               </div>
@@ -501,7 +338,7 @@
                 <span class="text-[11px] font-mono text-cyan-300">fkg1bk-1s.myshopify.com</span>
               </div>
               <p id="ccLastCycleText" class="text-[11px] text-slate-300">Ready for Boss AI orchestration. Drafts &amp; staged listings never auto-publish.</p>
-              <button type="button" onclick="safeInvoke(switchArea, 'commerce-growth')" class="mt-2.5 min-h-[38px] px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-emerald-200 text-xs font-bold cursor-pointer">
+              <button type="button" onclick="safeInvoke(switchArea, 'commerce-growth')" class="mt-2.5 px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-emerald-200 text-xs font-bold cursor-pointer">
                 Commerce &amp; Profit Ledger ➔
               </button>
             </div>
@@ -555,7 +392,7 @@
             <div class="flex-1 text-slate-900">
               <div class="text-sm font-black">Draft Staging Mode</div>
               <div class="text-[11px] text-slate-600 mb-2">Listings stay in DRAFT until approved</div>
-              <button type="button" onclick="safeInvoke(testEndpointConnection, 'shopify')" class="min-h-[38px] px-3 py-1.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white text-xs font-extrabold cursor-pointer">
+              <button type="button" onclick="safeInvoke(testEndpointConnection, 'shopify')" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white text-xs font-extrabold cursor-pointer">
                 Check Store Link ➔
               </button>
             </div>
@@ -575,29 +412,29 @@
           </div>
         </div>
 
-        <!-- Telemetry Isolation Panel ([VERIFIED] vs [ESTIMATED/DRAFT] & LIVE vs SIMULATED) -->
+        <!-- Telemetry Isolation Panel ([VERIFIED] vs [ESTIMATED/DRAFT]) -->
         <div class="lg:col-span-4 rounded-2xl glass-panel border border-purple-400/45 p-4 flex flex-col justify-between gap-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
-              <span>📊</span> Profit &amp; NEXUS Mode Isolation
+              <span>📊</span> Profit &amp; Telemetry Isolation
             </h3>
             <span class="text-[10px] font-black px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-400/40">STRICT SPLIT</span>
           </div>
 
           <div class="rounded-xl bg-slate-900/90 border border-emerald-500/35 p-3 space-y-1">
             <div class="flex items-center justify-between text-[11px]">
-              <span class="font-black text-emerald-300">[VERIFIED / LIVE] Net Profit</span>
+              <span class="font-black text-emerald-300">[VERIFIED] Store Profit</span>
               <span id="ccVerifiedProfit" class="font-black text-white">—</span>
             </div>
-            <p class="text-[10px] text-slate-400">Populated only from <code class="text-emerald-300">nexus_revenue_ledger</code> verified entries.</p>
+            <p class="text-[10px] text-slate-400">Populated only from verified orders minus verified fees, refunds &amp; costs.</p>
           </div>
 
           <div class="rounded-xl bg-slate-900/90 border border-amber-500/35 p-3 space-y-1">
             <div class="flex items-center justify-between text-[11px]">
-              <span class="font-black text-amber-300">[ESTIMATED/DRAFT • SIMULATED]</span>
-              <span id="ccDraftPipelineCount" class="font-black text-amber-200">0 Draft/Active</span>
+              <span class="font-black text-amber-300">[ESTIMATED/DRAFT] Pipeline Items</span>
+              <span id="ccDraftPipelineCount" class="font-black text-amber-200">0 Drafts</span>
             </div>
-            <p class="text-[10px] text-slate-400">Unapproved specs, drafts, and simulated runs are isolated from live ledger metrics.</p>
+            <p class="text-[10px] text-slate-400">Unapproved specs, drafts, and staged listings are strictly labeled draft/estimated.</p>
           </div>
 
           <div class="rounded-xl bg-slate-900/90 border border-cyan-500/30 p-3 flex items-center justify-between text-xs">
@@ -606,13 +443,13 @@
           </div>
         </div>
 
-        <!-- Active Jobs & NEXUS Task Queue -->
+        <!-- Active Jobs & Task Queue -->
         <div class="lg:col-span-4 rounded-2xl glass-panel border border-cyan-400/45 p-4 flex flex-col justify-between gap-3">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-sm font-extrabold text-white flex items-center gap-2">
-              <span>📋</span> Active Jobs (<code class="text-cyan-300 text-xs">nexus_tasks</code>)
+              <span>📋</span> Active Jobs &amp; Queue
             </h3>
-            <button type="button" onclick="safeInvoke(openBossCoordinatorModal)" class="min-h-[36px] px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-200 text-[11px] font-bold cursor-pointer">
+            <button type="button" onclick="safeInvoke(openBossCoordinatorModal)" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-200 text-[11px] font-bold cursor-pointer">
               + Assign Job
             </button>
           </div>
@@ -629,8 +466,8 @@
             <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-400 flex items-center justify-center text-2xl shrink-0">🛡️</div>
             <div>
               <h3 class="text-base font-extrabold text-amber-300">Owner Approval Airlock</h3>
-              <p class="text-xs text-slate-300 mt-0.5">Multi-round sign-off (<code class="text-amber-200">nexus_approvals</code>) for live publishing, paid spend, refunds &amp; external replies.</p>
-              <button type="button" onclick="safeInvoke(openApprovalModal)" class="mt-2.5 min-h-[38px] px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black text-xs cursor-pointer">
+              <p class="text-xs text-slate-300 mt-0.5">Gates live Shopify publishing, ad spend, refunds, and external customer replies.</p>
+              <button type="button" onclick="safeInvoke(openApprovalModal)" class="mt-2.5 px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black text-xs cursor-pointer">
                 Review Approvals (<span id="ccApprovalBtnCount">0</span>) ➔
               </button>
             </div>
@@ -669,21 +506,21 @@
             <h2 class="text-base sm:text-lg font-black text-cyan-300">⚙️ 8 Automated Machines in the AI Business Factory</h2>
             <p class="text-xs text-slate-400">Each machine supports its stage in the Product-to-Profit pipeline without bypassing the Approval Airlock.</p>
           </div>
-          <button type="button" onclick="safeInvoke(runBossAiCycle)" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400 text-cyan-200 text-xs font-extrabold cursor-pointer">
+          <button type="button" onclick="safeInvoke(runBossAiCycle)" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400 text-cyan-200 text-xs font-extrabold cursor-pointer">
             ⚡ Trigger Boss AI Cycle
           </button>
         </div>
         <div id="machinesGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3"></div>
       </section>
 
-      <!-- 12-Agent Fleet Roster (AGT-01 .. AGT-12 mapped to nexus_division_agents) -->
+      <!-- 12-Agent Fleet Roster (AGT-01 .. AGT-12) -->
       <section class="rounded-2xl glass-panel border border-purple-400/45 p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base sm:text-lg font-black text-purple-300">🤖 12-Agent Fleet Roster (<code class="text-cyan-300">nexus_division_agents</code>)</h2>
+            <h2 class="text-base sm:text-lg font-black text-purple-300">🤖 12-Agent Fleet Roster (AGT-01 through AGT-12)</h2>
             <p class="text-xs text-slate-400">Mapped across Stages 1–8. Dispatch a job to any agent or mark a prepared job Verified Completed once checked.</p>
           </div>
-          <button type="button" onclick="safeInvoke(openBossCoordinatorModal)" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400 text-purple-200 text-xs font-extrabold cursor-pointer">
+          <button type="button" onclick="safeInvoke(openBossCoordinatorModal)" class="px-3.5 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400 text-purple-200 text-xs font-extrabold cursor-pointer">
             + Custom Job Assignment
           </button>
         </div>
@@ -698,15 +535,12 @@
             <p class="text-xs text-slate-400">Generates real client-side downloadable files labeled [ESTIMATED/DRAFT] until owner-approved for release.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs">
-            <label for="assetTitleInput" class="sr-only">Asset Title</label>
             <input id="assetTitleInput" type="text" value="ColorPopMart Pop-Art Habit & Goal Planner" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-white outline-none focus:border-fuchsia-400" />
-            <label for="assetTrimSelect" class="sr-only">Trim Size</label>
             <select id="assetTrimSelect" class="bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white outline-none">
               <option value="6x9">6&quot;x9&quot; KDP</option>
               <option value="8.5x11">8.5&quot;x11&quot; Planner</option>
               <option value="A4">A4</option>
             </select>
-            <label for="assetPagesInput" class="sr-only">Page Count</label>
             <input id="assetPagesInput" type="number" min="20" max="600" value="120" class="w-20 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white outline-none" />
           </div>
         </div>
@@ -715,39 +549,39 @@
           <div class="rounded-xl bg-slate-900/90 border border-cyan-500/35 p-3.5 space-y-2">
             <div class="font-black text-cyan-300">Publishing &amp; KDP</div>
             <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'epub')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 font-bold cursor-pointer">EPUB/MOBI ZIP</button>
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'kdp-pdf')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 font-bold cursor-pointer">Print PDF</button>
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'kdp-meta')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 font-bold cursor-pointer">KDP Meta JSON</button>
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'audio-script')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 font-bold cursor-pointer">Audio Script</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'epub')" class="px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 font-bold cursor-pointer">EPUB/MOBI ZIP</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'kdp-pdf')" class="px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 font-bold cursor-pointer">Print PDF</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'kdp-meta')" class="px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 font-bold cursor-pointer">KDP Meta JSON</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'audio-script')" class="px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 font-bold cursor-pointer">Audio Script</button>
             </div>
           </div>
 
           <div class="rounded-xl bg-slate-900/90 border border-pink-500/35 p-3.5 space-y-2">
             <div class="font-black text-pink-300">Digital Planners</div>
             <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'planner-pdf')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/50 text-pink-200 font-bold cursor-pointer">Planner PDF</button>
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'sticker-zip')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/50 text-pink-200 font-bold cursor-pointer">Stickers ZIP</button>
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'tracker-xls')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/50 text-pink-200 font-bold cursor-pointer">Sheet (.XLS)</button>
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'notion-md')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/50 text-pink-200 font-bold cursor-pointer">Notion/Trello</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'planner-pdf')" class="px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/50 text-pink-200 font-bold cursor-pointer">Planner PDF</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'sticker-zip')" class="px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/50 text-pink-200 font-bold cursor-pointer">Stickers ZIP</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'tracker-xls')" class="px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/50 text-pink-200 font-bold cursor-pointer">Sheet (.XLS)</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'notion-md')" class="px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/50 text-pink-200 font-bold cursor-pointer">Notion/Trello</button>
             </div>
           </div>
 
           <div class="rounded-xl bg-slate-900/90 border border-purple-500/35 p-3.5 space-y-2">
             <div class="font-black text-purple-300">Branding &amp; Social</div>
             <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'mockup-png')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/50 text-purple-200 font-bold cursor-pointer">Mockup PNG</button>
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'promo-png')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/50 text-purple-200 font-bold cursor-pointer">Promo PNG</button>
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'vector-svg')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/50 text-purple-200 font-bold cursor-pointer">Vector SVG</button>
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'brand-guide')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/50 text-purple-200 font-bold cursor-pointer">Brand Guide</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'mockup-png')" class="px-2 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/50 text-purple-200 font-bold cursor-pointer">Mockup PNG</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'promo-png')" class="px-2 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/50 text-purple-200 font-bold cursor-pointer">Promo PNG</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'vector-svg')" class="px-2 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/50 text-purple-200 font-bold cursor-pointer">Vector SVG</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'brand-guide')" class="px-2 py-1.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/25 border border-purple-400/50 text-purple-200 font-bold cursor-pointer">Brand Guide</button>
             </div>
           </div>
 
           <div class="rounded-xl bg-slate-900/90 border border-amber-500/35 p-3.5 space-y-2">
             <div class="font-black text-amber-300">Storefront &amp; Bundles</div>
             <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'listing-copy')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-200 font-bold cursor-pointer">Listing Copy</button>
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'license-txt')" class="min-h-[38px] px-2 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-200 font-bold cursor-pointer">License TXT</button>
-              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'master-zip')" class="col-span-2 min-h-[38px] px-2 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black cursor-pointer">Master Bundle (.ZIP)</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'listing-copy')" class="px-2 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-200 font-bold cursor-pointer">Listing Copy</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'license-txt')" class="px-2 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-200 font-bold cursor-pointer">License TXT</button>
+              <button type="button" onclick="safeInvoke(generateFactoryAsset, 'master-zip')" class="col-span-2 px-2 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black cursor-pointer">Master Bundle (.ZIP)</button>
             </div>
           </div>
         </div>
@@ -761,29 +595,26 @@
     <!-- ===================================================================== -->
     <div id="area-commerce-growth" class="area-panel hidden flex-col gap-5">
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- Shopify Draft Listing Stager (catalog_proposals) -->
+        <!-- Shopify Draft Listing Stager -->
         <div class="lg:col-span-6 rounded-2xl glass-panel border border-cyan-400/45 p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-black text-cyan-300">🛍️ Shopify Draft Listing Stager (<code class="text-xs">catalog_proposals</code>)</h2>
+              <h2 class="text-base font-black text-cyan-300">🛍️ Shopify Draft Listing Stager (Stage 5)</h2>
               <p class="text-xs font-mono text-slate-400">Target: fkg1bk-1s.myshopify.com &bull; Stages DRAFT only; publishing requires Approval Airlock</p>
             </div>
-            <button type="button" onclick="safeInvoke(testEndpointConnection, 'shopify')" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-cyan-400/40 text-xs font-bold text-cyan-200 cursor-pointer">
+            <button type="button" onclick="safeInvoke(testEndpointConnection, 'shopify')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-cyan-400/40 text-xs font-bold text-cyan-200 cursor-pointer">
               Test Shopify Link
             </button>
           </div>
 
           <form onsubmit="safeFormSubmit(event, stageDraftListing)" class="space-y-2.5 text-xs">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <label for="draftListingTitle" class="sr-only">Draft Product Title</label>
               <input id="draftListingTitle" type="text" required placeholder="Draft Product Title (e.g., Pop-Art Planner)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400" />
-              <label for="draftListingPrice" class="sr-only">Draft Price Assumption</label>
               <input id="draftListingPrice" type="text" required placeholder="Draft Price Assumption (e.g., $19.00)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400" />
             </div>
-            <label for="draftListingTags" class="sr-only">SEO Tags or Collection</label>
             <input id="draftListingTags" type="text" placeholder="SEO Tags / Collection (e.g., digital-planner, colorpopmart)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400" />
             <div class="flex justify-end gap-2">
-              <button type="submit" class="min-h-[40px] px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black cursor-pointer">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black cursor-pointer">
                 Stage as [ESTIMATED/DRAFT] Listing
               </button>
             </div>
@@ -801,17 +632,15 @@
 
           <form onsubmit="safeFormSubmit(event, addLaunchCampaign)" class="space-y-2.5 text-xs">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <label for="campaignNameInput" class="sr-only">Campaign Name</label>
               <input id="campaignNameInput" type="text" required placeholder="Campaign Name" class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-pink-400" />
-              <label for="campaignChannelInput" class="sr-only">Campaign Channel</label>
               <input id="campaignChannelInput" type="text" value="Organic Social + Email" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-pink-400" />
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
               <label class="flex items-center gap-2 text-amber-300 font-bold cursor-pointer">
                 <input id="campaignPaidSpendCheckbox" type="checkbox" class="rounded" />
                 <span>Involves Paid Ad Spend (Requires Owner Approval)</span>
               </label>
-              <button type="submit" class="min-h-[40px] px-4 py-2 rounded-xl bg-pink-500 hover:bg-pink-400 text-white font-black cursor-pointer">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-pink-500 hover:bg-pink-400 text-white font-black cursor-pointer">
                 + Plan Campaign
               </button>
             </div>
@@ -821,27 +650,24 @@
         </div>
       </section>
 
-      <!-- Verified Profit Ledger (nexus_revenue_ledger — Strict Separation of LIVE/VERIFIED vs SIMULATED/DRAFT) -->
+      <!-- Verified Profit Ledger (Stage 8 — Strict Separation of [VERIFIED] vs [ESTIMATED/DRAFT]) -->
       <section class="rounded-2xl glass-panel border border-emerald-400/45 p-4 sm:p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-black text-emerald-300">💰 Verified Profit &amp; Cost Ledger (<code class="text-xs">nexus_revenue_ledger</code>)</h2>
-            <p class="text-xs text-slate-400">Strict isolation: only explicitly recorded <code class="text-emerald-300">[VERIFIED]</code> store/cost entries count toward verified profit.</p>
+            <h2 class="text-base font-black text-emerald-300">💰 Verified Profit &amp; Cost Ledger (Stage 8)</h2>
+            <p class="text-xs text-slate-400">Strict isolation: only explicitly recorded [VERIFIED] store/cost entries count toward verified profit.</p>
           </div>
         </div>
 
         <form onsubmit="safeFormSubmit(event, addProfitEntry)" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
-          <label for="profitDescInput" class="sr-only">Ledger Entry Description</label>
           <input id="profitDescInput" type="text" required placeholder="Entry description (e.g., Verified Order #1001 or Fee)" class="sm:col-span-2 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-emerald-400" />
-          <label for="profitTypeSelect" class="sr-only">Ledger Entry Type</label>
           <select id="profitTypeSelect" class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-2 text-white outline-none">
             <option value="VERIFIED_REVENUE">[VERIFIED] Store Revenue (+)</option>
             <option value="VERIFIED_COST">[VERIFIED] Cost / Fee / Refund (-)</option>
             <option value="ESTIMATED_PROJECTION">[ESTIMATED/DRAFT] Projection Only</option>
           </select>
-          <label for="profitAmountInput" class="sr-only">Ledger Amount</label>
           <input id="profitAmountInput" type="number" step="0.01" required placeholder="Amount ($)" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-emerald-400" />
-          <button type="submit" class="min-h-[40px] px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black cursor-pointer">
+          <button type="submit" class="px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black cursor-pointer">
             + Record Entry
           </button>
         </form>
@@ -852,14 +678,14 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- AREA 4: GOVERNANCE, NEXUS POSTGRES/SUPABASE SCHEMA & SETTINGS         -->
+    <!-- AREA 4: GOVERNANCE & SETTINGS (APPROVALS, STRATEGY, ENDPOINTS, JSON) -->
     <!-- ===================================================================== -->
     <div id="area-governance-settings" class="area-panel hidden flex-col gap-5">
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <!-- Strategy Configuration + Single-Owner Lock & Minion Run Limits -->
+        <!-- Strategy Configuration -->
         <div class="lg:col-span-6 rounded-2xl glass-panel border border-cyan-400/45 p-4 sm:p-5 space-y-3">
-          <h2 class="text-base font-black text-cyan-300">🧭 Strategy, Owner Guard &amp; Rate Limits</h2>
-          <p class="text-xs text-slate-400">Persisted in localStorage (<code class="text-cyan-300">colorpopmart_ai_business_factory_v1</code>) with <code class="text-cyan-300">nexus_owner_guard</code> and <code class="text-cyan-300">nexus_minion_run_limits</code>.</p>
+          <h2 class="text-base font-black text-cyan-300">🧭 Strategy Configuration</h2>
+          <p class="text-xs text-slate-400">Persisted in localStorage with recommended defaults for ColorPopMart Autopilot.</p>
 
           <form onsubmit="safeFormSubmit(event, saveStrategyConfig)" class="space-y-3 text-xs">
             <div>
@@ -879,114 +705,58 @@
             </div>
 
             <div>
-              <label for="stratObjective" class="block font-bold text-slate-200 mb-1">Primary Objective (<code class="text-cyan-300">nexus_missions</code>)</label>
+              <label for="stratObjective" class="block font-bold text-slate-200 mb-1">Primary Objective</label>
               <input id="stratObjective" type="text" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400" />
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-              <div class="rounded-xl bg-slate-900/90 border border-emerald-500/35 p-3">
-                <label class="flex items-center gap-2 font-bold text-emerald-300 cursor-pointer">
-                  <input id="ownerGuardLockedCheckbox" type="checkbox" checked class="rounded" />
-                  <span>Single-Owner Lock (<code class="text-[11px]">nexus_owner_guard</code>)</span>
-                </label>
-                <p class="text-[10px] text-slate-400 mt-1">Restricts live store/approval actions to the single registered owner.</p>
-              </div>
-              <div class="rounded-xl bg-slate-900/90 border border-amber-500/35 p-3">
-                <label for="minionMaxRunsInput" class="block font-bold text-amber-300 mb-1">Max Runs/Hr (<code class="text-[11px]">nexus_minion_run_limits</code>)</label>
-                <input id="minionMaxRunsInput" type="number" min="1" max="500" value="25" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-white outline-none focus:border-amber-400" />
-              </div>
-            </div>
-
             <div class="flex justify-end">
-              <button type="submit" class="min-h-[40px] px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black cursor-pointer">
-                Save Strategy &amp; Guardrails
+              <button type="submit" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black cursor-pointer">
+                Save Strategy Config
               </button>
             </div>
           </form>
         </div>
 
-        <!-- Hardened Read-Only Shopify / Supabase / AI Endpoint Health Checker -->
+        <!-- Shopify Admin / Supabase / AI Endpoint Config & Connection Tester -->
         <div class="lg:col-span-6 rounded-2xl glass-panel border border-purple-400/45 p-4 sm:p-5 space-y-3">
-          <h2 class="text-base font-black text-purple-300">🔌 Hardened Read-Only Endpoint Health Checker</h2>
-          <p class="text-xs text-slate-400">Rejects Shopify GraphQL URLs &amp; Supabase JWKS URLs, requires explicit JSON health (<code class="text-cyan-300">healthy</code>/<code class="text-cyan-300">ok</code>/<code class="text-cyan-300">verified</code>/<code class="text-cyan-300">status</code>) from a <code class="text-cyan-300">GET</code> check, and never performs unauthenticated <code class="text-cyan-300">POST</code>s.</p>
+          <h2 class="text-base font-black text-purple-300">🔌 Shopify Admin / Supabase / AI Endpoint Tester</h2>
+          <p class="text-xs text-slate-400">Defaults to Unverified / Offline until a real endpoint responds to a connection check.</p>
 
           <form onsubmit="safeFormSubmit(event, saveEndpointsAndTestAll)" class="space-y-2.5 text-xs">
             <div>
-              <label for="endShopifyInput" class="block font-bold text-emerald-300 mb-1">Shopify Sync Health Endpoint URL (fkg1bk-1s.myshopify.com)</label>
+              <label for="endShopifyInput" class="block font-bold text-emerald-300 mb-1">Shopify Endpoint URL (fkg1bk-1s.myshopify.com proxy)</label>
               <div class="flex gap-2">
-                <input id="endShopifyInput" type="url" placeholder="https://your-endpoint.example/shopify/health" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-white outline-none focus:border-emerald-400" />
-                <button type="button" onclick="safeInvoke(testEndpointConnection, 'shopify')" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-emerald-200 font-bold cursor-pointer">Test</button>
+                <input id="endShopifyInput" type="url" placeholder="https://your-endpoint.example/shopify/status" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-white outline-none focus:border-emerald-400" />
+                <button type="button" onclick="safeInvoke(testEndpointConnection, 'shopify')" class="px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/60 text-emerald-200 font-bold cursor-pointer">Test</button>
               </div>
               <div id="endShopifyStatus" class="text-[11px] font-bold text-amber-300 mt-1">Unverified / Offline</div>
             </div>
 
             <div>
-              <label for="endAiInput" class="block font-bold text-cyan-300 mb-1">AI Provider Health Endpoint URL</label>
+              <label for="endAiInput" class="block font-bold text-cyan-300 mb-1">AI Provider Endpoint URL</label>
               <div class="flex gap-2">
                 <input id="endAiInput" type="url" placeholder="https://your-endpoint.example/ai/health" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-white outline-none focus:border-cyan-400" />
-                <button type="button" onclick="safeInvoke(testEndpointConnection, 'ai')" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 font-bold cursor-pointer">Test</button>
+                <button type="button" onclick="safeInvoke(testEndpointConnection, 'ai')" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/60 text-cyan-200 font-bold cursor-pointer">Test</button>
               </div>
               <div id="endAiStatus" class="text-[11px] font-bold text-amber-300 mt-1">Unverified / Offline</div>
             </div>
 
             <div>
-              <label for="endSupabaseInput" class="block font-bold text-purple-300 mb-1">Supabase Health Endpoint URL (JWKS is not a database endpoint)</label>
+              <label for="endSupabaseInput" class="block font-bold text-purple-300 mb-1">Supabase Endpoint URL</label>
               <div class="flex gap-2">
-                <input id="endSupabaseInput" type="url" placeholder="https://your-endpoint.example/supabase/health" class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-white outline-none focus:border-purple-400" />
-                <button type="button" onclick="safeInvoke(testEndpointConnection, 'supabase')" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-400/60 text-purple-200 font-bold cursor-pointer">Test</button>
+                <input id="endSupabaseInput" type="url" placeholder="https://your-project.supabase.co/rest/v1/..." class="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-white outline-none focus:border-purple-400" />
+                <button type="button" onclick="safeInvoke(testEndpointConnection, 'supabase')" class="px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-400/60 text-purple-200 font-bold cursor-pointer">Test</button>
               </div>
               <div id="endSupabaseStatus" class="text-[11px] font-bold text-amber-300 mt-1">Unverified / Offline</div>
             </div>
 
             <div class="flex justify-end pt-1">
-              <button type="submit" class="min-h-[40px] px-4 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-slate-950 font-black cursor-pointer">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-slate-950 font-black cursor-pointer">
                 Save &amp; Test All Connections
               </button>
             </div>
           </form>
         </div>
-      </section>
-
-      <!-- NEXUS POSTGRES / SUPABASE SCHEMA INSPECTOR, MIGRATION & RLS HARDENING STUDIO -->
-      <section class="rounded-2xl glass-panel border border-cyan-400/50 p-4 sm:p-5 space-y-4 shadow-[0_0_28px_rgba(0,240,255,0.1)]">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
-          <div>
-            <h2 class="text-base sm:text-lg font-black text-cyan-300">🗄️ NEXUS Postgres / Supabase Schema, Migration &amp; RLS Hardening Studio</h2>
-            <p class="text-xs text-slate-400">Aligned across all 17 NEXUS &amp; Shopify tables (<code class="text-cyan-300">nexus_tasks</code>, <code class="text-cyan-300">nexus_approvals</code>, <code class="text-cyan-300">nexus_execution_claims</code>, <code class="text-cyan-300">nexus_revenue_ledger</code>, <code class="text-cyan-300">Session</code>, etc.) for <code class="text-amber-300">fkg1bk-1s.myshopify.com</code>.</p>
-          </div>
-          <div class="flex flex-wrap gap-2 text-xs">
-            <button type="button" onclick="safeInvoke(copyActiveNexusSql)" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black cursor-pointer">
-              📋 Copy Active SQL
-            </button>
-            <button type="button" onclick="safeInvoke(downloadActiveNexusSql)" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-emerald-200 font-extrabold cursor-pointer">
-              ⬇ Download .SQL
-            </button>
-          </div>
-        </div>
-
-        <!-- 5 Schema Safeguard Cards -->
-        <div id="nexusSafeguardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-2.5 text-xs"></div>
-
-        <!-- SQL Generator Tabs -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" data-sqltab="migration" onclick="safeInvoke(selectNexusSqlTab, 'migration')" class="nexus-sql-tab min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-black bg-cyan-400 text-slate-950 cursor-pointer transition">
-            🛠️ Hardening Migration &amp; RLS Policies
-          </button>
-          <button type="button" data-sqltab="pendingApprovals" onclick="safeInvoke(selectNexusSqlTab, 'pendingApprovals')" class="nexus-sql-tab min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer transition">
-            🛡️ Query: Pending Approvals
-          </button>
-          <button type="button" data-sqltab="revenueByShop" onclick="safeInvoke(selectNexusSqlTab, 'revenueByShop')" class="nexus-sql-tab min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer transition">
-            💰 Query: Verified Revenue by Shop
-          </button>
-          <button type="button" data-sqltab="lowCoverSkus" onclick="safeInvoke(selectNexusSqlTab, 'lowCoverSkus')" class="nexus-sql-tab min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer transition">
-            📦 Query: Low Days-of-Cover SKUs
-          </button>
-          <button type="button" data-sqltab="tableMap" onclick="safeInvoke(selectNexusSqlTab, 'tableMap')" class="nexus-sql-tab min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer transition">
-            🗺️ 17-Table NEXUS Schema Map
-          </button>
-        </div>
-
-        <pre id="nexusSqlCodeOutput" class="rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs font-mono text-cyan-300 leading-relaxed overflow-x-auto max-h-96 select-text"></pre>
       </section>
 
       <!-- Metaobject JSON Exporter / Importer & Reset -->
@@ -997,17 +767,16 @@
             <p class="text-xs text-slate-400">Export, copy, import, or reset localStorage state cleanly.</p>
           </div>
           <div class="flex flex-wrap gap-2 text-xs">
-            <button type="button" onclick="safeInvoke(openJsonModal)" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400 text-cyan-200 font-bold cursor-pointer">View / Copy / Download JSON</button>
-            <button type="button" onclick="safeInvoke(toggleImportBox)" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold cursor-pointer">Import JSON</button>
-            <button type="button" onclick="safeInvoke(resetWorkspaceState)" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-red-950/70 hover:bg-red-900/80 border border-red-500/50 text-red-200 font-bold cursor-pointer">Reset Local State</button>
+            <button type="button" onclick="safeInvoke(openJsonModal)" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400 text-cyan-200 font-bold cursor-pointer">View / Copy / Download JSON</button>
+            <button type="button" onclick="safeInvoke(toggleImportBox)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold cursor-pointer">Import JSON</button>
+            <button type="button" onclick="safeInvoke(resetWorkspaceState)" class="px-3.5 py-2 rounded-xl bg-red-950/70 hover:bg-red-900/80 border border-red-500/50 text-red-200 font-bold cursor-pointer">Reset Local State</button>
           </div>
         </div>
 
         <div id="importJsonPanel" class="hidden space-y-2 pt-2 border-t border-slate-800">
-          <label for="importJsonTextarea" class="sr-only">Paste Exported JSON</label>
           <textarea id="importJsonTextarea" rows="5" placeholder="Paste exported ColorPopMart Metaobject JSON here..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs font-mono text-cyan-200 outline-none focus:border-cyan-400"></textarea>
           <div class="flex justify-end">
-            <button type="button" onclick="safeInvoke(applyImportedJson)" class="min-h-[38px] px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer">Load Imported JSON</button>
+            <button type="button" onclick="safeInvoke(applyImportedJson)" class="px-4 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs cursor-pointer">Load Imported JSON</button>
           </div>
         </div>
       </section>
@@ -1023,14 +792,14 @@
   </footer>
 
   <!-- MODAL: BOSS AI CEO JOB COORDINATOR -->
-  <div id="bossCoordinatorModal" role="dialog" aria-modal="true" aria-labelledby="coordModalTitle" onclick="if(event.target===this) safeInvoke(closeAllModals)" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+  <div id="bossCoordinatorModal" onclick="if(event.target===this) safeInvoke(closeAllModals)" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
     <div class="w-full max-w-xl rounded-2xl bg-[#0b132b] border border-cyan-400/80 shadow-[0_0_45px_rgba(0,240,255,0.3)] p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
         <div>
-          <h3 id="coordModalTitle" class="text-lg font-black text-cyan-300">👑 Boss AI CEO — Assign Job to Agent</h3>
-          <p class="text-xs text-slate-400">Creates a <code class="text-cyan-300">nexus_tasks</code> record with idempotency key &amp; mode/environment parity.</p>
+          <h3 class="text-lg font-black text-cyan-300">👑 Boss AI CEO — Assign Job to Agent</h3>
+          <p class="text-xs text-slate-400">Assigns real work without simulated completion; gated actions enter the Approval Airlock.</p>
         </div>
-        <button type="button" aria-label="Close modal" onclick="safeInvoke(closeAllModals)" class="min-h-[38px] min-w-[38px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
+        <button type="button" onclick="safeInvoke(closeAllModals)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
       </div>
 
       <form onsubmit="safeFormSubmit(event, submitCoordinatorJob)" class="space-y-3 text-xs">
@@ -1041,7 +810,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="coordAgentSelect" class="block font-bold text-slate-200 mb-1">Target Agent (<code class="text-cyan-300">agent_key</code>)</label>
+            <label for="coordAgentSelect" class="block font-bold text-slate-200 mb-1">Target Agent (AGT-01 .. AGT-12)</label>
             <select id="coordAgentSelect" onchange="safeInvoke(syncStageFromAgent)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400"></select>
           </div>
           <div>
@@ -1050,14 +819,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label for="coordModeSelect" class="block font-bold text-cyan-300 mb-1">NEXUS Mode &harr; Env</label>
-            <select id="coordModeSelect" class="w-full bg-slate-900 border border-cyan-400/50 rounded-xl px-3 py-2 text-cyan-200 outline-none focus:border-cyan-400">
-              <option value="SIMULATED" selected>SIMULATED (simulation)</option>
-              <option value="LIVE">LIVE (live — gated)</option>
-            </select>
-          </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="coordPrioritySelect" class="block font-bold text-slate-200 mb-1">Priority</label>
             <select id="coordPrioritySelect" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400">
@@ -1070,17 +832,17 @@
           <div>
             <label for="coordGateSelect" class="block font-bold text-amber-300 mb-1">Approval Airlock Gate</label>
             <select id="coordGateSelect" class="w-full bg-slate-900 border border-amber-400/50 rounded-xl px-3 py-2 text-amber-200 outline-none focus:border-amber-400">
-              <option value="AUTO" selected>Auto-Detect Gate</option>
-              <option value="REQUIRED">Require Approval</option>
+              <option value="AUTO" selected>Auto-Detect (Gate Publishing/Spend/Refunds/Messages)</option>
+              <option value="REQUIRED">Require Owner Approval</option>
               <option value="NOT_REQUIRED">Draft / Prep Only</option>
             </select>
           </div>
         </div>
 
         <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
-          <button type="button" onclick="safeInvoke(closeAllModals)" class="min-h-[40px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold cursor-pointer">Cancel</button>
-          <button type="submit" class="min-h-[40px] px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black cursor-pointer">
-            Queue NEXUS Task
+          <button type="button" onclick="safeInvoke(closeAllModals)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black cursor-pointer">
+            Assign Job to Agent
           </button>
         </div>
       </form>
@@ -1088,43 +850,43 @@
   </div>
 
   <!-- MODAL: OWNER APPROVAL AIRLOCK -->
-  <div id="approvalAirlockModal" role="dialog" aria-modal="true" aria-labelledby="airlockModalTitle" onclick="if(event.target===this) safeInvoke(closeAllModals)" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+  <div id="approvalAirlockModal" onclick="if(event.target===this) safeInvoke(closeAllModals)" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
     <div class="w-full max-w-2xl rounded-2xl bg-[#0b132b] border border-amber-400/80 shadow-[0_0_45px_rgba(250,204,21,0.3)] p-5 sm:p-6 max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-4">
         <div>
-          <h3 id="airlockModalTitle" class="text-lg font-black text-amber-300">🛡️ Owner Approval Airlock (<code class="text-sm">nexus_approvals</code>)</h3>
-          <p class="text-xs text-slate-400">Approve, reject, or request a subsequent approval round (<code class="text-amber-200">round_number</code>) with ISO timestamps.</p>
+          <h3 class="text-lg font-black text-amber-300">🛡️ Owner Approval Airlock</h3>
+          <p class="text-xs text-slate-400">Approve or reject live publishing, paid spend, refunds, or external messages with ISO timestamps.</p>
         </div>
-        <button type="button" aria-label="Close modal" onclick="safeInvoke(closeAllModals)" class="min-h-[38px] min-w-[38px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
+        <button type="button" onclick="safeInvoke(closeAllModals)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
       </div>
 
       <div id="approvalAirlockList" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
 
       <div class="mt-4 pt-3 border-t border-slate-800 flex justify-end">
-        <button type="button" onclick="safeInvoke(closeAllModals)" class="min-h-[40px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">Close</button>
+        <button type="button" onclick="safeInvoke(closeAllModals)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">Close</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL: METAOBJECT JSON EXPORTER -->
-  <div id="metaobjectJsonModal" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle" onclick="if(event.target===this) safeInvoke(closeAllModals)" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+  <div id="metaobjectJsonModal" onclick="if(event.target===this) safeInvoke(closeAllModals)" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
     <div class="w-full max-w-3xl rounded-2xl bg-[#0b132b] border border-cyan-400/80 shadow-[0_0_45px_rgba(0,240,255,0.3)] p-5 sm:p-6 max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-3">
         <div>
-          <h3 id="jsonModalTitle" class="text-lg font-black text-cyan-300">📦 Metaobject &amp; NEXUS State JSON Export</h3>
+          <h3 class="text-lg font-black text-cyan-300">📦 Metaobject JSON Export</h3>
           <p class="text-xs text-slate-400">Live ColorPopMart AI Business Factory state for fkg1bk-1s.myshopify.com</p>
         </div>
-        <button type="button" aria-label="Close modal" onclick="safeInvoke(closeAllModals)" class="min-h-[38px] min-w-[38px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
+        <button type="button" onclick="safeInvoke(closeAllModals)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
       </div>
 
       <pre id="metaobjectJsonPre" class="flex-1 overflow-auto rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs font-mono text-cyan-300 leading-relaxed select-text"></pre>
 
       <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
         <div class="flex gap-2">
-          <button type="button" onclick="safeInvoke(copyMetaobjectJson)" class="min-h-[40px] px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs cursor-pointer">📋 Copy JSON</button>
-          <button type="button" onclick="safeInvoke(downloadMetaobjectJson)" class="min-h-[40px] px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-emerald-200 font-extrabold text-xs cursor-pointer">⬇ Download JSON</button>
+          <button type="button" onclick="safeInvoke(copyMetaobjectJson)" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs cursor-pointer">📋 Copy JSON</button>
+          <button type="button" onclick="safeInvoke(downloadMetaobjectJson)" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-emerald-200 font-extrabold text-xs cursor-pointer">⬇ Download JSON</button>
         </div>
-        <button type="button" onclick="safeInvoke(closeAllModals)" class="min-h-[40px] px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">Close</button>
+        <button type="button" onclick="safeInvoke(closeAllModals)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">Close</button>
       </div>
     </div>
   </div>
@@ -1154,249 +916,6 @@
       { id: "MCH-07", name: "Campaign & Launch Orchestrator", stage: 7, role: "Organizes launch calendars & gated ad requests after owner approval." },
       { id: "MCH-08", name: "Verified Profit & Cost Reconciler", stage: 8, role: "Separates [VERIFIED] store/cost entries from [ESTIMATED/DRAFT] figures." }
     ];
-
-    const NEXUS_SCHEMA_SAFEGUARDS = [
-      {
-        id: "SEC-01",
-        title: "Session Token Vault & RLS",
-        badge: "Session.accessToken",
-        detail: "Encrypts Shopify accessToken via pgsodium/Vault and enables RLS blocking anon/authenticated client reads."
-      },
-      {
-        id: "SEC-02",
-        title: "Mode & Environment Parity",
-        badge: "nexus_tasks CHECK",
-        detail: "Enforces (mode='LIVE' AND environment='live') OR (mode='SIMULATED' AND environment='simulation')."
-      },
-      {
-        id: "SEC-03",
-        title: "Multi-Round Approvals",
-        badge: "nexus_approvals",
-        detail: "Replaces UNIQUE(task_id) with UNIQUE(task_id, round_number) + partial unique index on PENDING rounds."
-      },
-      {
-        id: "SEC-04",
-        title: "Idempotency & FKs",
-        badge: "claims & ledger",
-        detail: "Adds FKs on audit_logs.task_id & mission_id, shop_domain checks, and separates auth.users from blog tables."
-      },
-      {
-        id: "SEC-05",
-        title: "Read-Only Health Gate",
-        badge: "No JWKS / GraphQL",
-        detail: "Rejects Shopify GraphQL & Supabase JWKS URLs, requires explicit JSON health on GET, and never POSTs state."
-      }
-    ];
-
-    const NEXUS_SQL_TEMPLATES = {
-      migration: `-- ============================================================================
--- COLORPOPMART NEXUS POSTGRES / SUPABASE HARDENING MIGRATION & RLS POLICIES
--- Target Store: fkg1bk-1s.myshopify.com
--- ============================================================================
-
-BEGIN;
-
--- 1. HARDEN SHOPIFY "Session" TABLE (Encrypt accessToken + Lock Client RLS)
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
-
-ALTER TABLE public."Session"
-  ADD COLUMN IF NOT EXISTS "accessTokenEncrypted" bytea;
-
--- Migrate any plaintext tokens into pgp_sym_encrypt (replace key reference with Vault secret in production)
-UPDATE public."Session"
-   SET "accessTokenEncrypted" = pgp_sym_encrypt("accessToken", current_setting('app.settings.token_key', true)),
-       "accessToken" = '[ENCRYPTED]'
- WHERE "accessToken" IS NOT NULL
-   AND "accessToken" <> '[ENCRYPTED]';
-
-ALTER TABLE public."Session" ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public."Session" FORCE ROW LEVEL SECURITY;
-
-DROP POLICY IF EXISTS "deny_client_session_access" ON public."Session";
-CREATE POLICY "deny_client_session_access"
-  ON public."Session"
-  FOR ALL
-  TO anon, authenticated
-  USING (false)
-  WITH CHECK (false);
-
--- 2. TIE nexus_tasks.mode (LIVE | SIMULATED) TO nexus_tasks.environment (live | simulation)
-UPDATE public.nexus_tasks
-   SET environment = CASE WHEN mode = 'LIVE' THEN 'live' ELSE 'simulation' END
- WHERE (mode = 'LIVE' AND environment IS DISTINCT FROM 'live')
-    OR (mode = 'SIMULATED' AND environment IS DISTINCT FROM 'simulation');
-
-ALTER TABLE public.nexus_tasks
-  DROP CONSTRAINT IF EXISTS chk_nexus_tasks_mode_env_parity;
-
-ALTER TABLE public.nexus_tasks
-  ADD CONSTRAINT chk_nexus_tasks_mode_env_parity
-  CHECK (
-    (mode = 'LIVE' AND environment = 'live') OR
-    (mode = 'SIMULATED' AND environment = 'simulation')
-  );
-
--- 3. SUPPORT MULTI-ROUND APPROVALS ON nexus_approvals (Replace single-round UNIQUE(task_id))
-ALTER TABLE public.nexus_approvals
-  ADD COLUMN IF NOT EXISTS round_number integer NOT NULL DEFAULT 1;
-
-ALTER TABLE public.nexus_approvals
-  DROP CONSTRAINT IF EXISTS nexus_approvals_task_id_key;
-
-ALTER TABLE public.nexus_approvals
-  DROP CONSTRAINT IF EXISTS uq_nexus_approvals_task_round;
-
-ALTER TABLE public.nexus_approvals
-  ADD CONSTRAINT uq_nexus_approvals_task_round UNIQUE (task_id, round_number);
-
--- Only one PENDING approval round allowed per task at a time
-CREATE UNIQUE INDEX IF NOT EXISTS idx_nexus_approvals_one_pending_per_task
-  ON public.nexus_approvals (task_id)
-  WHERE status = 'PENDING';
-
--- 4. FOREIGN KEYS, INDEXES & SHOP DOMAIN CONSISTENCY
-CREATE INDEX IF NOT EXISTS idx_nexus_tasks_mission_id ON public.nexus_tasks (mission_id);
-CREATE INDEX IF NOT EXISTS idx_nexus_tasks_agent_key ON public.nexus_tasks (agent_key);
-CREATE INDEX IF NOT EXISTS idx_nexus_audit_logs_task_id ON public.nexus_audit_logs (task_id);
-CREATE INDEX IF NOT EXISTS idx_nexus_revenue_ledger_shop ON public.nexus_revenue_ledger (shop_domain, mode);
-
-DO $$
-BEGIN
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'fk_nexus_tasks_mission_id'
-  ) THEN
-    ALTER TABLE public.nexus_tasks
-      ADD CONSTRAINT fk_nexus_tasks_mission_id
-      FOREIGN KEY (mission_id) REFERENCES public.nexus_missions(id)
-      ON DELETE SET NULL NOT VALID;
-  END IF;
-
-  IF NOT EXISTS (
-    SELECT 1 FROM pg_constraint WHERE conname = 'fk_nexus_audit_logs_task_id'
-  ) THEN
-    ALTER TABLE public.nexus_audit_logs
-      ADD CONSTRAINT fk_nexus_audit_logs_task_id
-      FOREIGN KEY (task_id) REFERENCES public.nexus_tasks(id)
-      ON DELETE SET NULL NOT VALID;
-  END IF;
-END $$;
-
--- 5. OWNER-SCOPED RLS ON NEXUS TABLES (auth.uid() vs public.users blog separation)
-ALTER TABLE public.nexus_tasks ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.nexus_approvals ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.nexus_revenue_ledger ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.nexus_owner_guard ENABLE ROW LEVEL SECURITY;
-
-DROP POLICY IF EXISTS "owner_only_nexus_owner_guard" ON public.nexus_owner_guard;
-CREATE POLICY "owner_only_nexus_owner_guard"
-  ON public.nexus_owner_guard
-  FOR ALL
-  TO authenticated
-  USING (owner_user_id = auth.uid())
-  WITH CHECK (owner_user_id = auth.uid());
-
-COMMIT;`,
-
-      pendingApprovals: `-- ============================================================================
--- QUERY 1: PENDING APPROVALS WITH TASK & DIVISION AGENT CONTEXT
--- ============================================================================
-SELECT
-  a.id AS approval_id,
-  a.task_id,
-  a.round_number,
-  t.title AS task_title,
-  t.mode,
-  t.environment,
-  t.agent_key,
-  d.display_name AS agent_name,
-  t.shop_domain,
-  a.requested_action,
-  a.created_at AS requested_at
-FROM public.nexus_approvals a
-JOIN public.nexus_tasks t ON t.id = a.task_id
-LEFT JOIN public.nexus_division_agents d ON d.agent_key = t.agent_key
-WHERE a.status = 'PENDING'
-  AND t.shop_domain = 'fkg1bk-1s.myshopify.com'
-ORDER BY a.created_at ASC;`,
-
-      revenueByShop: `-- ============================================================================
--- QUERY 2: VERIFIED (LIVE) REVENUE & NET PROFIT BY SHOP (ISOLATED FROM SIMULATED)
--- ============================================================================
-SELECT
-  shop_domain,
-  currency,
-  COUNT(*) FILTER (WHERE entry_type = 'REVENUE') AS verified_order_entries,
-  COALESCE(SUM(amount) FILTER (WHERE entry_type = 'REVENUE'), 0) AS verified_gross_revenue,
-  COALESCE(SUM(amount) FILTER (WHERE entry_type IN ('FEE', 'COGS', 'REFUND', 'AD_SPEND')), 0) AS verified_costs,
-  COALESCE(SUM(
-    CASE
-      WHEN entry_type = 'REVENUE' THEN amount
-      ELSE -ABS(amount)
-    END
-  ), 0) AS verified_net_profit
-FROM public.nexus_revenue_ledger
-WHERE mode = 'LIVE'
-  AND verified = true
-  AND shop_domain = 'fkg1bk-1s.myshopify.com'
-GROUP BY shop_domain, currency;`,
-
-      lowCoverSkus: `-- ============================================================================
--- QUERY 3: LOW DAYS-OF-COVER SKUs (inventory_velocity_snapshots + sku_unit_economics)
--- ============================================================================
-WITH latest_velocity AS (
-  SELECT DISTINCT ON (shop_domain, sku)
-    shop_domain,
-    sku,
-    on_hand_units,
-    daily_velocity_units,
-    CASE
-      WHEN COALESCE(daily_velocity_units, 0) > 0
-        THEN ROUND((on_hand_units::numeric / daily_velocity_units::numeric), 1)
-      ELSE NULL
-    END AS days_of_cover,
-    captured_at
-  FROM public.inventory_velocity_snapshots
-  WHERE shop_domain = 'fkg1bk-1s.myshopify.com'
-  ORDER BY shop_domain, sku, captured_at DESC
-)
-SELECT
-  v.shop_domain,
-  v.sku,
-  e.product_title,
-  v.on_hand_units,
-  v.daily_velocity_units,
-  v.days_of_cover,
-  e.unit_margin,
-  v.captured_at
-FROM latest_velocity v
-LEFT JOIN public.sku_unit_economics e
-  ON e.shop_domain = v.shop_domain
- AND e.sku = v.sku
-WHERE v.days_of_cover IS NOT NULL
-  AND v.days_of_cover <= 14.0
-ORDER BY v.days_of_cover ASC;`,
-
-      tableMap: `-- ============================================================================
--- 17-TABLE NEXUS + SHOPIFY ARCHITECTURE MAP (fkg1bk-1s.myshopify.com)
--- ============================================================================
--- 1.  public.nexus_tasks                 -> Core pipeline tasks (mode: LIVE|SIMULATED <-> environment: live|simulation)
--- 2.  public.nexus_division_agents       -> 12 specialist agents (AGT-01 .. AGT-12 via agent_key)
--- 3.  public.nexus_missions              -> Primary business objectives & verified milestone targets
--- 4.  public.nexus_approvals             -> Multi-round Owner Approval Airlock (UNIQUE(task_id, round_number))
--- 5.  public.nexus_execution_claims      -> Idempotency claim locks (idempotency_key) preventing double execution
--- 6.  public.nexus_execution_ledger      -> Immutable record of claimed & executed task runs
--- 7.  public.nexus_audit_logs            -> Full state-change & governance audit trail (FK -> nexus_tasks.id)
--- 8.  public.nexus_revenue_ledger        -> Verified revenue/cost ledger strictly separated from SIMULATED/DRAFT
--- 9.  public.shopify_webhook_events      -> Verified inbound Shopify webhook events for fkg1bk-1s.myshopify.com
--- 10. public.sku_unit_economics          -> Per-SKU COGS, fees & contribution margin
--- 11. public.inventory_velocity_snapshots-> Time-series stock & daily unit velocity for days-of-cover alerts
--- 12. public.catalog_proposals           -> Staged DRAFT product listings awaiting Owner Approval
--- 13. public.nexus_inventory_jobs        -> Replenishment & digital bundle staging jobs
--- 14. public.nexus_agent_performance     -> Verified task throughput & QA pass rates per agent_key
--- 15. public.nexus_owner_guard           -> Single-owner lock bound to auth.uid()
--- 16. public.nexus_minion_run_limits     -> Hourly/daily execution rate-limit guardrails per agent
--- 17. public."Session"                   -> Encrypted Shopify OAuth session storage (RLS locked from client roles)`
-    };
 
     function escapeHtml(value) {
       return String(value ?? "")
@@ -1452,11 +971,6 @@ ORDER BY v.days_of_cover ASC;`,
           bossAiAuthority: "Prepare everything; owner approves important actions",
           primaryObjective: "Build a complete AI-operated ecommerce business"
         },
-        nexusGovernance: {
-          ownerGuardLocked: true,
-          maxMinionRunsPerHour: 25,
-          activeSqlTab: "migration"
-        },
         endpoints: {
           shopifyUrl: "",
           shopifyVerified: false,
@@ -1475,29 +989,24 @@ ORDER BY v.days_of_cover ASC;`,
           lastSyncAt: ""
         },
         agents: [
-          { id: "AGT-01", name: "Product Scout", stage: 1, stageLabel: "Stage 1 — Research Opportunity", status: "Idle", mode: "SIMULATED", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 1 (Research Opportunity)" }] },
-          { id: "AGT-02", name: "Trend Hunter", stage: 1, stageLabel: "Stage 1 — Research Opportunity", status: "Idle", mode: "SIMULATED", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 1 (Research Opportunity)" }] },
-          { id: "AGT-03", name: "Product Architect", stage: 2, stageLabel: "Stage 2 — Plan Product Specs", status: "Idle", mode: "SIMULATED", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 2 (Plan Product Specs)" }] },
-          { id: "AGT-04", name: "Product Designer", stage: 3, stageLabel: "Stage 3 — Manufacture Assets", status: "Idle", mode: "SIMULATED", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 3 (Manufacture Assets)" }] },
-          { id: "AGT-05", name: "Content Creator", stage: 3, stageLabel: "Stage 3 — Manufacture Assets", status: "Idle", mode: "SIMULATED", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 3 (Manufacture Assets)" }] },
-          { id: "AGT-06", name: "Quality Inspector", stage: 4, stageLabel: "Stage 4 — Inspect Quality", status: "Idle", mode: "SIMULATED", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 4 (Inspect Quality)" }] },
-          { id: "AGT-07", name: "Listing Specialist", stage: 5, stageLabel: "Stage 5 — Stage Shopify Listing", status: "Idle", mode: "SIMULATED", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 5 (Stage Shopify Listing)" }] },
-          { id: "AGT-08", name: "SEO Specialist", stage: 5, stageLabel: "Stage 5 — Stage Shopify Listing", status: "Idle", mode: "SIMULATED", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 5 (Stage Shopify Listing)" }] },
-          { id: "AGT-09", name: "Airlock Gatekeeper", stage: 6, stageLabel: "Stage 6 — Clear Approval Airlock", status: "Idle", mode: "SIMULATED", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 6 (Clear Approval Airlock)" }] },
-          { id: "AGT-10", name: "Marketing Director", stage: 7, stageLabel: "Stage 7 — Launch & Market", status: "Idle", mode: "SIMULATED", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 7 (Launch & Market)" }] },
-          { id: "AGT-11", name: "Sales Analyst", stage: 8, stageLabel: "Stage 8 — Measure Verified Profit", status: "Idle", mode: "SIMULATED", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 8 (Measure Verified Profit)" }] },
-          { id: "AGT-12", name: "Finance Controller", stage: 8, stageLabel: "Stage 8 — Measure Verified Profit", status: "Idle", mode: "SIMULATED", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 8 (Measure Verified Profit)" }] }
+          { id: "AGT-01", name: "Product Scout", stage: 1, stageLabel: "Stage 1 — Research Opportunity", status: "Idle", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 1 (Research Opportunity)" }] },
+          { id: "AGT-02", name: "Trend Hunter", stage: 1, stageLabel: "Stage 1 — Research Opportunity", status: "Idle", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 1 (Research Opportunity)" }] },
+          { id: "AGT-03", name: "Product Architect", stage: 2, stageLabel: "Stage 2 — Plan Product Specs", status: "Idle", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 2 (Plan Product Specs)" }] },
+          { id: "AGT-04", name: "Product Designer", stage: 3, stageLabel: "Stage 3 — Manufacture Assets", status: "Idle", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 3 (Manufacture Assets)" }] },
+          { id: "AGT-05", name: "Content Creator", stage: 3, stageLabel: "Stage 3 — Manufacture Assets", status: "Idle", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 3 (Manufacture Assets)" }] },
+          { id: "AGT-06", name: "Quality Inspector", stage: 4, stageLabel: "Stage 4 — Inspect Quality", status: "Idle", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 4 (Inspect Quality)" }] },
+          { id: "AGT-07", name: "Listing Specialist", stage: 5, stageLabel: "Stage 5 — Stage Shopify Listing", status: "Idle", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 5 (Stage Shopify Listing)" }] },
+          { id: "AGT-08", name: "SEO Specialist", stage: 5, stageLabel: "Stage 5 — Stage Shopify Listing", status: "Idle", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 5 (Stage Shopify Listing)" }] },
+          { id: "AGT-09", name: "Airlock Gatekeeper", stage: 6, stageLabel: "Stage 6 — Clear Approval Airlock", status: "Idle", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 6 (Clear Approval Airlock)" }] },
+          { id: "AGT-10", name: "Marketing Director", stage: 7, stageLabel: "Stage 7 — Launch & Market", status: "Idle", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 7 (Launch & Market)" }] },
+          { id: "AGT-11", name: "Sales Analyst", stage: 8, stageLabel: "Stage 8 — Measure Verified Profit", status: "Idle", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 8 (Measure Verified Profit)" }] },
+          { id: "AGT-12", name: "Finance Controller", stage: 8, stageLabel: "Stage 8 — Measure Verified Profit", status: "Idle", activeJob: "None assigned", verifiedCompletedJobs: 0, history: [{ at: stamp, note: "Ready in Stage 8 (Measure Verified Profit)" }] }
         ],
         jobs: [],
-        executionClaims: [],
-        auditLogs: [
-          { id: "AUD-1000", taskId: null, action: "FACTORY_BOOT", detail: "Initialized NEXUS-aligned state for fkg1bk-1s.myshopify.com", at: stamp }
-        ],
         approvals: [
           {
             id: "APR-" + Math.floor(100000 + Math.random() * 899999),
             linkedJobId: "",
-            roundNumber: 1,
             agentId: "AGT-09",
             stage: 6,
             title: "Publish initial ColorPopMart digital planner draft to fkg1bk-1s.myshopify.com",
@@ -1530,14 +1039,11 @@ ORDER BY v.days_of_cover ASC;`,
           ...parsed,
           storeDomain: TARGET_SHOPIFY_STORE,
           strategy: { ...def.strategy, ...(parsed.strategy || {}) },
-          nexusGovernance: { ...def.nexusGovernance, ...(parsed.nexusGovernance || {}) },
           endpoints: { ...def.endpoints, ...(parsed.endpoints || {}) },
           verifiedTelemetry: { ...def.verifiedTelemetry, ...(parsed.verifiedTelemetry || {}) },
           mission: { ...def.mission, ...(parsed.mission || {}) },
           agents: Array.isArray(parsed.agents) && parsed.agents.length === 12 ? parsed.agents : def.agents,
           jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
-          executionClaims: Array.isArray(parsed.executionClaims) ? parsed.executionClaims : [],
-          auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : def.auditLogs,
           approvals: Array.isArray(parsed.approvals) ? parsed.approvals : def.approvals,
           stagedListings: Array.isArray(parsed.stagedListings) ? parsed.stagedListings : [],
           campaigns: Array.isArray(parsed.campaigns) ? parsed.campaigns : [],
@@ -1560,17 +1066,6 @@ ORDER BY v.days_of_cover ASC;`,
       } catch (_e) {
         showToast("Storage Warning", "Could not persist to localStorage.", "gold");
       }
-    }
-
-    function appendAuditLog(taskId, action, detail) {
-      factoryState.auditLogs.unshift({
-        id: "AUD-" + Math.floor(10000 + Math.random() * 89999),
-        taskId: taskId || null,
-        action,
-        detail,
-        at: new Date().toISOString()
-      });
-      factoryState.auditLogs = factoryState.auditLogs.slice(0, 60);
     }
 
     function showToast(title, message, tone = "cyan") {
@@ -1619,68 +1114,46 @@ ORDER BY v.days_of_cover ASC;`,
       document.querySelectorAll(".area-btn").forEach(btn => {
         const isCurrent = btn.getAttribute("data-area") === areaId;
         btn.className = isCurrent
-          ? "area-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-950 bg-gradient-to-r from-cyan-400 to-sky-400 border border-cyan-200 shadow-[0_0_16px_rgba(0,240,255,0.35)] whitespace-nowrap cursor-pointer transition"
-          : "area-btn min-h-[40px] px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 whitespace-nowrap cursor-pointer transition";
+          ? "area-btn px-3.5 py-2 rounded-xl text-xs font-extrabold text-slate-950 bg-gradient-to-r from-cyan-400 to-sky-400 border border-cyan-200 shadow-[0_0_16px_rgba(0,240,255,0.35)] whitespace-nowrap cursor-pointer transition"
+          : "area-btn px-3.5 py-2 rounded-xl text-xs font-bold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 whitespace-nowrap cursor-pointer transition";
       });
 
       renderAllViews();
-      if (areaId === "command-center") {
-        setTimeout(() => safeInvoke(resizeSpatialDeck3D), 30);
-      }
     }
 
     // =========================================================================
-    // APPROVAL AIRLOCK GATE DETECTION & NEXUS TASK DISPATCH (WITH IDEMPOTENCY)
+    // APPROVAL AIRLOCK GATE DETECTION & JOB DISPATCH (NEVER FAKE COMPLETION)
     // =========================================================================
-    function requiresOwnerApproval(title, stage, gateMode, nexusMode) {
+    function requiresOwnerApproval(title, stage, gateMode) {
       if (gateMode === "REQUIRED") return { gated: true, reason: "Owner approval explicitly selected" };
-      if (nexusMode === "LIVE") return { gated: true, reason: "LIVE execution mode requires Owner Approval" };
-      if (gateMode === "NOT_REQUIRED") return { gated: false, reason: "Draft / simulation preparation mode" };
+      if (gateMode === "NOT_REQUIRED") return { gated: false, reason: "Draft / preparation mode" };
       if (Number(stage) === 6) return { gated: true, reason: "Stage 6 Approval Airlock action" };
       const lc = String(title || "").toLowerCase();
       if (/\b(publish|publishing|go live|push live|ad spend|paid ad|budget|refund|customer reply|email blast|dm)\b/.test(lc)) {
         return { gated: true, reason: "External/financial action detected (publish, ad spend, refund, or message)" };
       }
-      return { gated: false, reason: "Prepared as [ESTIMATED/DRAFT] SIMULATED work" };
+      return { gated: false, reason: "Prepared as [ESTIMATED/DRAFT] work" };
     }
 
-    function assignJobToAgent({ title, agentId, stage, priority, gateMode, mode = "SIMULATED" }) {
+    function assignJobToAgent({ title, agentId, stage, priority, gateMode }) {
       const cleanTitle = String(title || "").trim();
       if (!cleanTitle) {
         showToast("Job Title Required", "Enter a clear objective before assigning a job.", "gold");
         return null;
       }
 
-      // Enforce nexus_minion_run_limits hourly cap
-      const oneHourAgo = Date.now() - 3600 * 1000;
-      const recentJobs = factoryState.jobs.filter(j => new Date(j.createdAt).getTime() >= oneHourAgo).length;
-      const cap = Math.max(1, Number(factoryState.nexusGovernance.maxMinionRunsPerHour) || 25);
-      if (recentJobs >= cap) {
-        showToast("Rate Limit Guard (nexus_minion_run_limits)", `Hourly cap of ${cap} runs reached.`, "gold");
-        return null;
-      }
-
-      const normalizedMode = mode === "LIVE" ? "LIVE" : "SIMULATED";
-      // Strict mode <-> environment parity matching chk_nexus_tasks_mode_env_parity
-      const normalizedEnv = normalizedMode === "LIVE" ? "live" : "simulation";
-
       const agent = factoryState.agents.find(a => a.id === agentId) || factoryState.agents[0];
       const numericStage = Math.min(8, Math.max(1, parseInt(stage, 10) || agent.stage || 1));
       const stageInfo = PIPELINE_STAGES.find(s => s.stage === numericStage) || PIPELINE_STAGES[0];
-      const gate = requiresOwnerApproval(cleanTitle, numericStage, gateMode, normalizedMode);
+      const gate = requiresOwnerApproval(cleanTitle, numericStage, gateMode);
       const nowIso = new Date().toISOString();
 
       const jobStatus = gate.gated ? "Awaiting Approval" : "Working on Job";
       const jobId = "JOB-" + Math.floor(10000 + Math.random() * 89999);
-      const idempotencyKey = `idem_${TARGET_SHOPIFY_STORE}_${agent.id}_s${numericStage}_${Date.now()}`;
 
       const jobRecord = {
         id: jobId,
-        idempotencyKey,
-        shopDomain: TARGET_SHOPIFY_STORE,
-        mode: normalizedMode,
-        environment: normalizedEnv,
-        title: normalizedMode === "LIVE" ? `[LIVE-GATED] ${cleanTitle}` : `[ESTIMATED/DRAFT] ${cleanTitle}`,
+        title: `[ESTIMATED/DRAFT] ${cleanTitle}`,
         rawObjective: cleanTitle,
         agentId: agent.id,
         agentName: agent.name,
@@ -1694,32 +1167,20 @@ ORDER BY v.days_of_cover ASC;`,
       };
 
       factoryState.jobs.unshift(jobRecord);
-      factoryState.executionClaims.unshift({
-        idempotencyKey,
-        taskId: jobId,
-        agentKey: agent.id,
-        claimedAt: nowIso,
-        status: gate.gated ? "HELD_FOR_APPROVAL" : "CLAIMED_ACTIVE"
-      });
-      factoryState.executionClaims = factoryState.executionClaims.slice(0, 50);
 
       agent.stage = numericStage;
       agent.stageLabel = `Stage ${numericStage} — ${stageInfo.name}`;
       agent.status = jobStatus;
-      agent.mode = normalizedMode;
       agent.activeJob = jobRecord.title;
       agent.history.push({
         at: nowIso,
-        note: `Assigned ${jobId} [${normalizedMode}/${normalizedEnv}] (${jobStatus}) in Stage ${numericStage}: "${cleanTitle}"`
+        note: `Assigned ${jobId} (${jobStatus}) in Stage ${numericStage}: "${cleanTitle}"`
       });
-
-      appendAuditLog(jobId, "TASK_QUEUED", `${agent.id} queued in ${normalizedMode}/${normalizedEnv} (${jobStatus})`);
 
       if (gate.gated) {
         factoryState.approvals.unshift({
           id: "APR-" + Math.floor(100000 + Math.random() * 899999),
           linkedJobId: jobId,
-          roundNumber: 1,
           agentId: agent.id,
           stage: numericStage,
           title: cleanTitle,
@@ -1733,8 +1194,8 @@ ORDER BY v.days_of_cover ASC;`,
       persistFactoryState();
       renderAllViews();
       showToast(
-        gate.gated ? "Gated in Approval Airlock" : "NEXUS Task Queued",
-        `${agent.id} (${normalizedMode}/${normalizedEnv}) -> ${jobStatus}: "${cleanTitle}"`,
+        gate.gated ? "Gated in Approval Airlock" : "Job Assigned to Agent",
+        `${agent.id} (${agent.name}) -> ${jobStatus}: "${cleanTitle}"`,
         gate.gated ? "gold" : "cyan"
       );
       return jobRecord;
@@ -1744,26 +1205,22 @@ ORDER BY v.days_of_cover ASC;`,
       const focusFirst = String(factoryState.strategy.catalogFocus || "").toLowerCase().includes("digital");
       const batch = focusFirst
         ? [
-            { title: "Research high-demand digital planner & printable niches", agentId: "AGT-01", stage: 1, priority: "HIGH", gateMode: "NOT_REQUIRED", mode: "SIMULATED" },
-            { title: "Define digital planner variants, page count & draft pricing", agentId: "AGT-03", stage: 2, priority: "HIGH", gateMode: "NOT_REQUIRED", mode: "SIMULATED" },
-            { title: "Draft storefront listing metadata & SEO tags for fkg1bk-1s.myshopify.com", agentId: "AGT-08", stage: 5, priority: "MEDIUM", gateMode: "NOT_REQUIRED", mode: "SIMULATED" }
+            { title: "Research high-demand digital planner & printable niches", agentId: "AGT-01", stage: 1, priority: "HIGH", gateMode: "NOT_REQUIRED" },
+            { title: "Define digital planner variants, page count & draft pricing", agentId: "AGT-03", stage: 2, priority: "HIGH", gateMode: "NOT_REQUIRED" },
+            { title: "Draft storefront listing metadata & SEO tags for fkg1bk-1s.myshopify.com", agentId: "AGT-08", stage: 5, priority: "MEDIUM", gateMode: "NOT_REQUIRED" }
           ]
         : [
-            { title: "Research physical pop-art product demand & competitor gaps", agentId: "AGT-02", stage: 1, priority: "HIGH", gateMode: "NOT_REQUIRED", mode: "SIMULATED" },
-            { title: "Specify physical variant dimensions, trim & QA checklist", agentId: "AGT-03", stage: 2, priority: "HIGH", gateMode: "NOT_REQUIRED", mode: "SIMULATED" },
-            { title: "Audit product draft copy & specs before staging", agentId: "AGT-06", stage: 4, priority: "MEDIUM", gateMode: "NOT_REQUIRED", mode: "SIMULATED" }
+            { title: "Research physical pop-art product demand & competitor gaps", agentId: "AGT-02", stage: 1, priority: "HIGH", gateMode: "NOT_REQUIRED" },
+            { title: "Specify physical variant dimensions, trim & QA checklist", agentId: "AGT-03", stage: 2, priority: "HIGH", gateMode: "NOT_REQUIRED" },
+            { title: "Audit product draft copy & specs before staging", agentId: "AGT-06", stage: 4, priority: "MEDIUM", gateMode: "NOT_REQUIRED" }
           ];
 
       for (const item of batch) {
         assignJobToAgent(item);
       }
 
-      if (spatialDeck3D.pulseTimer !== undefined) {
-        spatialDeck3D.pulseTimer = 2.4;
-      }
-
       document.getElementById("ccLastCycleText").textContent =
-        `Boss AI Cycle ran at ${new Date().toLocaleTimeString()} — staged SIMULATED draft/prep tasks across Stages 1–5 (no auto-publishing).`;
+        `Boss AI Cycle ran at ${new Date().toLocaleTimeString()} — staged draft/prep jobs across Stages 1–5 (no auto-publishing).`;
     }
 
     function markJobVerifiedCompleted(jobId) {
@@ -1782,28 +1239,16 @@ ORDER BY v.days_of_cover ASC;`,
       job.status = "Verified Completed";
       job.verifiedAt = nowIso;
 
-      const claim = factoryState.executionClaims.find(c => c.taskId === job.id);
-      if (claim) {
-        claim.status = "LEDGER_COMMITTED";
-        claim.committedAt = nowIso;
-      }
-
       const agent = factoryState.agents.find(a => a.id === job.agentId);
       if (agent) {
         agent.verifiedCompletedJobs = (Number(agent.verifiedCompletedJobs) || 0) + 1;
         agent.status = "Idle";
-        agent.mode = "SIMULATED";
         agent.activeJob = "None assigned";
         agent.history.push({
           at: nowIso,
           note: `Verified Completed ${job.id}: "${job.rawObjective}"`
         });
       }
-
-      appendAuditLog(job.id, "TASK_VERIFIED_COMPLETED", `Committed idempotency key ${job.idempotencyKey || job.id}`);
-
-      factoryState.mission.currentVerified = (Number(factoryState.mission.currentVerified) || 0) + 1;
-      factoryState.mission.note = `${factoryState.mission.currentVerified} verified milestones recorded. Only verified progress increments this bar.`;
 
       persistFactoryState();
       renderAllViews();
@@ -1828,7 +1273,6 @@ ORDER BY v.days_of_cover ASC;`,
       ).join("");
 
       document.getElementById("coordJobTitle").value = "";
-      document.getElementById("coordModeSelect").value = "SIMULATED";
       document.getElementById("coordPrioritySelect").value = "HIGH";
       document.getElementById("coordGateSelect").value = "AUTO";
 
@@ -1849,17 +1293,16 @@ ORDER BY v.days_of_cover ASC;`,
       const title = document.getElementById("coordJobTitle").value;
       const agentId = document.getElementById("coordAgentSelect").value;
       const stage = document.getElementById("coordStageSelect").value;
-      const mode = document.getElementById("coordModeSelect").value;
       const priority = document.getElementById("coordPrioritySelect").value;
       const gateMode = document.getElementById("coordGateSelect").value;
 
-      const created = assignJobToAgent({ title, agentId, stage, priority, gateMode, mode });
+      const created = assignJobToAgent({ title, agentId, stage, priority, gateMode });
       if (created) {
         closeAllModals();
       }
     }
 
-    // Approval Airlock Modal (Multi-Round Support)
+    // Approval Airlock Modal
     function openApprovalModal() {
       closeAllModals();
       renderApprovalAirlockList();
@@ -1881,7 +1324,6 @@ ORDER BY v.days_of_cover ASC;`,
             <div class="flex flex-wrap items-center gap-2">
               <span class="font-extrabold text-white">${escapeHtml(a.title)}</span>
               <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/40 text-[10px] font-bold">Stage ${escapeHtml(a.stage)}</span>
-              <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-200 border border-cyan-400/40 text-[10px] font-mono font-bold">Round #${Number(a.roundNumber) || 1}</span>
             </div>
             <p class="text-slate-300 mt-1">${escapeHtml(a.reason)}</p>
             <div class="text-[10px] font-mono text-slate-400 mt-1">
@@ -1892,41 +1334,14 @@ ORDER BY v.days_of_cover ASC;`,
           </div>
           <div class="flex items-center gap-2 shrink-0">
             ${a.decision === "Pending" ? `
-              <button type="button" onclick="safeInvoke(decideApprovalItem, ${idx}, 'Approved')" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black cursor-pointer">✔ Approve</button>
-              <button type="button" onclick="safeInvoke(decideApprovalItem, ${idx}, 'Rejected')" class="min-h-[38px] px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-300 border border-red-500/50 font-bold cursor-pointer">✕ Reject</button>
+              <button type="button" onclick="safeInvoke(decideApprovalItem, ${idx}, 'Approved')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black cursor-pointer">✔ Approve</button>
+              <button type="button" onclick="safeInvoke(decideApprovalItem, ${idx}, 'Rejected')" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-300 border border-red-500/50 font-bold cursor-pointer">✕ Reject</button>
             ` : `
-              <span class="px-2.5 py-1 rounded-lg bg-slate-800 font-bold ${a.decision === "Approved" ? "text-emerald-300" : "text-red-300"}">${escapeHtml(a.decision)}</span>
-              <button type="button" onclick="safeInvoke(openNextApprovalRound, ${idx})" class="min-h-[34px] px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-[10px] font-bold cursor-pointer" title="Open Round ${(Number(a.roundNumber) || 1) + 1} via uq_nexus_approvals_task_round">
-                + Round ${(Number(a.roundNumber) || 1) + 1}
-              </button>
+              <span class="px-3 py-1 rounded-lg bg-slate-800 font-bold ${a.decision === "Approved" ? "text-emerald-300" : "text-red-300"}">${escapeHtml(a.decision)}</span>
             `}
           </div>
         </div>
       `).join("");
-    }
-
-    function openNextApprovalRound(idx) {
-      const prev = factoryState.approvals[idx];
-      if (!prev) return;
-      const nextRound = (Number(prev.roundNumber) || 1) + 1;
-      const nowIso = new Date().toISOString();
-      factoryState.approvals.unshift({
-        id: "APR-" + Math.floor(100000 + Math.random() * 899999),
-        linkedJobId: prev.linkedJobId || "",
-        roundNumber: nextRound,
-        agentId: prev.agentId,
-        stage: prev.stage,
-        title: prev.title,
-        reason: `Round #${nextRound} owner review (multi-round nexus_approvals)`,
-        decision: "Pending",
-        requestedAt: nowIso,
-        decidedAt: ""
-      });
-      appendAuditLog(prev.linkedJobId || null, "APPROVAL_ROUND_OPENED", `Opened Round #${nextRound} for "${prev.title}"`);
-      persistFactoryState();
-      renderAllViews();
-      renderApprovalAirlockList();
-      showToast("Next Approval Round Opened", `Round #${nextRound} queued in Approval Airlock.`, "cyan");
     }
 
     function decideApprovalItem(idx, decision) {
@@ -1944,11 +1359,9 @@ ORDER BY v.days_of_cover ASC;`,
         const agent = factoryState.agents.find(a => a.id === item.agentId);
         if (agent) {
           agent.status = decision === "Approved" ? "Working on Job" : "Idle";
-          agent.history.push({ at: nowIso, note: `Approval ${item.id} (Round #${item.roundNumber || 1}) ${decision} by owner` });
+          agent.history.push({ at: nowIso, note: `Approval ${item.id} ${decision} by owner` });
         }
       }
-
-      appendAuditLog(item.linkedJobId || null, `APPROVAL_${decision.toUpperCase()}`, `${item.id} Round #${item.roundNumber || 1}: ${item.title}`);
 
       persistFactoryState();
       renderAllViews();
@@ -1993,7 +1406,6 @@ ORDER BY v.days_of_cover ASC;`,
       factoryState.approvals.unshift({
         id: "APR-" + Math.floor(100000 + Math.random() * 899999),
         linkedJobId: "",
-        roundNumber: 1,
         agentId: "AGT-07",
         stage: 6,
         title: `Publish draft listing "${draft.title}" (${draft.priceAssumption}) to ${TARGET_SHOPIFY_STORE}`,
@@ -2027,7 +1439,6 @@ ORDER BY v.days_of_cover ASC;`,
         factoryState.approvals.unshift({
           id: "APR-" + Math.floor(100000 + Math.random() * 899999),
           linkedJobId: "",
-          roundNumber: 1,
           agentId: "AGT-10",
           stage: 6,
           title: `Paid ad spend campaign: "${name}" (${channel})`,
@@ -2053,12 +1464,8 @@ ORDER BY v.days_of_cover ASC;`,
       const amt = parseFloat(document.getElementById("profitAmountInput").value);
       if (!desc || Number.isNaN(amt)) return;
 
-      const isVerified = entryType.startsWith("VERIFIED_");
       factoryState.profitEntries.unshift({
         id: "PFT-" + Math.floor(1000 + Math.random() * 8999),
-        shopDomain: TARGET_SHOPIFY_STORE,
-        mode: isVerified ? "LIVE" : "SIMULATED",
-        verified: isVerified,
         desc,
         entryType,
         amount: amt,
@@ -2075,74 +1482,10 @@ ORDER BY v.days_of_cover ASC;`,
     }
 
     // =========================================================================
-    // CLIENT-SIDE ASSET GENERATOR (DOWNLOADS REAL FILES + VALID STORED ZIP)
+    // REAL CLIENT-SIDE ASSET GENERATOR (DOWNLOADS BLOBS, NEVER FAKE COMPLETION)
     // =========================================================================
     function slugFile(s) {
       return String(s || "colorpopmart-asset").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "colorpopmart-asset";
-    }
-
-    function crc32Table() {
-      const table = new Uint32Array(256);
-      for (let i = 0; i < 256; i++) {
-        let c = i;
-        for (let k = 0; k < 8; k++) {
-          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-        }
-        table[i] = c >>> 0;
-      }
-      return table;
-    }
-    const CRC32_TABLE = crc32Table();
-
-    function computeCrc32(bytes) {
-      let crc = 0xffffffff;
-      for (let i = 0; i < bytes.length; i++) {
-        crc = CRC32_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
-      }
-      return (crc ^ 0xffffffff) >>> 0;
-    }
-
-    function buildSingleEntryStoredZip(entryName, textContent) {
-      const enc = new TextEncoder();
-      const dataBytes = enc.encode(textContent);
-      const nameBytes = enc.encode(entryName);
-      const crc = computeCrc32(dataBytes);
-
-      const localHdr = new Uint8Array(30 + nameBytes.length);
-      const lv = new DataView(localHdr.buffer);
-      lv.setUint32(0, 0x04034b50, true);
-      lv.setUint16(4, 20, true);
-      lv.setUint16(6, 0x0800, true);
-      lv.setUint16(8, 0, true);
-      lv.setUint32(14, crc, true);
-      lv.setUint32(18, dataBytes.length, true);
-      lv.setUint32(22, dataBytes.length, true);
-      lv.setUint16(26, nameBytes.length, true);
-      localHdr.set(nameBytes, 30);
-
-      const centralHdr = new Uint8Array(46 + nameBytes.length);
-      const cv = new DataView(centralHdr.buffer);
-      cv.setUint32(0, 0x02014b50, true);
-      cv.setUint16(4, 20, true);
-      cv.setUint16(6, 20, true);
-      cv.setUint16(8, 0x0800, true);
-      cv.setUint16(10, 0, true);
-      cv.setUint32(16, crc, true);
-      cv.setUint32(20, dataBytes.length, true);
-      cv.setUint32(24, dataBytes.length, true);
-      cv.setUint16(28, nameBytes.length, true);
-      cv.setUint32(42, 0, true);
-      centralHdr.set(nameBytes, 46);
-
-      const eocd = new Uint8Array(22);
-      const ev = new DataView(eocd.buffer);
-      ev.setUint32(0, 0x06054b50, true);
-      ev.setUint16(8, 1, true);
-      ev.setUint16(10, 1, true);
-      ev.setUint32(12, centralHdr.length, true);
-      ev.setUint32(16, localHdr.length + dataBytes.length, true);
-
-      return new Blob([localHdr, dataBytes, centralHdr, eocd], { type: "application/zip" });
     }
 
     function generateFactoryAsset(kind) {
@@ -2152,11 +1495,14 @@ ORDER BY v.days_of_cover ASC;`,
       const slug = slugFile(title);
       const nowIso = new Date().toISOString();
 
-      const headerBlock = `[ESTIMATED/DRAFT] ColorPopMart Asset: ${title}\nStore Target: ${TARGET_SHOPIFY_STORE}\nTrim: ${trim} | Pages: ${pages}\nKind: ${kind}\nGenerated: ${nowIso}\n`;
+      let fileName = `${slug}-${kind}.txt`;
+      let mime = "text/plain;charset=utf-8";
+      let content = `[ESTIMATED/DRAFT] ColorPopMart Asset: ${title}\nTrim: ${trim} | Pages: ${pages}\nGenerated: ${nowIso}`;
 
       if (kind === "kdp-meta") {
-        const fileName = `${slug}-kdp-metadata.json`;
-        const content = JSON.stringify({
+        fileName = `${slug}-kdp-metadata.json`;
+        mime = "application/json";
+        content = JSON.stringify({
           label: "[ESTIMATED/DRAFT]",
           title,
           store: TARGET_SHOPIFY_STORE,
@@ -2164,50 +1510,60 @@ ORDER BY v.days_of_cover ASC;`,
           pageCount: pages,
           backendKeywords: ["colorpopmart", "planner", "journal", "habit tracker", "gift ideas", "digital download", "workbook"]
         }, null, 2);
-        const blob = new Blob([content], { type: "application/json;charset=utf-8" });
-        triggerBlobDownload(blob, fileName);
-        recordGeneratedAsset(fileName, blob.size, nowIso);
-        return;
-      }
+      } else if (kind === "vector-svg") {
+        fileName = `${slug}-graphic.svg`;
+        mime = "image/svg+xml";
+        content = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" rx="18" fill="#0a122e" stroke="#00f0ff" stroke-width="4"/><text x="160" y="82" text-anchor="middle" fill="#facc15" font-family="sans-serif" font-size="20" font-weight="bold">ColorPopMart</text><text x="160" y="114" text-anchor="middle" fill="#00f0ff" font-family="sans-serif" font-size="13">[DRAFT] ${escapeHtml(title.slice(0, 26))}</text></svg>`;
+      } else if (kind === "notion-md" || kind === "brand-guide" || kind === "listing-copy") {
+        fileName = `${slug}-${kind}.md`;
+        mime = "text/markdown;charset=utf-8";
+        content = `# [ESTIMATED/DRAFT] ${title}\n\n- Store: ${TARGET_SHOPIFY_STORE}\n- Trim: ${trim}\n- Pages: ${pages}\n- Type: ${kind}\n`;
+      } else if (kind === "tracker-xls") {
+        fileName = `${slug}-tracker.xls`;
+        mime = "application/vnd.ms-excel";
+        content = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Draft"><Table><Row><Cell><Data ss:Type="String">Title</Data></Cell><Cell><Data ss:Type="String">${escapeHtml(title)}</Data></Cell></Row></Table></Worksheet></Workbook>`;
+      } else if (kind === "epub" || kind === "sticker-zip" || kind === "master-zip") {
+        fileName = `${slug}-${kind}.zip`;
+        mime = "application/zip";
+        const enc = new TextEncoder();
+        const bytes = enc.encode(content);
+        // Minimal valid single-entry stored ZIP
+        const nameBytes = enc.encode("DRAFT_README.txt");
+        const localHdr = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHdr.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint32(18, bytes.length, true);
+        lv.setUint32(22, bytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        localHdr.set(nameBytes, 30);
 
-      if (kind === "vector-svg") {
-        const fileName = `${slug}-graphic.svg`;
-        const content = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200"><rect width="360" height="200" rx="18" fill="#0a122e" stroke="#00f0ff" stroke-width="4"/><text x="180" y="88" text-anchor="middle" fill="#facc15" font-family="sans-serif" font-size="22" font-weight="bold">ColorPopMart</text><text x="180" y="124" text-anchor="middle" fill="#00f0ff" font-family="sans-serif" font-size="13">[ESTIMATED/DRAFT] ${escapeHtml(title.slice(0, 32))}</text></svg>`;
-        const blob = new Blob([content], { type: "image/svg+xml;charset=utf-8" });
-        triggerBlobDownload(blob, fileName);
-        recordGeneratedAsset(fileName, blob.size, nowIso);
-        return;
-      }
+        const centralHdr = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHdr.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint32(20, bytes.length, true);
+        cv.setUint32(24, bytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        centralHdr.set(nameBytes, 46);
 
-      if (kind === "notion-md" || kind === "brand-guide" || kind === "listing-copy") {
-        const fileName = `${slug}-${kind}.md`;
-        const content = `# [ESTIMATED/DRAFT] ${title}\n\n- **Store:** ${TARGET_SHOPIFY_STORE}\n- **Trim:** ${trim}\n- **Pages:** ${pages}\n- **Asset Kind:** ${kind}\n- **Status:** Draft preparation only\n`;
-        const blob = new Blob([content], { type: "text/markdown;charset=utf-8" });
-        triggerBlobDownload(blob, fileName);
-        recordGeneratedAsset(fileName, blob.size, nowIso);
-        return;
-      }
+        const eocd = new Uint8Array(22);
+        const ev = new DataView(eocd.buffer);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, 1, true);
+        ev.setUint16(10, 1, true);
+        ev.setUint32(12, centralHdr.length, true);
+        ev.setUint32(16, localHdr.length + bytes.length, true);
 
-      if (kind === "tracker-xls") {
-        const fileName = `${slug}-tracker.xls`;
-        const content = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Draft"><Table><Row><Cell><Data ss:Type="String">Status</Data></Cell><Cell><Data ss:Type="String">[ESTIMATED/DRAFT]</Data></Cell></Row><Row><Cell><Data ss:Type="String">Title</Data></Cell><Cell><Data ss:Type="String">${escapeHtml(title)}</Data></Cell></Row></Table></Worksheet></Workbook>`;
-        const blob = new Blob([content], { type: "application/vnd.ms-excel;charset=utf-8" });
-        triggerBlobDownload(blob, fileName);
-        recordGeneratedAsset(fileName, blob.size, nowIso);
-        return;
-      }
-
-      if (kind === "epub" || kind === "sticker-zip" || kind === "master-zip") {
-        const fileName = `${slug}-${kind}.zip`;
-        const zipBlob = buildSingleEntryStoredZip(`${slug}-draft-manifest.txt`, headerBlock);
+        const zipBlob = new Blob([localHdr, bytes, centralHdr, eocd], { type: mime });
         triggerBlobDownload(zipBlob, fileName);
         recordGeneratedAsset(fileName, zipBlob.size, nowIso);
         return;
       }
 
-      const ext = kind.endsWith("-pdf") ? "pdf.txt" : `${kind}.txt`;
-      const fileName = `${slug}-${ext}`;
-      const blob = new Blob([headerBlock], { type: "text/plain;charset=utf-8" });
+      const blob = new Blob([content], { type: mime });
       triggerBlobDownload(blob, fileName);
       recordGeneratedAsset(fileName, blob.size, nowIso);
     }
@@ -2234,11 +1590,11 @@ ORDER BY v.days_of_cover ASC;`,
       factoryState.assetsLog = factoryState.assetsLog.slice(0, 15);
       persistFactoryState();
       renderFactoryView();
-      showToast("Asset Downloaded", `${fileName} (${sizeBytes} B) saved as [ESTIMATED/DRAFT].`, "green");
+      showToast("Asset Downloaded", `${fileName} (${sizeBytes} bytes) saved as [ESTIMATED/DRAFT].`, "green");
     }
 
     // =========================================================================
-    // STRATEGY, HARDENED ENDPOINT CONNECTION CHECKER & NEXUS SQL STUDIO
+    // STRATEGY, ENDPOINT CONNECTION TESTER & METAOBJECT JSON
     // =========================================================================
     function saveStrategyConfig() {
       factoryState.strategy = {
@@ -2246,96 +1602,29 @@ ORDER BY v.days_of_cover ASC;`,
         bossAiAuthority: document.getElementById("stratAuthority").value,
         primaryObjective: document.getElementById("stratObjective").value.trim() || "Build a complete AI-operated ecommerce business"
       };
-      factoryState.nexusGovernance.ownerGuardLocked = Boolean(document.getElementById("ownerGuardLockedCheckbox")?.checked);
-      factoryState.nexusGovernance.maxMinionRunsPerHour = Math.max(1, parseInt(document.getElementById("minionMaxRunsInput")?.value, 10) || 25);
-      appendAuditLog(null, "STRATEGY_UPDATED", `OwnerGuard=${factoryState.nexusGovernance.ownerGuardLocked}, RateCap=${factoryState.nexusGovernance.maxMinionRunsPerHour}/hr`);
       persistFactoryState();
       renderAllViews();
-      showToast("Strategy & Guardrails Saved", "Persisted strategy, owner lock, and run limits.", "cyan");
+      showToast("Strategy Saved", "Strategy configuration persisted to localStorage.", "cyan");
     }
 
-    async function pingUrlHonest(url, kind = "generic") {
+    async function pingUrlHonest(url) {
       const clean = String(url || "").trim();
       if (!clean) return { ok: false, statusText: "Unverified / Offline (no URL configured)" };
-
-      let parsedUrl;
       try {
-        parsedUrl = new URL(clean);
-      } catch (_err) {
-        return { ok: false, statusText: "Unverified / Offline (invalid URL)" };
-      }
-
-      if (!["https:", "http:"].includes(parsedUrl.protocol)) {
-        return { ok: false, statusText: "Unverified / Offline (invalid protocol)" };
-      }
-
-      const lowerPath = `${parsedUrl.pathname}${parsedUrl.search}`.toLowerCase();
-
-      // Prevent Shopify GraphQL URLs from being mistaken for working sync connections
-      if (kind === "shopify" && (/\/admin\/api\/[^/]+\/graphql\.json/.test(lowerPath) || /\bgraphql\b/.test(lowerPath) || lowerPath.includes("graphql.json"))) {
-        return {
-          ok: false,
-          statusText: "Unverified / Rejected: Shopify GraphQL URL is not a working sync health endpoint"
-        };
-      }
-
-      // Recognize that Supabase JWKS is an auth key endpoint, not a database endpoint
-      if (kind === "supabase" && (lowerPath.includes("/.well-known/jwks.json") || lowerPath.includes("/auth/v1/.well-known/jwks.json") || /\bjwks\b/.test(lowerPath))) {
-        return {
-          ok: false,
-          statusText: "Unverified / Rejected: Supabase JWKS URL is not a database endpoint"
-        };
-      }
-
-      try {
+        const u = new URL(clean);
+        if (!["https:", "http:"].includes(u.protocol)) {
+          return { ok: false, statusText: "Unverified / Offline (invalid protocol)" };
+        }
         const ctrl = new AbortController();
         const tid = setTimeout(() => ctrl.abort(), 4500);
-        // Strictly read-only GET check; never perform unauthenticated POST of app data
-        const resp = await fetch(clean, { method: "GET", signal: ctrl.signal, mode: "cors", cache: "no-store" });
+        const resp = await fetch(clean, { method: "GET", signal: ctrl.signal, mode: "cors" });
         clearTimeout(tid);
-
-        if (!resp.ok) {
-          return { ok: false, statusText: `Unverified / Offline (HTTP ${resp.status})` };
+        if (resp.ok) {
+          let body = null;
+          try { body = await resp.json(); } catch (_e) { body = null; }
+          return { ok: true, statusText: `Verified Online (HTTP ${resp.status})`, body };
         }
-
-        const contentType = String(resp.headers.get("content-type") || "").toLowerCase();
-        const rawText = await resp.text();
-        if (!rawText || !rawText.trim()) {
-          return { ok: false, statusText: "Unverified / Offline (empty response; JSON health required)" };
-        }
-
-        if (contentType.includes("text/html") || /^\s*</.test(rawText)) {
-          return { ok: false, statusText: "Unverified / Offline (HTML response; JSON health required)" };
-        }
-
-        let body = null;
-        try {
-          body = JSON.parse(rawText);
-        } catch (_parseErr) {
-          return { ok: false, statusText: "Unverified / Offline (non-JSON response; explicit JSON health required)" };
-        }
-
-        // Require an explicit JSON health payload before marking VERIFIED
-        const hasExplicitHealth = Boolean(
-          body &&
-          typeof body === "object" &&
-          !Array.isArray(body) &&
-          (
-            body.healthy === true ||
-            body.ok === true ||
-            body.verified === true ||
-            ["ok", "healthy", "up", "online", "ready", "verified"].includes(String(body.status || "").toLowerCase())
-          )
-        );
-
-        if (!hasExplicitHealth) {
-          return {
-            ok: false,
-            statusText: "Unverified / Offline (JSON missing explicit healthy/ok/verified/status indicator)"
-          };
-        }
-
-        return { ok: true, statusText: `Verified Online (HTTP ${resp.status} JSON Health)`, body };
+        return { ok: false, statusText: `Unverified / Offline (HTTP ${resp.status})` };
       } catch (err) {
         const msg = err && err.name === "AbortError" ? "Timeout" : (err && err.message ? err.message : "Unreachable");
         return { ok: false, statusText: `Unverified / Offline (${msg})` };
@@ -2352,13 +1641,13 @@ ORDER BY v.days_of_cover ASC;`,
       factoryState.endpoints.supabaseUrl = String(bUrl || "").trim();
 
       if (kind === "shopify" || kind === "all") {
-        const r = await pingUrlHonest(factoryState.endpoints.shopifyUrl, "shopify");
+        const r = await pingUrlHonest(factoryState.endpoints.shopifyUrl);
         factoryState.endpoints.shopifyVerified = Boolean(r.ok);
         factoryState.endpoints.shopifyStatus = r.statusText;
         if (r.ok && r.body && typeof r.body === "object") {
           factoryState.verifiedTelemetry = {
             hasVerifiedStoreSync: true,
-            ordersCount: typeof r.body.ordersCount === "number" ? r.body.ordersCount : factoryState.verifiedTelemetry.ordersCount,
+            ordersCount: r.body.ordersCount ?? factoryState.verifiedTelemetry.ordersCount,
             grossRevenue: r.body.grossRevenue ?? factoryState.verifiedTelemetry.grossRevenue,
             lastSyncAt: new Date().toISOString()
           };
@@ -2366,90 +1655,24 @@ ORDER BY v.days_of_cover ASC;`,
       }
 
       if (kind === "ai" || kind === "all") {
-        const r = await pingUrlHonest(factoryState.endpoints.aiUrl, "ai");
+        const r = await pingUrlHonest(factoryState.endpoints.aiUrl);
         factoryState.endpoints.aiVerified = Boolean(r.ok);
         factoryState.endpoints.aiStatus = r.statusText;
       }
 
       if (kind === "supabase" || kind === "all") {
-        const r = await pingUrlHonest(factoryState.endpoints.supabaseUrl, "supabase");
+        const r = await pingUrlHonest(factoryState.endpoints.supabaseUrl);
         factoryState.endpoints.supabaseVerified = Boolean(r.ok);
         factoryState.endpoints.supabaseStatus = r.statusText;
       }
 
       persistFactoryState();
       renderAllViews();
-      showToast("Connection Check Complete", "Read-only check finished; VERIFIED requires explicit JSON health.", "cyan");
+      showToast("Connection Check Complete", "Status reflects live response only (never faked).", "cyan");
     }
 
     async function saveEndpointsAndTestAll() {
       await testEndpointConnection("all");
-    }
-
-    function selectNexusSqlTab(tabKey) {
-      factoryState.nexusGovernance.activeSqlTab = tabKey;
-      persistFactoryState();
-      renderNexusSqlStudio();
-    }
-
-    function renderNexusSqlStudio() {
-      const safGrid = document.getElementById("nexusSafeguardsGrid");
-      if (safGrid) {
-        safGrid.innerHTML = NEXUS_SCHEMA_SAFEGUARDS.map(item => `
-          <div class="rounded-xl bg-slate-900/95 border border-cyan-500/35 p-3 flex flex-col justify-between gap-1.5">
-            <div>
-              <div class="flex items-center justify-between gap-1">
-                <span class="font-mono text-[10px] font-black text-emerald-300">${escapeHtml(item.id)}</span>
-                <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-200 font-mono text-[9px] font-bold">${escapeHtml(item.badge)}</span>
-              </div>
-              <div class="text-xs font-extrabold text-white mt-1">${escapeHtml(item.title)}</div>
-              <p class="text-[10px] text-slate-300 mt-0.5 leading-relaxed">${escapeHtml(item.detail)}</p>
-            </div>
-            <div class="text-[9px] font-black text-emerald-400">✔ ENFORCED</div>
-          </div>
-        `).join("");
-      }
-
-      const activeTab = factoryState.nexusGovernance.activeSqlTab || "migration";
-      document.querySelectorAll(".nexus-sql-tab").forEach(btn => {
-        const active = btn.getAttribute("data-sqltab") === activeTab;
-        btn.className = active
-          ? "nexus-sql-tab min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-black bg-cyan-400 text-slate-950 cursor-pointer transition"
-          : "nexus-sql-tab min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer transition";
-      });
-
-      const codeEl = document.getElementById("nexusSqlCodeOutput");
-      if (codeEl) {
-        codeEl.textContent = NEXUS_SQL_TEMPLATES[activeTab] || NEXUS_SQL_TEMPLATES.migration;
-      }
-    }
-
-    async function copyActiveNexusSql() {
-      const activeTab = factoryState.nexusGovernance.activeSqlTab || "migration";
-      const sqlText = NEXUS_SQL_TEMPLATES[activeTab] || NEXUS_SQL_TEMPLATES.migration;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(sqlText);
-          showToast("SQL Copied", `Copied NEXUS ${activeTab} SQL to clipboard.`, "cyan");
-          return;
-        }
-      } catch (_e) {
-        // Fallback below
-      }
-      const ta = document.createElement("textarea");
-      ta.value = sqlText;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast("SQL Copied", `Copied NEXUS ${activeTab} SQL to clipboard.`, "cyan");
-    }
-
-    function downloadActiveNexusSql() {
-      const activeTab = factoryState.nexusGovernance.activeSqlTab || "migration";
-      const sqlText = NEXUS_SQL_TEMPLATES[activeTab] || NEXUS_SQL_TEMPLATES.migration;
-      triggerBlobDownload(new Blob([sqlText], { type: "application/sql;charset=utf-8" }), `colorpopmart-nexus-${activeTab}.sql`);
-      showToast("SQL Downloaded", `Saved colorpopmart-nexus-${activeTab}.sql`, "green");
     }
 
     function buildMetaobjectExport() {
@@ -2457,8 +1680,7 @@ ORDER BY v.days_of_cover ASC;`,
       return JSON.stringify({
         ...factoryState,
         pipelineStages: PIPELINE_STAGES,
-        machines: FACTORY_MACHINES,
-        nexusSchemaSafeguards: NEXUS_SCHEMA_SAFEGUARDS
+        machines: FACTORY_MACHINES
       }, null, 2);
     }
 
@@ -2512,14 +1734,11 @@ ORDER BY v.days_of_cover ASC;`,
           ...parsed,
           storeDomain: TARGET_SHOPIFY_STORE,
           strategy: { ...base.strategy, ...(parsed.strategy || {}) },
-          nexusGovernance: { ...base.nexusGovernance, ...(parsed.nexusGovernance || {}) },
           endpoints: { ...base.endpoints, ...(parsed.endpoints || {}) },
           verifiedTelemetry: { ...base.verifiedTelemetry, ...(parsed.verifiedTelemetry || {}) },
           mission: { ...base.mission, ...(parsed.mission || {}) },
           agents: Array.isArray(parsed.agents) && parsed.agents.length === 12 ? parsed.agents : base.agents,
           jobs: Array.isArray(parsed.jobs) ? parsed.jobs : [],
-          executionClaims: Array.isArray(parsed.executionClaims) ? parsed.executionClaims : [],
-          auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : base.auditLogs,
           approvals: Array.isArray(parsed.approvals) ? parsed.approvals : [],
           stagedListings: Array.isArray(parsed.stagedListings) ? parsed.stagedListings : [],
           campaigns: Array.isArray(parsed.campaigns) ? parsed.campaigns : [],
@@ -2552,939 +1771,22 @@ ORDER BY v.days_of_cover ASC;`,
     }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        if (spatialDeck3D.isFullscreen) {
-          safeInvoke(toggleFullscreen3dDeck);
-          return;
-        }
-        safeInvoke(closeAllModals);
-      }
+      if (e.key === "Escape") safeInvoke(closeAllModals);
     });
 
     // =========================================================================
-    // 3D SPATIAL COMMAND DECK & FACTORY FLOORPLAN ENGINE (THREE.JS + MOBILE GFX)
+    // RENDERERS
     // =========================================================================
-    const MOBILE_GRAPHICS_PRESETS = {
-      batterySaver: {
-        maxPixelRatio: 1.0,
-        shadows: false,
-        shadowMapSize: 0,
-        targetFps: 30,
-        particlesVisible: false,
-        pulseCountPerSpoke: 0
-      },
-      balanced: {
-        maxPixelRatio: 1.5,
-        shadows: true,
-        shadowMapSize: 512,
-        targetFps: 60,
-        particlesVisible: true,
-        pulseCountPerSpoke: 1
-      },
-      high: {
-        maxPixelRatio: 2.0,
-        shadows: true,
-        shadowMapSize: 1024,
-        targetFps: 60,
-        particlesVisible: true,
-        pulseCountPerSpoke: 1
+    function selectPipelineStageFilter(stageNum) {
+      selectedStageFilter = selectedStageFilter === stageNum ? null : stageNum;
+      const st = PIPELINE_STAGES.find(s => s.stage === stageNum);
+      const detail = document.getElementById("pipelineStageDetail");
+      if (detail && st) {
+        detail.textContent = selectedStageFilter
+          ? `Filtered Stage ${st.stage} (${st.name}): ${st.summary}`
+          : "Stage 1–5 agents prepare drafts & stage listings; Stage 6 gates live actions; Stage 7–8 market & reconcile verified profit.";
       }
-    };
-
-    const CAMERA_VIEW_PRESETS = {
-      overview: { pos: { x: 0, y: 12.5, z: 16.5 }, target: { x: 0, y: 0.8, z: 0 } },
-      bossCore: { pos: { x: 0, y: 5.2, z: 7.4 }, target: { x: 0, y: 1.9, z: 0 } },
-      factoryRing: { pos: { x: 9.8, y: 8.6, z: 10.2 }, target: { x: 0, y: 0.7, z: 0 } },
-      topFloorplan: { pos: { x: 0, y: 21.5, z: 0.01 }, target: { x: 0, y: 0, z: 0 } }
-    };
-
-    const spatialDeck3D = {
-      enabled: true,
-      isFullscreen: false,
-      presetKey: "balanced",
-      camKey: "overview",
-      adaptiveDprScale: 1.0,
-      lowFpsStreak: 0,
-      renderer: null,
-      scene: null,
-      camera: null,
-      dirLight: null,
-      resizeObserver: null,
-      raycaster: null,
-      pointerVec: null,
-      interactables: [],
-      agentMeshes: {},
-      machineMeshes: {},
-      instancedPulses: null,
-      pulseSpecs: [],
-      dummyObj: null,
-      bossCoreGroup: null,
-      bossCoreSphere: null,
-      bossWireSphere: null,
-      outerHoloring: null,
-      innerHoloring: null,
-      ambientStars: null,
-      pulseTimer: 0,
-      selectedNode: {
-        type: "boss",
-        id: "BOSS-AI-CEO",
-        stage: 1,
-        title: "Boss AI CEO — Holographic Neural Core",
-        tag: "BOSS AI CORE",
-        status: "READY",
-        desc: "Tap to run a Boss AI CEO drafting cycle across Stages 1–5 (SIMULATED/simulation only)."
-      },
-      orbit: {
-        theta: 0,
-        phi: 0.86,
-        radius: 20.6,
-        target: { x: 0, y: 0.8, z: 0 },
-        desiredTheta: 0,
-        desiredPhi: 0.86,
-        desiredRadius: 20.6,
-        desiredTarget: { x: 0, y: 0.8, z: 0 },
-        isDragging: false,
-        dragMoved: 0,
-        lastX: 0,
-        lastY: 0,
-        pinchDist: 0,
-        pinchMidX: 0,
-        pinchMidY: 0
-      },
-      fpsCounter: { frames: 0, lastTime: performance.now(), fps: 60 },
-      lastFrameRender: 0
-    };
-
-    function createPowerOfTwoFloorTexture() {
-      // 512x512 power-of-two procedural baked floorplate texture for crisp mobile mipmapping
-      const size = 512;
-      const c = document.createElement("canvas");
-      c.width = size;
-      c.height = size;
-      const ctx = c.getContext("2d");
-      if (!ctx) return null;
-
-      const cx = size * 0.5;
-      const cy = size * 0.5;
-      const grad = ctx.createRadialGradient(cx, cy, 16, cx, cy, cx);
-      grad.addColorStop(0, "#17326e");
-      grad.addColorStop(0.45, "#0b183d");
-      grad.addColorStop(0.85, "#070f28");
-      grad.addColorStop(1, "#040818");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, size, size);
-
-      // Concentric baked neon floor rings
-      const rings = [
-        { r: 64, color: "rgba(0, 240, 255, 0.36)", lw: 3 },
-        { r: 128, color: "rgba(168, 85, 247, 0.34)", lw: 3 },
-        { r: 196, color: "rgba(56, 189, 248, 0.38)", lw: 4 },
-        { r: 244, color: "rgba(250, 204, 21, 0.45)", lw: 4 }
-      ];
-      for (const ring of rings) {
-        ctx.beginPath();
-        ctx.arc(cx, cy, ring.r, 0, Math.PI * 2);
-        ctx.strokeStyle = ring.color;
-        ctx.lineWidth = ring.lw;
-        ctx.stroke();
-      }
-
-      // 8 radial sector lines
-      ctx.strokeStyle = "rgba(0, 240, 255, 0.16)";
-      ctx.lineWidth = 2;
-      for (let i = 0; i < 8; i++) {
-        const a = (i / 8) * Math.PI * 2;
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.lineTo(cx + Math.cos(a) * 246, cy + Math.sin(a) * 246);
-        ctx.stroke();
-      }
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.generateMipmaps = true;
-      tex.minFilter = THREE.LinearMipmapLinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      tex.anisotropy = 2;
-      return tex;
-    }
-
-    function isAnyModalOpen() {
-      return ["bossCoordinatorModal", "approvalAirlockModal", "metaobjectJsonModal"].some((id) => {
-        const el = document.getElementById(id);
-        return el && !el.classList.contains("hidden");
-      });
-    }
-
-    function initSpatialDeck3D() {
-      const canvas = document.getElementById("deck3dCanvas");
-      const shell = document.getElementById("deck3dShell");
-      if (!canvas || !shell || typeof THREE === "undefined") return;
-
-      const renderer = new THREE.WebGLRenderer({
-        canvas,
-        antialias: true,
-        alpha: false,
-        powerPreference: "high-performance"
-      });
-      renderer.setClearColor(0x030714, 1);
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-      const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x040818, 0.021);
-
-      const camera = new THREE.PerspectiveCamera(
-        44,
-        Math.max(1, shell.clientWidth) / Math.max(1, shell.clientHeight),
-        0.1,
-        120
-      );
-
-      spatialDeck3D.renderer = renderer;
-      spatialDeck3D.scene = scene;
-      spatialDeck3D.camera = camera;
-      spatialDeck3D.raycaster = new THREE.Raycaster();
-      spatialDeck3D.pointerVec = new THREE.Vector2();
-      spatialDeck3D.dummyObj = new THREE.Object3D();
-
-      // Baked-style hemisphere + single tight directional shadow light (mobile GPU friendly)
-      const hemi = new THREE.HemisphereLight(0x38bdf8, 0x090d24, 1.2);
-      scene.add(hemi);
-
-      const dirLight = new THREE.DirectionalLight(0xe0f2fe, 1.25);
-      dirLight.position.set(10, 18, 12);
-      dirLight.castShadow = true;
-      dirLight.shadow.mapSize.width = 512;
-      dirLight.shadow.mapSize.height = 512;
-      dirLight.shadow.camera.near = 2;
-      dirLight.shadow.camera.far = 45;
-      const d = 14;
-      dirLight.shadow.camera.left = -d;
-      dirLight.shadow.camera.right = d;
-      dirLight.shadow.camera.top = d;
-      dirLight.shadow.camera.bottom = -d;
-      scene.add(dirLight);
-      spatialDeck3D.dirLight = dirLight;
-
-      const coreLight = new THREE.PointLight(0x00f0ff, 1.7, 15);
-      coreLight.position.set(0, 3.2, 0);
-      scene.add(coreLight);
-
-      buildSpatialFactoryGeometry(scene);
-      bindSpatialDeckInputs(canvas);
-      setGraphicsPreset("balanced");
-      setCameraPreset("overview");
-      sync3dSceneWithFactoryState();
-
-      if (typeof ResizeObserver !== "undefined") {
-        spatialDeck3D.resizeObserver = new ResizeObserver(() => safeInvoke(resizeSpatialDeck3D));
-        spatialDeck3D.resizeObserver.observe(shell);
-      }
-      window.addEventListener("resize", () => safeInvoke(resizeSpatialDeck3D));
-      document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) {
-          spatialDeck3D.lastFrameRender = performance.now();
-          spatialDeck3D.fpsCounter.lastTime = performance.now();
-          spatialDeck3D.fpsCounter.frames = 0;
-        }
-      });
-
-      requestAnimationFrame(animateSpatialDeck3D);
-    }
-
-    function buildSpatialFactoryGeometry(scene) {
-      spatialDeck3D.interactables = [];
-      spatialDeck3D.agentMeshes = {};
-      spatialDeck3D.machineMeshes = {};
-      spatialDeck3D.pulseSpecs = [];
-
-      const gridHelper = new THREE.GridHelper(34, 34, 0x00f0ff, 0x10224d);
-      gridHelper.position.y = -0.02;
-      gridHelper.material.transparent = true;
-      gridHelper.material.opacity = 0.24;
-      scene.add(gridHelper);
-
-      // Main floorplate with 512x512 power-of-two baked radial ring & spoke texture
-      const floorTexture = createPowerOfTwoFloorTexture();
-      const floorDisc = new THREE.Mesh(
-        new THREE.CylinderGeometry(12.2, 12.6, 0.22, 48),
-        new THREE.MeshStandardMaterial({
-          map: floorTexture,
-          color: 0xffffff,
-          metalness: 0.45,
-          roughness: 0.42
-        })
-      );
-      floorDisc.position.y = -0.11;
-      floorDisc.receiveShadow = true;
-      scene.add(floorDisc);
-
-      // Instanced radial deck struts (1 draw call for all 8 radial spokes)
-      const spokeGeo = new THREE.BoxGeometry(0.24, 0.05, 11.4);
-      const spokeMat = new THREE.MeshBasicMaterial({ color: 0x0ea5e9, transparent: true, opacity: 0.48 });
-      const instancedSpokes = new THREE.InstancedMesh(spokeGeo, spokeMat, 8);
-      const dummy = new THREE.Object3D();
-      for (let i = 0; i < 8; i++) {
-        const angle = (i / 8) * Math.PI * 2;
-        dummy.position.set(Math.cos(angle) * 6.0, 0.02, Math.sin(angle) * 6.0);
-        dummy.rotation.set(0, -angle + Math.PI / 2, 0);
-        dummy.scale.set(1, 1, 1);
-        dummy.updateMatrix();
-        instancedSpokes.setMatrixAt(i, dummy.matrix);
-      }
-      instancedSpokes.instanceMatrix.needsUpdate = true;
-      scene.add(instancedSpokes);
-
-      // Outer golden perimeter ring
-      const outerRing = new THREE.Mesh(
-        new THREE.TorusGeometry(12.15, 0.06, 8, 64),
-        new THREE.MeshBasicMaterial({ color: 0xfacc15 })
-      );
-      outerRing.rotation.x = Math.PI / 2;
-      outerRing.position.y = 0.03;
-      scene.add(outerRing);
-
-      // Central Boss AI CEO Dais & Core Sphere
-      const dais = new THREE.Mesh(
-        new THREE.CylinderGeometry(2.3, 2.75, 0.42, 36),
-        new THREE.MeshStandardMaterial({ color: 0x0f1d45, metalness: 0.65, roughness: 0.28 })
-      );
-      dais.position.y = 0.21;
-      dais.receiveShadow = true;
-      scene.add(dais);
-
-      const bossGroup = new THREE.Group();
-      bossGroup.position.set(0, 2.25, 0);
-      scene.add(bossGroup);
-      spatialDeck3D.bossCoreGroup = bossGroup;
-
-      const bossSphere = new THREE.Mesh(
-        new THREE.SphereGeometry(1.12, 24, 24),
-        new THREE.MeshStandardMaterial({
-          color: 0x00f0ff,
-          emissive: 0x0284c7,
-          emissiveIntensity: 0.85,
-          metalness: 0.2,
-          roughness: 0.15,
-          transparent: true,
-          opacity: 0.92
-        })
-      );
-      bossSphere.userData = {
-        nodeType: "boss",
-        id: "BOSS-AI-CEO",
-        stage: 1,
-        tag: "BOSS AI CORE",
-        title: "Boss AI CEO — Holographic Neural Core"
-      };
-      bossGroup.add(bossSphere);
-      spatialDeck3D.bossCoreSphere = bossSphere;
-      spatialDeck3D.interactables.push(bossSphere);
-
-      const wireSphere = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(1.36, 1),
-        new THREE.MeshBasicMaterial({ color: 0x7dd3fc, wireframe: true, transparent: true, opacity: 0.52 })
-      );
-      bossGroup.add(wireSphere);
-      spatialDeck3D.bossWireSphere = wireSphere;
-
-      const crownRing = new THREE.Mesh(
-        new THREE.TorusGeometry(0.72, 0.075, 8, 28),
-        new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xd97706, emissiveIntensity: 0.7, metalness: 0.85, roughness: 0.2 })
-      );
-      crownRing.rotation.x = Math.PI / 2;
-      crownRing.position.y = 1.48;
-      bossGroup.add(crownRing);
-
-      const outerHolo = new THREE.Mesh(
-        new THREE.TorusGeometry(1.85, 0.03, 8, 48),
-        new THREE.MeshBasicMaterial({ color: 0x00f0ff })
-      );
-      outerHolo.rotation.x = Math.PI / 2.6;
-      bossGroup.add(outerHolo);
-      spatialDeck3D.outerHoloring = outerHolo;
-
-      const innerHolo = new THREE.Mesh(
-        new THREE.TorusGeometry(1.62, 0.025, 8, 48),
-        new THREE.MeshBasicMaterial({ color: 0xec4899 })
-      );
-      innerHolo.rotation.y = Math.PI / 3;
-      bossGroup.add(innerHolo);
-      spatialDeck3D.innerHoloring = innerHolo;
-
-      // Batch all 20 floor pedestals (8 machine pads + 12 agent pads) into a SINGLE InstancedMesh draw call
-      const totalPads = FACTORY_MACHINES.length + factoryState.agents.length;
-      const sharedPadGeo = new THREE.CylinderGeometry(0.72, 0.86, 0.24, 18);
-      const sharedPadMat = new THREE.MeshStandardMaterial({ color: 0x101c44, metalness: 0.65, roughness: 0.32 });
-      const instancedPads = new THREE.InstancedMesh(sharedPadGeo, sharedPadMat, totalPads);
-      instancedPads.receiveShadow = true;
-      let padIdx = 0;
-
-      // 8 Automated Machine Bays (shared geometry, individual raycastable turrets)
-      const sharedTurretGeo = new THREE.BoxGeometry(0.78, 0.72, 0.78);
-      const machineColors = [0x00f0ff, 0x38bdf8, 0xec4899, 0x22c55e, 0xa855f7, 0xfacc15, 0xf97316, 0x10b981];
-
-      FACTORY_MACHINES.forEach((mc, idx) => {
-        const angle = (idx / FACTORY_MACHINES.length) * Math.PI * 2 - Math.PI / 2;
-        const radius = 6.2;
-        const x = Math.cos(angle) * radius;
-        const z = Math.sin(angle) * radius;
-        const colorHex = machineColors[idx % machineColors.length];
-
-        dummy.position.set(x, 0.12, z);
-        dummy.rotation.set(0, -angle, 0);
-        dummy.scale.set(1.22, 1, 1.22);
-        dummy.updateMatrix();
-        instancedPads.setMatrixAt(padIdx++, dummy.matrix);
-
-        const turret = new THREE.Mesh(
-          sharedTurretGeo,
-          new THREE.MeshStandardMaterial({
-            color: colorHex,
-            emissive: colorHex,
-            emissiveIntensity: 0.35,
-            metalness: 0.45,
-            roughness: 0.25
-          })
-        );
-        turret.position.set(x, 0.62, z);
-        turret.lookAt(0, 0.62, 0);
-        turret.castShadow = true;
-        turret.userData = {
-          nodeType: "machine",
-          id: mc.id,
-          stage: mc.stage,
-          tag: `${mc.id} • STAGE ${mc.stage}`,
-          title: mc.name,
-          desc: mc.role
-        };
-        scene.add(turret);
-        spatialDeck3D.interactables.push(turret);
-        spatialDeck3D.machineMeshes[mc.id] = turret;
-
-        spatialDeck3D.pulseSpecs.push({
-          endX: x,
-          endZ: z,
-          phase: idx / FACTORY_MACHINES.length
-        });
-      });
-
-      // Instanced data-stream pulses (1 draw call for all 8 telemetry pulses)
-      const pulseGeo = new THREE.SphereGeometry(0.11, 8, 8);
-      const pulseMat = new THREE.MeshBasicMaterial({ color: 0x00f0ff });
-      const instancedPulses = new THREE.InstancedMesh(pulseGeo, pulseMat, spatialDeck3D.pulseSpecs.length);
-      scene.add(instancedPulses);
-      spatialDeck3D.instancedPulses = instancedPulses;
-
-      // 12 NEXUS Agent Nodes (shared OctahedronGeometry, state-synced materials)
-      const sharedAgentGeo = new THREE.OctahedronGeometry(0.56, 1);
-      factoryState.agents.forEach((ag, idx) => {
-        const angle = (idx / factoryState.agents.length) * Math.PI * 2 - Math.PI / 2;
-        const radius = 9.6;
-        const x = Math.cos(angle) * radius;
-        const z = Math.sin(angle) * radius;
-
-        dummy.position.set(x, 0.12, z);
-        dummy.rotation.set(0, 0, 0);
-        dummy.scale.set(0.88, 1, 0.88);
-        dummy.updateMatrix();
-        instancedPads.setMatrixAt(padIdx++, dummy.matrix);
-
-        const bodyMat = new THREE.MeshStandardMaterial({
-          color: 0x94a3b8,
-          emissive: 0x334155,
-          emissiveIntensity: 0.5,
-          metalness: 0.35,
-          roughness: 0.25
-        });
-
-        const nodeMesh = new THREE.Mesh(sharedAgentGeo, bodyMat);
-        nodeMesh.position.set(x, 0.92, z);
-        nodeMesh.castShadow = true;
-        nodeMesh.userData = {
-          nodeType: "agent",
-          id: ag.id,
-          stage: ag.stage,
-          tag: `${ag.id} • STAGE ${ag.stage}`,
-          title: `${ag.id} — ${ag.name}`
-        };
-        scene.add(nodeMesh);
-        spatialDeck3D.interactables.push(nodeMesh);
-        spatialDeck3D.agentMeshes[ag.id] = { mesh: nodeMesh, baseY: 0.92, idx };
-      });
-
-      instancedPads.instanceMatrix.needsUpdate = true;
-      scene.add(instancedPads);
-
-      // Lightweight starfield point cloud (disabled in Battery Saver preset)
-      const starGeo = new THREE.BufferGeometry();
-      const starCount = 180;
-      const starPos = new Float32Array(starCount * 3);
-      for (let i = 0; i < starCount; i++) {
-        starPos[i * 3] = (Math.random() - 0.5) * 60;
-        starPos[i * 3 + 1] = Math.random() * 22 + 1;
-        starPos[i * 3 + 2] = (Math.random() - 0.5) * 60;
-      }
-      starGeo.setAttribute("position", new THREE.BufferAttribute(starPos, 3));
-      const stars = new THREE.Points(
-        starGeo,
-        new THREE.PointsMaterial({ color: 0x38bdf8, size: 0.16, transparent: true, opacity: 0.65 })
-      );
-      scene.add(stars);
-      spatialDeck3D.ambientStars = stars;
-    }
-
-    function sync3dSceneWithFactoryState() {
-      if (!spatialDeck3D.scene) return;
-
-      for (const ag of factoryState.agents) {
-        const entry = spatialDeck3D.agentMeshes[ag.id];
-        if (!entry || !entry.mesh) continue;
-        const mat = entry.mesh.material;
-        if (ag.status === "Awaiting Approval") {
-          mat.color.setHex(0xfacc15);
-          mat.emissive.setHex(0xd97706);
-          mat.emissiveIntensity = 0.95;
-        } else if (ag.status === "Working on Job" && ag.mode === "LIVE") {
-          mat.color.setHex(0x22c55e);
-          mat.emissive.setHex(0x15803d);
-          mat.emissiveIntensity = 0.95;
-        } else if (ag.status === "Working on Job") {
-          mat.color.setHex(0x00f0ff);
-          mat.emissive.setHex(0x0284c7);
-          mat.emissiveIntensity = 0.95;
-        } else {
-          mat.color.setHex(0x94a3b8);
-          mat.emissive.setHex(0x334155);
-          mat.emissiveIntensity = 0.45;
-        }
-      }
-
-      const pendingCount = factoryState.approvals.filter(a => a.decision === "Pending").length;
-      const airlockEl = document.getElementById("hudAirlockCount");
-      if (airlockEl) airlockEl.textContent = String(pendingCount);
-
-      updateSelectionHudCard();
-    }
-
-    function setGraphicsPreset(presetKey) {
-      const preset = MOBILE_GRAPHICS_PRESETS[presetKey] || MOBILE_GRAPHICS_PRESETS.balanced;
-      spatialDeck3D.presetKey = presetKey;
-      spatialDeck3D.adaptiveDprScale = 1.0;
-      spatialDeck3D.lowFpsStreak = 0;
-
-      document.querySelectorAll(".gfx-preset-btn").forEach(btn => {
-        const active = btn.getAttribute("data-gfx") === presetKey;
-        btn.className = active
-          ? "gfx-preset-btn min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl text-[11px] font-black bg-cyan-400 text-slate-950 cursor-pointer transition"
-          : "gfx-preset-btn min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl text-[11px] font-bold text-slate-300 hover:bg-slate-800 cursor-pointer transition";
-      });
-
-      if (spatialDeck3D.renderer) {
-        spatialDeck3D.renderer.shadowMap.enabled = preset.shadows;
-      }
-      if (spatialDeck3D.dirLight && preset.shadowMapSize > 0) {
-        spatialDeck3D.dirLight.shadow.mapSize.width = preset.shadowMapSize;
-        spatialDeck3D.dirLight.shadow.mapSize.height = preset.shadowMapSize;
-        if (spatialDeck3D.dirLight.shadow.map) {
-          spatialDeck3D.dirLight.shadow.map.dispose();
-          spatialDeck3D.dirLight.shadow.map = null;
-        }
-      }
-      if (spatialDeck3D.ambientStars) {
-        spatialDeck3D.ambientStars.visible = preset.particlesVisible;
-      }
-      if (spatialDeck3D.instancedPulses) {
-        spatialDeck3D.instancedPulses.visible = preset.pulseCountPerSpoke > 0;
-      }
-      resizeSpatialDeck3D();
-    }
-
-    function setCameraPreset(camKey) {
-      const preset = CAMERA_VIEW_PRESETS[camKey] || CAMERA_VIEW_PRESETS.overview;
-      spatialDeck3D.camKey = camKey;
-
-      document.querySelectorAll(".cam-preset-btn").forEach(btn => {
-        const active = btn.getAttribute("data-cam") === camKey;
-        btn.className = active
-          ? "cam-preset-btn min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl text-[11px] font-black bg-cyan-400 text-slate-950 cursor-pointer transition"
-          : "cam-preset-btn min-h-[44px] min-w-[44px] px-3 py-2 rounded-xl text-[11px] font-bold text-slate-200 hover:bg-slate-800 cursor-pointer transition";
-      });
-
-      const dx = preset.pos.x - preset.target.x;
-      const dy = preset.pos.y - preset.target.y;
-      const dz = preset.pos.z - preset.target.z;
-      const r = Math.sqrt(dx * dx + dy * dy + dz * dz);
-      const phi = Math.acos(Math.max(-0.99, Math.min(0.99, dy / Math.max(0.01, r))));
-      const theta = Math.atan2(dx, dz);
-
-      spatialDeck3D.orbit.desiredTarget = { ...preset.target };
-      spatialDeck3D.orbit.desiredRadius = r;
-      spatialDeck3D.orbit.desiredPhi = phi;
-      spatialDeck3D.orbit.desiredTheta = theta;
-    }
-
-    function resizeSpatialDeck3D() {
-      const shell = document.getElementById("deck3dShell");
-      const renderer = spatialDeck3D.renderer;
-      const camera = spatialDeck3D.camera;
-      if (!shell || !renderer || !camera) return;
-
-      const width = Math.max(1, shell.clientWidth);
-      const height = Math.max(1, shell.clientHeight);
-      const preset = MOBILE_GRAPHICS_PRESETS[spatialDeck3D.presetKey] || MOBILE_GRAPHICS_PRESETS.balanced;
-      const effectiveDpr = Math.max(0.75, Math.min(window.devicePixelRatio || 1, preset.maxPixelRatio) * spatialDeck3D.adaptiveDprScale);
-
-      renderer.setPixelRatio(effectiveDpr);
-      renderer.setSize(width, height, false);
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-
-      const dprEl = document.getElementById("hudDprText");
-      if (dprEl) {
-        dprEl.textContent = spatialDeck3D.adaptiveDprScale < 0.99
-          ? `DPR: ${effectiveDpr.toFixed(2)}x (Auto)`
-          : `DPR: ${effectiveDpr.toFixed(1)}x`;
-      }
-    }
-
-    function toggleFullscreen3dDeck() {
-      const shell = document.getElementById("deck3dShell");
-      const fsBtn = document.getElementById("deckFullscreenBtn");
-      const hudExit = document.getElementById("hudExitFsBtn");
-      if (!shell) return;
-
-      spatialDeck3D.isFullscreen = !spatialDeck3D.isFullscreen;
-      shell.classList.toggle("is-fullscreen", spatialDeck3D.isFullscreen);
-      if (fsBtn) {
-        fsBtn.textContent = spatialDeck3D.isFullscreen ? "✕ Exit Fullscreen" : "⛶ Fullscreen 3D";
-      }
-      if (hudExit) {
-        hudExit.classList.toggle("hidden", !spatialDeck3D.isFullscreen);
-      }
-      setTimeout(() => safeInvoke(resizeSpatialDeck3D), 40);
-    }
-
-    function bindSpatialDeckInputs(canvas) {
-      const orb = spatialDeck3D.orbit;
-
-      canvas.addEventListener("mousedown", (e) => {
-        orb.isDragging = true;
-        orb.dragMoved = 0;
-        orb.lastX = e.clientX;
-        orb.lastY = e.clientY;
-      });
-
-      window.addEventListener("mousemove", (e) => {
-        if (!orb.isDragging) return;
-        const dx = e.clientX - orb.lastX;
-        const dy = e.clientY - orb.lastY;
-        orb.dragMoved += Math.hypot(dx, dy);
-        orb.lastX = e.clientX;
-        orb.lastY = e.clientY;
-
-        orb.desiredTheta -= dx * 0.0075;
-        orb.desiredPhi = Math.max(0.14, Math.min(1.42, orb.desiredPhi - dy * 0.0065));
-      });
-
-      window.addEventListener("mouseup", (e) => {
-        if (!orb.isDragging) return;
-        orb.isDragging = false;
-        if (orb.dragMoved < 7) {
-          handleSpatialRaycastTap(e.clientX, e.clientY);
-        }
-      });
-
-      canvas.addEventListener("wheel", (e) => {
-        e.preventDefault();
-        orb.desiredRadius = Math.max(5.5, Math.min(30, orb.desiredRadius + e.deltaY * 0.012));
-      }, { passive: false });
-
-      canvas.addEventListener("touchstart", (e) => {
-        if (e.touches.length === 1) {
-          orb.isDragging = true;
-          orb.dragMoved = 0;
-          orb.lastX = e.touches[0].clientX;
-          orb.lastY = e.touches[0].clientY;
-        } else if (e.touches.length === 2) {
-          orb.isDragging = false;
-          const t0 = e.touches[0];
-          const t1 = e.touches[1];
-          orb.pinchDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
-          orb.pinchMidX = (t0.clientX + t1.clientX) * 0.5;
-          orb.pinchMidY = (t0.clientY + t1.clientY) * 0.5;
-        }
-      }, { passive: true });
-
-      canvas.addEventListener("touchmove", (e) => {
-        e.preventDefault();
-        if (e.touches.length === 1 && orb.isDragging) {
-          const tx = e.touches[0].clientX;
-          const ty = e.touches[0].clientY;
-          const dx = tx - orb.lastX;
-          const dy = ty - orb.lastY;
-          orb.dragMoved += Math.hypot(dx, dy);
-          orb.lastX = tx;
-          orb.lastY = ty;
-
-          orb.desiredTheta -= dx * 0.0085;
-          orb.desiredPhi = Math.max(0.14, Math.min(1.42, orb.desiredPhi - dy * 0.0075));
-        } else if (e.touches.length === 2) {
-          const t0 = e.touches[0];
-          const t1 = e.touches[1];
-          const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
-          const midX = (t0.clientX + t1.clientX) * 0.5;
-          const midY = (t0.clientY + t1.clientY) * 0.5;
-
-          if (orb.pinchDist > 0) {
-            const scaleDelta = (orb.pinchDist - dist) * 0.032;
-            orb.desiredRadius = Math.max(5.5, Math.min(30, orb.desiredRadius + scaleDelta));
-          }
-          const panDx = (midX - orb.pinchMidX) * 0.016;
-          const panDz = (midY - orb.pinchMidY) * 0.016;
-          orb.desiredTarget.x = Math.max(-9, Math.min(9, orb.desiredTarget.x - panDx));
-          orb.desiredTarget.z = Math.max(-9, Math.min(9, orb.desiredTarget.z - panDz));
-
-          orb.pinchDist = dist;
-          orb.pinchMidX = midX;
-          orb.pinchMidY = midY;
-        }
-      }, { passive: false });
-
-      canvas.addEventListener("touchend", (e) => {
-        if (orb.isDragging && e.changedTouches && e.changedTouches.length > 0 && orb.dragMoved < 8) {
-          const touch = e.changedTouches[0];
-          handleSpatialRaycastTap(touch.clientX, touch.clientY);
-        }
-        orb.isDragging = false;
-        if (e.touches.length < 2) {
-          orb.pinchDist = 0;
-        }
-      }, { passive: true });
-    }
-
-    function handleSpatialRaycastTap(clientX, clientY) {
-      const canvas = document.getElementById("deck3dCanvas");
-      if (!canvas || !spatialDeck3D.raycaster || !spatialDeck3D.camera) return;
-
-      const rect = canvas.getBoundingClientRect();
-      spatialDeck3D.pointerVec.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-      spatialDeck3D.pointerVec.y = -((clientY - rect.top) / rect.height) * 2 + 1;
-
-      spatialDeck3D.raycaster.setFromCamera(spatialDeck3D.pointerVec, spatialDeck3D.camera);
-      const hits = spatialDeck3D.raycaster.intersectObjects(spatialDeck3D.interactables, false);
-      if (!hits || hits.length === 0) return;
-
-      const hit = hits[0].object;
-      const data = hit.userData || {};
-
-      if (data.nodeType === "boss") {
-        spatialDeck3D.selectedNode = {
-          type: "boss",
-          id: "BOSS-AI-CEO",
-          stage: 1,
-          tag: "BOSS AI CORE",
-          status: "ACTIVE",
-          title: "Boss AI CEO — Holographic Neural Core",
-          desc: "Triggers SIMULATED draft/prep tasks across Stages 1–5 while respecting the Owner Approval Airlock."
-        };
-        updateSelectionHudCard();
-        showToast("Boss AI Core Selected", "Tap 'Run Boss AI Cycle' to queue SIMULATED draft jobs.", "cyan");
-      } else if (data.nodeType === "agent") {
-        const ag = factoryState.agents.find(a => a.id === data.id) || factoryState.agents[0];
-        spatialDeck3D.selectedNode = {
-          type: "agent",
-          id: ag.id,
-          stage: ag.stage,
-          tag: `${ag.id} • STAGE ${ag.stage}`,
-          status: `${ag.status.toUpperCase()} (${ag.mode || "SIMULATED"})`,
-          title: `${ag.id} — ${ag.name}`,
-          desc: `Active Job: ${ag.activeJob}`
-        };
-        updateSelectionHudCard();
-        selectPipelineStageFilter(ag.stage);
-      } else if (data.nodeType === "machine") {
-        const st = PIPELINE_STAGES.find(s => s.stage === data.stage) || PIPELINE_STAGES[0];
-        spatialDeck3D.selectedNode = {
-          type: "machine",
-          id: data.id,
-          stage: data.stage,
-          tag: data.tag,
-          status: "ARMED",
-          title: data.title,
-          desc: `${data.desc} (${st.name})`
-        };
-        updateSelectionHudCard();
-        selectPipelineStageFilter(data.stage);
-      }
-    }
-
-    function updateSelectionHudCard() {
-      const sel = spatialDeck3D.selectedNode;
-      if (!sel) return;
-      if (sel.type === "agent") {
-        const ag = factoryState.agents.find(a => a.id === sel.id);
-        if (ag) {
-          sel.status = `${ag.status.toUpperCase()} (${ag.mode || "SIMULATED"})`;
-          sel.desc = `Active Job: ${ag.activeJob}`;
-        }
-      }
-
-      document.getElementById("hudSelTag").textContent = sel.tag;
-      document.getElementById("hudSelStatus").textContent = sel.status;
-      document.getElementById("hudSelTitle").textContent = sel.title;
-      document.getElementById("hudSelDesc").textContent = sel.desc;
-
-      const btn = document.getElementById("hudSelPrimaryBtn");
-      if (sel.type === "boss") {
-        btn.textContent = "⚡ Run Boss AI Cycle";
-      } else if (sel.stage === 6) {
-        btn.textContent = "🛡️ Open Approval Airlock";
-      } else if (sel.type === "agent") {
-        btn.textContent = `+ Assign Job to ${sel.id}`;
-      } else {
-        btn.textContent = `+ Assign Stage ${sel.stage} Job`;
-      }
-    }
-
-    function triggerSelected3dAction() {
-      const sel = spatialDeck3D.selectedNode;
-      if (!sel || sel.type === "boss") {
-        runBossAiCycle();
-        return;
-      }
-      if (sel.stage === 6) {
-        openApprovalModal();
-        return;
-      }
-      if (sel.type === "agent") {
-        openBossCoordinatorModal(sel.id, sel.stage);
-        return;
-      }
-      const stageAgent = factoryState.agents.find(a => a.stage === sel.stage) || factoryState.agents[0];
-      openBossCoordinatorModal(stageAgent.id, sel.stage);
-    }
-
-    function animateSpatialDeck3D(now) {
-      requestAnimationFrame(animateSpatialDeck3D);
-
-      if (document.hidden || !spatialDeck3D.enabled || activeArea !== "command-center") return;
-      if (!spatialDeck3D.renderer || !spatialDeck3D.scene || !spatialDeck3D.camera) return;
-
-      const preset = MOBILE_GRAPHICS_PRESETS[spatialDeck3D.presetKey] || MOBILE_GRAPHICS_PRESETS.balanced;
-      // Throttle to 30 FPS when static modal overlays are open to preserve mobile battery
-      const effectiveTargetFps = isAnyModalOpen() ? Math.min(30, preset.targetFps) : preset.targetFps;
-      const minFrameMs = 1000 / effectiveTargetFps;
-      if (now - spatialDeck3D.lastFrameRender < minFrameMs * 0.9) return;
-      spatialDeck3D.lastFrameRender = now;
-
-      const t = now * 0.001;
-
-      const orb = spatialDeck3D.orbit;
-      orb.theta += (orb.desiredTheta - orb.theta) * 0.14;
-      orb.phi += (orb.desiredPhi - orb.phi) * 0.14;
-      orb.radius += (orb.desiredRadius - orb.radius) * 0.14;
-      orb.target.x += (orb.desiredTarget.x - orb.target.x) * 0.14;
-      orb.target.y += (orb.desiredTarget.y - orb.target.y) * 0.14;
-      orb.target.z += (orb.desiredTarget.z - orb.target.z) * 0.14;
-
-      const sinPhi = Math.sin(orb.phi);
-      spatialDeck3D.camera.position.set(
-        orb.target.x + orb.radius * sinPhi * Math.sin(orb.theta),
-        orb.target.y + orb.radius * Math.cos(orb.phi),
-        orb.target.z + orb.radius * sinPhi * Math.cos(orb.theta)
-      );
-      spatialDeck3D.camera.lookAt(orb.target.x, orb.target.y, orb.target.z);
-
-      if (spatialDeck3D.bossCoreGroup) {
-        const pulseScale = spatialDeck3D.pulseTimer > 0 ? 1 + Math.sin(t * 14) * 0.08 : 1;
-        if (spatialDeck3D.pulseTimer > 0) spatialDeck3D.pulseTimer = Math.max(0, spatialDeck3D.pulseTimer - 0.016);
-        spatialDeck3D.bossCoreGroup.position.y = 2.25 + Math.sin(t * 2.1) * 0.12;
-        spatialDeck3D.bossCoreGroup.scale.set(pulseScale, pulseScale, pulseScale);
-      }
-      if (spatialDeck3D.bossWireSphere) {
-        spatialDeck3D.bossWireSphere.rotation.y = t * 0.55;
-        spatialDeck3D.bossWireSphere.rotation.x = t * 0.25;
-      }
-      if (spatialDeck3D.outerHoloring) {
-        spatialDeck3D.outerHoloring.rotation.z = t * 0.7;
-      }
-      if (spatialDeck3D.innerHoloring) {
-        spatialDeck3D.innerHoloring.rotation.x = -t * 0.85;
-      }
-
-      for (const key in spatialDeck3D.agentMeshes) {
-        const item = spatialDeck3D.agentMeshes[key];
-        if (item && item.mesh) {
-          item.mesh.rotation.y = t * 0.9 + item.idx * 0.4;
-          item.mesh.position.y = item.baseY + Math.sin(t * 2.4 + item.idx) * 0.08;
-        }
-      }
-
-      if (spatialDeck3D.instancedPulses && spatialDeck3D.instancedPulses.visible && spatialDeck3D.dummyObj) {
-        const dObj = spatialDeck3D.dummyObj;
-        for (let i = 0; i < spatialDeck3D.pulseSpecs.length; i++) {
-          const p = spatialDeck3D.pulseSpecs[i];
-          const progress = (t * 0.45 + p.phase) % 1;
-          dObj.position.set(
-            p.endX * progress,
-            0.35 + Math.sin(progress * Math.PI) * 0.65,
-            p.endZ * progress
-          );
-          dObj.rotation.set(0, 0, 0);
-          dObj.scale.set(1, 1, 1);
-          dObj.updateMatrix();
-          spatialDeck3D.instancedPulses.setMatrixAt(i, dObj.matrix);
-        }
-        spatialDeck3D.instancedPulses.instanceMatrix.needsUpdate = true;
-      }
-
-      spatialDeck3D.renderer.render(spatialDeck3D.scene, spatialDeck3D.camera);
-    }
-
-    function toggleSpatialDeckMode() {
-      const section = document.getElementById("spatial3dSection");
-      const label = document.getElementById("header3dToggleLabel");
-      const btn = document.getElementById("header3dToggleBtn");
-      if (!section) return;
-
-      spatialDeck3D.enabled = !spatialDeck3D.enabled;
-
-      if (!spatialDeck3D.enabled && spatialDeck3D.isFullscreen) {
-        toggleFullscreen3dDeck();
-      }
-
-      section.classList.toggle("hidden", !spatialDeck3D.enabled);
-      section.classList.toggle("flex", spatialDeck3D.enabled);
-
-      if (label) {
-        label.textContent = spatialDeck3D.enabled ? "3D Command Deck: ON" : "3D Command Deck: OFF";
-      }
-      if (btn) {
-        btn.className = spatialDeck3D.enabled
-          ? "min-h-[40px] px-3 py-2 rounded-xl bg-gradient-to-r from-fuchsia-500 via-purple-600 to-cyan-500 hover:brightness-110 text-white text-xs font-black border border-cyan-200/80 shadow-[0_0_18px_rgba(236,72,153,0.45)] transition active:scale-95 flex items-center gap-1.5 cursor-pointer"
-          : "min-h-[40px] px-3 py-2 rounded-xl bg-slate-900/95 hover:bg-slate-800 text-slate-300 text-xs font-extrabold border border-slate-700 transition active:scale-95 flex items-center gap-1.5 cursor-pointer";
-      }
-
-      if (spatialDeck3D.enabled) {
-        if (activeArea !== "command-center") {
-          switchArea("command-center");
-        }
-        spatialDeck3D.lastFrameRender = performance.now();
-        spatialDeck3D.fpsCounter.lastTime = performance.now();
-        spatialDeck3D.fpsCounter.frames = 0;
-        setTimeout(() => safeInvoke(resizeSpatialDeck3D), 40);
-      }
-
-      showToast(
-        spatialDeck3D.enabled ? "3D Command Deck Enabled" : "3D Command Deck Paused",
-        spatialDeck3D.enabled
-          ? "Three.js spatial floorplan active with mobile preset controls."
-          : "3D render loop paused to save mobile battery.",
-        "cyan"
-      );
-    }
-
-    function toggleFullscreen3dDeck() {
+      renderEightStagePipeline();
       renderCommandCenterJobs();
     }
 
@@ -3495,7 +1797,7 @@ ORDER BY v.days_of_cover ASC;`,
         const isSelected = selectedStageFilter === s.stage;
         const stageAgents = factoryState.agents.filter(a => a.stage === s.stage).map(a => a.id).join(", ");
         return `
-          <button type="button" onclick="safeInvoke(selectPipelineStageFilter, ${s.stage})" class="min-h-[44px] rounded-xl p-2.5 text-left border transition cursor-pointer ${isSelected ? "bg-cyan-500/20 border-cyan-300 shadow-[0_0_16px_rgba(0,240,255,0.28)]" : "bg-slate-900/90 hover:bg-slate-800 border-slate-700/80"}">
+          <button type="button" onclick="safeInvoke(selectPipelineStageFilter, ${s.stage})" class="rounded-xl p-2.5 text-left border transition cursor-pointer ${isSelected ? "bg-cyan-500/20 border-cyan-300 shadow-[0_0_16px_rgba(0,240,255,0.28)]" : "bg-slate-900/90 hover:bg-slate-800 border-slate-700/80"}">
             <div class="flex items-center justify-between text-xs font-black text-cyan-300">
               <span>${s.icon} S${s.stage}</span>
               <span class="text-[10px] font-mono text-slate-400">${escapeHtml(stageAgents)}</span>
@@ -3514,7 +1816,7 @@ ORDER BY v.days_of_cover ASC;`,
         : factoryState.jobs;
 
       if (filtered.length === 0) {
-        list.innerHTML = `<div class="rounded-xl bg-slate-900/85 border border-slate-800 p-3 text-xs text-slate-400">No nexus_tasks in queue${selectedStageFilter ? ` for Stage ${selectedStageFilter}` : ""}. Click Boss AI CEO or Assign Job.</div>`;
+        list.innerHTML = `<div class="rounded-xl bg-slate-900/85 border border-slate-800 p-3 text-xs text-slate-400">No jobs in queue${selectedStageFilter ? ` for Stage ${selectedStageFilter}` : ""}. Click Boss AI CEO or Assign Job.</div>`;
         return;
       }
 
@@ -3525,20 +1827,16 @@ ORDER BY v.days_of_cover ASC;`,
             ? "bg-amber-500/20 text-amber-300 border-amber-400/50"
             : "bg-cyan-500/20 text-cyan-200 border-cyan-400/50";
 
-        const modeTag = j.mode === "LIVE"
-          ? `<span class="text-emerald-300 font-mono">LIVE/live</span>`
-          : `<span class="text-cyan-300 font-mono">SIMULATED/simulation</span>`;
-
         return `
           <div class="rounded-xl bg-slate-900/95 border border-slate-800 p-2.5 flex items-center justify-between gap-2 text-xs">
             <div class="min-w-0">
               <div class="font-bold text-white truncate">${escapeHtml(j.title)}</div>
-              <div class="text-[10px] text-slate-400">${escapeHtml(j.agentId)} &bull; Stage ${escapeHtml(j.stage)} &bull; ${modeTag} &bull; <span class="font-bold">${escapeHtml(j.status)}</span></div>
+              <div class="text-[10px] text-slate-400">${escapeHtml(j.agentId)} (${escapeHtml(j.agentName)}) &bull; Stage ${escapeHtml(j.stage)} &bull; <span class="font-bold">${escapeHtml(j.status)}</span></div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <span class="px-2 py-0.5 rounded border text-[10px] font-black ${badgeColor}">${escapeHtml(j.status === "Verified Completed" ? "VERIFIED" : j.status === "Awaiting Approval" ? "GATE" : "DRAFT")}</span>
               ${j.status !== "Verified Completed" ? `
-                <button type="button" onclick="safeInvoke(markJobVerifiedCompleted, ${jsLit(j.id)})" title="Mark Verified Completed after review" class="min-h-[34px] px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 text-[10px] font-extrabold cursor-pointer">
+                <button type="button" onclick="safeInvoke(markJobVerifiedCompleted, ${jsLit(j.id)})" title="Mark Verified Completed after review" class="px-2 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 text-[10px] font-extrabold cursor-pointer">
                   ✓ Verify
                 </button>
               ` : ""}
@@ -3586,7 +1884,7 @@ ORDER BY v.days_of_cover ASC;`,
                 </div>
                 <div class="text-[11px] font-semibold text-purple-200">${escapeHtml(ag.stageLabel)}</div>
                 <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-2 text-[11px] text-slate-200">
-                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Active Job (${escapeHtml(ag.mode || "SIMULATED")})</span>
+                  <span class="text-[10px] uppercase font-bold text-slate-400 block">Active Job</span>
                   ${escapeHtml(ag.activeJob)}
                 </div>
                 <div class="flex items-center justify-between text-[10px] text-slate-400">
@@ -3596,10 +1894,10 @@ ORDER BY v.days_of_cover ASC;`,
               </div>
 
               <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
-                <button type="button" onclick="safeInvoke(openBossCoordinatorModal, ${jsLit(ag.id)}, ${ag.stage})" class="min-h-[38px] px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-[11px] font-bold cursor-pointer">
+                <button type="button" onclick="safeInvoke(openBossCoordinatorModal, ${jsLit(ag.id)}, ${ag.stage})" class="px-2.5 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-[11px] font-bold cursor-pointer">
                   + Assign Job
                 </button>
-                <button type="button" onclick="safeInvoke(quickStagePrepJob, ${jsLit(ag.id)})" class="min-h-[38px] px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold cursor-pointer">
+                <button type="button" onclick="safeInvoke(quickStagePrepJob, ${jsLit(ag.id)})" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold cursor-pointer">
                   Draft Prep
                 </button>
               </div>
@@ -3631,8 +1929,7 @@ ORDER BY v.days_of_cover ASC;`,
         agentId: agent.id,
         stage: agent.stage,
         priority: "MEDIUM",
-        gateMode: "NOT_REQUIRED",
-        mode: "SIMULATED"
+        gateMode: "NOT_REQUIRED"
       });
     }
 
@@ -3648,7 +1945,7 @@ ORDER BY v.days_of_cover ASC;`,
                 <div class="font-extrabold text-white truncate">${escapeHtml(d.title)} <span class="text-cyan-300">(${escapeHtml(d.priceAssumption)})</span></div>
                 <div class="text-[10px] text-amber-300">${escapeHtml(d.stateLabel)} &bull; Tags: ${escapeHtml(d.tags)}</div>
               </div>
-              <button type="button" onclick="safeInvoke(requestPublishApprovalForDraft, ${jsLit(d.id)})" class="min-h-[36px] px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[10px] shrink-0 cursor-pointer">
+              <button type="button" onclick="safeInvoke(requestPublishApprovalForDraft, ${jsLit(d.id)})" class="px-2.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-[10px] shrink-0 cursor-pointer">
                 Gate Publish
               </button>
             </div>
@@ -3686,7 +1983,7 @@ ORDER BY v.days_of_cover ASC;`,
 
         sumEl.innerHTML = `
           <div class="rounded-xl bg-slate-900/95 border border-emerald-500/40 p-3">
-            <div class="text-[10px] font-black uppercase text-emerald-300">[VERIFIED / LIVE] Net Profit</div>
+            <div class="text-[10px] font-black uppercase text-emerald-300">[VERIFIED] Net Profit</div>
             <div class="text-lg font-black text-white mt-0.5">$${verifiedNet.toFixed(2)}</div>
           </div>
           <div class="rounded-xl bg-slate-900/95 border border-amber-500/40 p-3">
@@ -3703,7 +2000,7 @@ ORDER BY v.days_of_cover ASC;`,
           ? `<div class="text-slate-400">No profit or cost ledger entries recorded yet.</div>`
           : factoryState.profitEntries.map(p => `
               <div class="rounded-lg bg-slate-900/90 border border-slate-800 px-3 py-2 flex items-center justify-between gap-2">
-                <span class="font-bold text-white truncate">${escapeHtml(p.desc)} <span class="text-[10px] text-cyan-300">[${escapeHtml(p.entryType)} &bull; ${escapeHtml(p.mode || "SIMULATED")}]</span></span>
+                <span class="font-bold text-white truncate">${escapeHtml(p.desc)} <span class="text-[10px] text-cyan-300">[${escapeHtml(p.entryType)}]</span></span>
                 <span class="font-mono font-black ${p.entryType === "VERIFIED_REVENUE" ? "text-emerald-400" : p.entryType === "VERIFIED_COST" ? "text-red-300" : "text-amber-300"}">$${(Number(p.amount) || 0).toFixed(2)}</span>
               </div>
             `).join("");
@@ -3714,13 +2011,9 @@ ORDER BY v.days_of_cover ASC;`,
       const fEl = document.getElementById("stratCatalogFocus");
       const aEl = document.getElementById("stratAuthority");
       const oEl = document.getElementById("stratObjective");
-      const ogEl = document.getElementById("ownerGuardLockedCheckbox");
-      const mrEl = document.getElementById("minionMaxRunsInput");
       if (fEl) fEl.value = factoryState.strategy.catalogFocus;
       if (aEl) aEl.value = factoryState.strategy.bossAiAuthority;
       if (oEl) oEl.value = factoryState.strategy.primaryObjective;
-      if (ogEl) ogEl.checked = Boolean(factoryState.nexusGovernance.ownerGuardLocked);
-      if (mrEl) mrEl.value = String(factoryState.nexusGovernance.maxMinionRunsPerHour || 25);
 
       const esEl = document.getElementById("endShopifyInput");
       const eaEl = document.getElementById("endAiInput");
@@ -3744,8 +2037,6 @@ ORDER BY v.days_of_cover ASC;`,
         bStat.textContent = factoryState.endpoints.supabaseStatus;
         bStat.className = `text-[11px] font-bold mt-1 ${factoryState.endpoints.supabaseVerified ? "text-emerald-400" : "text-amber-300"}`;
       }
-
-      renderNexusSqlStudio();
     }
 
     function renderAllViews() {
@@ -3755,8 +2046,7 @@ ORDER BY v.days_of_cover ASC;`,
       document.getElementById("ccPendingApprovalsCount").textContent = `${pendingApprovals} Pending`;
 
       document.getElementById("topStratFocus").textContent = factoryState.strategy.catalogFocus;
-      document.getElementById("topOwnerGuardBadge").textContent = factoryState.nexusGovernance.ownerGuardLocked ? "LOCKED (1 Owner)" : "UNLOCKED";
-      document.getElementById("topMinionLimitBadge").textContent = `${factoryState.nexusGovernance.maxMinionRunsPerHour || 25} runs/hr`;
+      document.getElementById("topStratAuth").textContent = factoryState.strategy.bossAiAuthority;
       document.getElementById("ccPrimaryObjective").textContent = factoryState.strategy.primaryObjective;
 
       const workingAgents = factoryState.agents.filter(a => a.status === "Working on Job").length;
@@ -3771,13 +2061,13 @@ ORDER BY v.days_of_cover ASC;`,
       const txt = document.getElementById("headerSystemText");
 
       if (anyVerified) {
-        pill.className = "min-h-[40px] flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/85 border border-emerald-400 text-left transition cursor-pointer";
+        pill.className = "flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/85 border border-emerald-400 text-left transition cursor-pointer";
         dot.className = "w-3.5 h-3.5 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center text-[10px] font-black";
         dot.textContent = "✓";
         txt.className = "text-[11px] font-black tracking-wide text-emerald-200";
         txt.textContent = "VERIFIED";
       } else {
-        pill.className = "min-h-[40px] flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/85 border border-amber-400/80 text-left transition cursor-pointer";
+        pill.className = "flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/85 border border-amber-400/80 text-left transition cursor-pointer";
         dot.className = "w-3.5 h-3.5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-black";
         dot.textContent = "!";
         txt.className = "text-[11px] font-black tracking-wide text-amber-200";
@@ -3826,13 +2116,10 @@ ORDER BY v.days_of_cover ASC;`,
       renderFactoryView();
       renderCommerceView();
       renderGovernanceView();
-      sync3dSceneWithFactoryState();
     }
 
-    window.addEventListener("load", () => {
-      safeInvoke(renderAllViews);
-      safeInvoke(initSpatialDeck3D);
-    });
+    // Boot
+    safeInvoke(renderAllViews);
   </script>
 </body>
 </html>

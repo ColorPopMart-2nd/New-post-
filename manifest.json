@@ -1,0 +1,12 @@
+{
+  "name": "Neural Core — ColorPopMart Command Center",
+  "short_name": "Neural Core",
+  "description": "Owner-controlled ColorPopMart business command center. Local planning tools; external integrations remain disabled until configured.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080b10",
+  "theme_color": "#080b10",
+  "orientation": "portrait",
+  "icons": [],
+  "version": "1.2.0"
+}
