@@ -1,0 +1,3029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ColorPopMart Autopilot 2.0 — AI Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #040714;
+      --bg-mid: #0a122e;
+      --panel-bg: rgba(11, 18, 43, 0.86);
+      --card-bg: rgba(15, 25, 58, 0.9);
+      --cyan: #00f0ff;
+      --blue: #3b82f6;
+      --pink: #ec4899;
+      --purple: #a855f7;
+      --gold: #facc15;
+      --orange: #f97316;
+      --green: #22c55e;
+      --red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 50% 18%, rgba(29, 78, 216, 0.28) 0%, rgba(10, 18, 46, 0.94) 50%, #040714 100%),
+        linear-gradient(rgba(0, 240, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 44px 44px, 44px 44px;
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-cyber {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .glass-panel {
+      background: var(--panel-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .dept-card {
+      background: var(--card-bg);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .dept-card:hover {
+      transform: translateY(-2px) scale(1.01);
+    }
+
+    .dept-card:active {
+      transform: scale(0.99);
+    }
+
+    .boss-orb {
+      background:
+        radial-gradient(circle at 32% 28%, rgba(186, 230, 253, 0.88) 0%, rgba(56, 189, 248, 0.68) 24%, rgba(29, 78, 216, 0.88) 60%, rgba(15, 23, 42, 0.96) 95%);
+      box-shadow:
+        0 0 42px rgba(0, 240, 255, 0.65),
+        0 0 85px rgba(59, 130, 246, 0.35),
+        inset 0 0 28px rgba(255, 255, 255, 0.55);
+      animation: orbFloat 4.5s ease-in-out infinite;
+    }
+
+    .boss-orb:hover {
+      box-shadow:
+        0 0 60px rgba(0, 240, 255, 0.92),
+        0 0 110px rgba(59, 130, 246, 0.52),
+        inset 0 0 36px rgba(255, 255, 255, 0.72);
+    }
+
+    .orb-ring-outer {
+      animation: spinSlow 24s linear infinite;
+    }
+
+    .orb-ring-inner {
+      animation: spinReverse 16s linear infinite;
+    }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes dataFlow {
+      to { stroke-dashoffset: -28; }
+    }
+
+    .circuit-line {
+      stroke-dasharray: 8 6;
+      animation: dataFlow 1.6s linear infinite;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(6, 10, 26, 0.8);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 240, 255, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 240, 255, 0.65);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Toast Notification Stack -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full"></div>
+
+  <!-- TOP COMMAND HEADER -->
+  <header class="sticky top-0 z-40 bg-[#060b1e]/95 backdrop-blur-md border-b border-cyan-400/25 shadow-[0_4px_30px_rgba(0,240,255,0.12)] px-4 lg:px-7 py-3">
+    <div class="max-w-[1620px] mx-auto flex flex-wrap items-center justify-between gap-3">
+
+      <!-- Left: ColorPopMart Brand -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
+        <div class="relative w-11 h-11 rounded-xl bg-slate-900/90 border border-cyan-400/40 flex items-center justify-center shadow-[0_0_16px_rgba(0,240,255,0.3)]">
+          <svg class="w-8 h-8" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M14 14V11C14 7.68629 16.6863 5 20 5C23.3137 5 26 7.68629 26 11V14" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M9 14H31L33 34H7L9 14Z" fill="url(#bagGrad)" stroke="#ffffff" stroke-width="1.2" stroke-linejoin="round" />
+            <path d="M15 19C15 21.7614 17.2386 24 20 24C22.7614 24 25 21.7614 25 19" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="bagGrad" x1="7" y1="14" x2="33" y2="34" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00f0ff" />
+                <stop offset="0.5" stop-color="#ec4899" />
+                <stop offset="1" stop-color="#facc15" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <div class="text-xl sm:text-2xl font-black tracking-tight leading-none">
+            <span class="text-cyan-400">Color</span><span class="text-pink-500">Pop</span><span class="text-amber-300">Mart</span>
+          </div>
+          <div class="text-[11px] font-semibold tracking-wider text-slate-300 mt-0.5">
+            Shop &bull; Smile &bull; Save &bull; <span class="text-cyan-300">Autopilot 2.0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center: Main Cyberpunk Title -->
+      <div class="text-center order-3 md:order-2 w-full md:w-auto">
+        <div class="text-[10px] sm:text-[11px] font-extrabold tracking-[0.32em] text-slate-200 uppercase">
+          COLORPOPMART AUTOPILOT 2.0
+        </div>
+        <div class="font-cyber text-2xl sm:text-3xl lg:text-[32px] font-black tracking-[0.14em] text-cyan-300 leading-none drop-shadow-[0_0_16px_rgba(0,240,255,0.85)]">
+          AUTOPILOT
+        </div>
+        <div class="text-[10px] sm:text-[11px] font-bold tracking-[0.26em] text-sky-300 uppercase mt-0.5">
+          AI COMMAND CENTER
+        </div>
+      </div>
+
+      <!-- Right: Boss AI Dispatch, Metaobject JSON & Honest Connection Status -->
+      <div class="flex items-center gap-2 sm:gap-2.5 order-2 md:order-3 flex-wrap justify-end">
+        <button onclick="openBossModal()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 text-white text-xs font-extrabold border border-cyan-300/70 shadow-[0_0_16px_rgba(0,240,255,0.35)] transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+          <span>👑</span>
+          <span>Boss AI CEO — Task &amp; Minion Coordinator</span>
+        </button>
+
+        <button onclick="openJsonModal()" class="px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-cyan-300 text-xs font-bold border border-cyan-500/50 transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+          <span>📦</span>
+          <span class="hidden xl:inline">Metaobject JSON</span>
+          <span class="xl:hidden">JSON</span>
+        </button>
+
+        <button onclick="openSetupModal()" id="headerSystemPill" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/80 border border-amber-400/80 text-left transition hover:brightness-110 cursor-pointer" title="Click to configure & verify Shopify, AI Provider, and Supabase endpoints">
+          <span id="headerSystemDot" class="w-3.5 h-3.5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-black">!</span>
+          <div class="leading-tight">
+            <div class="text-[9px] font-bold tracking-wider text-amber-300 uppercase">LINK STATUS</div>
+            <div id="headerSystemText" class="text-[11px] font-black tracking-wide text-amber-200">UNVERIFIED</div>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="flex-1 flex max-w-[1620px] w-full mx-auto">
+
+    <!-- LEFT NAVIGATION SIDEBAR -->
+    <aside class="hidden md:flex flex-col justify-between w-56 shrink-0 bg-[#070d24]/90 border-r border-cyan-500/20 p-3.5 gap-4">
+      <nav class="flex flex-col gap-1" id="sidebarNav">
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="nav-btn active flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-cyan-500/25 to-blue-600/20 border border-cyan-400/70 shadow-[0_0_14px_rgba(0,240,255,0.2)] transition cursor-pointer">
+          <span class="flex items-center gap-2"><span>🏠</span> Dashboard</span>
+        </button>
+
+        <button data-tab="departments" onclick="switchTab('departments')" class="nav-btn flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent transition cursor-pointer">
+          <span class="flex items-center gap-2"><span>🏢</span> Departments</span>
+          <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-pink-500/20 text-pink-200 border border-pink-400/40">10</span>
+        </button>
+
+        <button data-tab="minions" onclick="switchTab('minions')" class="nav-btn flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent transition cursor-pointer">
+          <span class="flex items-center gap-2"><span>🤖</span> Minions</span>
+          <span id="sidebarMinionCount" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/40">10</span>
+        </button>
+
+        <button data-tab="asset-studio" onclick="switchTab('asset-studio')" class="nav-btn flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent transition cursor-pointer">
+          <span class="flex items-center gap-2"><span>🎨</span> Asset Studio</span>
+          <span id="sidebarAssetCount" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/40">0</span>
+        </button>
+
+        <button data-tab="shopify" onclick="switchTab('shopify')" class="nav-btn flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent transition cursor-pointer">
+          <span class="flex items-center gap-2"><span>🛍️</span> Shopify</span>
+          <span id="sidebarShopifyDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        </button>
+
+        <button data-tab="tasks" onclick="switchTab('tasks')" class="nav-btn flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent transition cursor-pointer">
+          <span class="flex items-center gap-2"><span>📋</span> Tasks</span>
+          <span id="sidebarTaskCount" class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-slate-800 text-cyan-300 border border-cyan-500/30">0</span>
+        </button>
+
+        <button data-tab="analytics" onclick="switchTab('analytics')" class="nav-btn flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent transition cursor-pointer">
+          <span class="flex items-center gap-2"><span>📈</span> Analytics</span>
+        </button>
+
+        <button data-tab="approvals" onclick="openApprovalModal()" class="nav-btn flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent transition cursor-pointer">
+          <span class="flex items-center gap-2"><span>🛡️</span> Approvals</span>
+          <span id="approvalBadge" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-amber-500 text-slate-950">0</span>
+        </button>
+
+        <button data-tab="reports" onclick="openJsonModal()" class="nav-btn flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent transition cursor-pointer">
+          <span class="flex items-center gap-2"><span>📑</span> Reports / JSON</span>
+        </button>
+
+        <button data-tab="settings" onclick="openSetupModal()" class="nav-btn flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent transition cursor-pointer">
+          <span class="flex items-center gap-2"><span>⚙️</span> Settings &amp; Sync</span>
+        </button>
+      </nav>
+
+      <!-- Guardrail & Persistence Summary Card -->
+      <div class="rounded-xl bg-slate-900/90 border border-cyan-500/25 p-3 text-xs space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-cyan-300">Autopilot 2.0</span>
+          <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">NO FAKE DATA</span>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          All tasks, minions, approvals &amp; generated assets persist locally with explicit Owner Approval gating.
+        </p>
+        <div class="flex gap-1.5">
+          <button onclick="openSetupModal()" class="flex-1 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 font-bold text-[11px] border border-cyan-400/40 transition cursor-pointer">
+            Configure Links
+          </button>
+          <button onclick="resetAllLocalState()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-red-950/60 text-slate-300 hover:text-red-300 font-bold text-[11px] border border-slate-700 transition cursor-pointer" title="Reset local workspace state">
+            Reset
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-1 p-3.5 sm:p-5 flex flex-col gap-4 min-w-0">
+
+      <!-- Mobile Quick Navigation Bar -->
+      <div class="flex md:hidden items-center gap-2 overflow-x-auto pb-1">
+        <button onclick="switchTab('dashboard')" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 border border-cyan-400 text-xs font-bold text-white whitespace-nowrap cursor-pointer">🏠 Dashboard</button>
+        <button onclick="switchTab('departments')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-pink-400/60 text-xs font-bold text-pink-300 whitespace-nowrap cursor-pointer">🏢 10 Depts</button>
+        <button onclick="switchTab('minions')" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-indigo-400/60 text-xs font-bold text-indigo-300 whitespace-nowrap cursor-pointer">🤖 10 Minions</button>
+        <button onclick="switchTab('asset-studio')" class="px-3 py-1.5 rounded-lg bg-fuchsia-950 border border-fuchsia-400/70 text-xs font-bold text-fuchsia-200 whitespace-nowrap cursor-pointer">🎨 Asset Studio</button>
+        <button onclick="openApprovalModal()" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-amber-400/60 text-xs font-bold text-amber-300 whitespace-nowrap cursor-pointer">🛡️ Approvals (<span id="mobileApprovalCount">0</span>)</button>
+        <button onclick="openSetupModal()" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-purple-500/40 text-xs font-bold text-purple-300 whitespace-nowrap cursor-pointer">⚙️ Links</button>
+      </div>
+
+      <!-- Dedicated Functional Workspace for Sidebar Screens (Departments, Minions, Shopify, Tasks, Analytics) -->
+      <section id="workspaceSubView" class="hidden rounded-2xl glass-panel border border-cyan-400/50 p-4 sm:p-5 shadow-[0_0_28px_rgba(0,240,255,0.12)] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+          <div>
+            <span id="subViewTag" class="text-[10px] font-extrabold uppercase tracking-widest text-cyan-400">AUTOPILOT 2.0 MODULE</span>
+            <h2 id="subViewTitle" class="text-lg font-extrabold text-white">Department Command</h2>
+            <p id="subViewDesc" class="text-xs text-slate-300">Manage departments, minions, tasks, and live endpoints.</p>
+          </div>
+          <button onclick="switchTab('dashboard')" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400 text-xs font-bold text-cyan-200 cursor-pointer">
+            ← Back to Dashboard
+          </button>
+        </div>
+        <div id="subViewBody" class="space-y-4"></div>
+      </section>
+
+      <!-- 1. CENTRAL NEURAL HUB (BOSS AI CEO + DEPARTMENTS) -->
+      <section id="section-hub" class="relative rounded-2xl glass-panel border border-cyan-400/35 p-4 sm:p-5 shadow-[inset_0_0_50px_rgba(0,240,255,0.07)] overflow-hidden">
+        <svg class="hidden lg:block absolute inset-0 w-full h-full pointer-events-none opacity-65" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 355 75 L 445 75 L 495 155" fill="none" stroke="#00f0ff" stroke-width="2" class="circuit-line" />
+          <path d="M 355 210 L 475 210" fill="none" stroke="#ec4899" stroke-width="2" class="circuit-line" />
+          <path d="M 355 345 L 445 345 L 495 265" fill="none" stroke="#facc15" stroke-width="2" class="circuit-line" />
+          <path d="M 845 75 L 755 75 L 705 155" fill="none" stroke="#22c55e" stroke-width="2" class="circuit-line" />
+          <path d="M 845 210 L 725 210" fill="none" stroke="#a855f7" stroke-width="2" class="circuit-line" />
+          <path d="M 845 345 L 755 345 L 705 265" fill="none" stroke="#38bdf8" stroke-width="2" class="circuit-line" />
+        </svg>
+
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">Neural Department Hub</span>
+            <span class="text-[11px] text-slate-400">Click Boss AI CEO or any department to assign real tasks to its assigned minion</span>
+          </div>
+          <button onclick="switchTab('departments')" class="px-3 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-pink-400/50 text-[11px] font-bold text-pink-200 cursor-pointer">
+            Explore All 10 Autopilot 2.0 Departments ➔
+          </button>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center gap-4">
+          <!-- Left Department Column -->
+          <div id="hubLeftDepts" class="lg:col-span-4 flex flex-col gap-2.5"></div>
+
+          <!-- Center Boss AI CEO Orb -->
+          <div class="lg:col-span-4 flex flex-col items-center justify-center py-2">
+            <div onclick="openBossModal()" title="Click to coordinate Boss AI CEO & assign tasks to a specific Minion" class="relative flex flex-col items-center cursor-pointer group">
+              <div class="z-20 -mb-3 drop-shadow-[0_0_14px_rgba(250,204,21,0.9)] transition-transform group-hover:-translate-y-1">
+                <svg class="w-14 h-10" viewBox="0 0 64 44" fill="none" aria-hidden="true">
+                  <path d="M6 34L10 12L23 23L32 7L41 23L54 12L58 34H6Z" fill="url(#crownGrad)" stroke="#fef08a" stroke-width="2" stroke-linejoin="round" />
+                  <rect x="8" y="35" width="48" height="5" rx="2.5" fill="#f59e0b" stroke="#fef08a" stroke-width="1.2" />
+                  <circle cx="10" cy="10" r="3" fill="#fef08a" />
+                  <circle cx="32" cy="5" r="3.5" fill="#fef08a" />
+                  <circle cx="54" cy="10" r="3" fill="#fef08a" />
+                  <defs>
+                    <linearGradient id="crownGrad" x1="6" y1="7" x2="58" y2="35" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#fef08a" />
+                      <stop offset="0.5" stop-color="#facc15" />
+                      <stop offset="1" stop-color="#d97706" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+
+              <div class="relative w-52 h-52 sm:w-56 sm:h-56 flex items-center justify-center">
+                <div class="orb-ring-outer absolute inset-0 rounded-full border-2 border-dashed border-cyan-300/50"></div>
+                <div class="orb-ring-inner absolute inset-2.5 rounded-full border border-sky-400/60"></div>
+
+                <div class="boss-orb relative w-44 h-44 sm:w-48 sm:h-48 rounded-full border-[3px] border-cyan-200 flex flex-col items-center justify-center text-center p-4 z-10">
+                  <span class="text-[10px] font-extrabold tracking-[0.2em] uppercase text-cyan-100 bg-slate-950/45 px-2.5 py-0.5 rounded-full border border-cyan-200/40 mb-1">
+                    NEURAL CORE
+                  </span>
+                  <div class="text-2xl sm:text-[26px] font-black text-white leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.75)]">
+                    Boss AI<br />CEO
+                  </div>
+                  <p class="text-[11px] font-bold text-sky-100 mt-1 tracking-wide">
+                    Plan &bull; Coordinate &bull; Grow
+                  </p>
+                </div>
+              </div>
+
+              <div class="w-48 h-4 -mt-2 rounded-full bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent blur-[1px]"></div>
+              <div class="w-60 h-5 -mt-2 rounded-[100%] bg-slate-900/95 border-t-2 border-cyan-400 shadow-[0_0_24px_rgba(0,240,255,0.65)] flex items-center justify-center">
+                <span class="text-[9px] font-extrabold tracking-[0.2em] text-cyan-300 uppercase">COORDINATE AGENTS &amp; TASKS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Department Column -->
+          <div id="hubRightDepts" class="lg:col-span-4 flex flex-col gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 2. 7-STAGE EXECUTION PIPELINE -->
+      <section class="rounded-2xl glass-panel border border-cyan-500/30 px-4 py-3 shadow-[0_0_24px_rgba(0,240,255,0.08)]">
+        <div class="flex items-center justify-between gap-2 overflow-x-auto pb-1">
+          <button onclick="selectPipelineStep(0)" class="flex flex-col items-center gap-1.5 min-w-[82px] cursor-pointer group">
+            <div class="w-11 h-11 rounded-full bg-slate-900 border-2 border-cyan-400 flex items-center justify-center text-cyan-300 group-hover:scale-110 transition">🔍</div>
+            <span class="text-[10px] font-extrabold tracking-wider text-cyan-200">DATA AUDIT</span>
+          </button>
+          <span class="text-cyan-400/80 font-black text-base">➔</span>
+          <button onclick="selectPipelineStep(1)" class="flex flex-col items-center gap-1.5 min-w-[92px] cursor-pointer group">
+            <div class="w-11 h-11 rounded-full bg-slate-900 border-2 border-emerald-400 flex items-center justify-center text-emerald-300 group-hover:scale-110 transition">💡</div>
+            <span class="text-[10px] font-extrabold tracking-wider text-emerald-200">OPPORTUNITIES</span>
+          </button>
+          <span class="text-cyan-400/80 font-black text-base">➔</span>
+          <button onclick="selectPipelineStep(2)" class="flex flex-col items-center gap-1.5 min-w-[70px] cursor-pointer group">
+            <div class="w-11 h-11 rounded-full bg-slate-900 border-2 border-amber-400 flex items-center justify-center text-amber-300 group-hover:scale-110 transition">📋</div>
+            <span class="text-[10px] font-extrabold tracking-wider text-amber-200">TASKS</span>
+          </button>
+          <span class="text-cyan-400/80 font-black text-base">➔</span>
+          <button onclick="switchTab('minions')" class="flex flex-col items-center gap-1.5 min-w-[76px] cursor-pointer group">
+            <div class="w-11 h-11 rounded-full bg-slate-900 border-2 border-purple-400 flex items-center justify-center text-purple-300 group-hover:scale-110 transition">🤖</div>
+            <span class="text-[10px] font-extrabold tracking-wider text-purple-200">AGENTS</span>
+          </button>
+          <span class="text-cyan-400/80 font-black text-base">➔</span>
+          <button onclick="selectPipelineStep(4)" class="flex flex-col items-center gap-1.5 min-w-[92px] cursor-pointer group">
+            <div class="w-11 h-11 rounded-full bg-slate-900 border-2 border-cyan-400 flex items-center justify-center text-cyan-300 group-hover:scale-110 transition">⚡</div>
+            <span class="text-[10px] font-extrabold tracking-wider text-cyan-200">AI EXECUTION</span>
+          </button>
+          <span class="text-cyan-400/80 font-black text-base">➔</span>
+          <button onclick="selectPipelineStep(5)" class="flex flex-col items-center gap-1.5 min-w-[94px] cursor-pointer group">
+            <div class="w-11 h-11 rounded-full bg-slate-900 border-2 border-emerald-400 flex items-center justify-center text-emerald-300 group-hover:scale-110 transition">🛡️</div>
+            <span class="text-[10px] font-extrabold tracking-wider text-emerald-200">QUALITY CHECK</span>
+          </button>
+          <div class="flex items-center gap-2 sm:gap-2.5 order-2 md:order-3 flex-wrap justify-end">
+            <button type="button" onclick="safeInvoke(openBossModal)" class="px-3 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-blue-700 hover:from-cyan-500 hover:to-blue-600 text-white text-xs font-extrabold border border-cyan-300/70 shadow-[0_0_16px_rgba(0,240,255,0.35)] transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+              <span>👑</span>
+              <span>Boss AI CEO — Task &amp; Minion Coordinator</span>
+            </button>
+
+            <button type="button" onclick="safeInvoke(openJsonModal)" class="px-3 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-cyan-300 text-xs font-bold border border-cyan-500/50 transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+              <span>📦</span>
+              <span class="hidden xl:inline">Metaobject JSON</span>
+              <span class="xl:hidden">JSON</span>
+            </button>
+
+            <button type="button" onclick="safeInvoke(runEndpointHealthCheck)" class="px-3 py-2 rounded-xl bg-indigo-950/90 hover:bg-indigo-900/90 text-indigo-200 text-xs font-bold border border-indigo-400/50 transition active:scale-95 flex items-center gap-1.5 cursor-pointer" title="Ping configured Shopify, AI, and Supabase endpoints">
+              <span>🔌</span>
+              <span class="hidden xl:inline">Sync Endpoints</span>
+              <span class="xl:hidden">Sync</span>
+            </button>
+
+            <button type="button" onclick="safeInvoke(openSetupModal)" id="headerSystemPill" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/80 border border-amber-400/80 text-left transition hover:brightness-110 cursor-pointer" title="Click to configure & verify Shopify, AI Provider, and Supabase endpoints">
+              <span id="headerSystemDot" class="w-3.5 h-3.5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-black">!</span>
+              <div class="leading-tight">
+                <div class="text-[9px] font-bold tracking-wider text-amber-300 uppercase">LINK STATUS</div>
+                <div id="headerSystemText" class="text-[11px] font-black tracking-wide text-amber-200">UNVERIFIED</div>
+              </div>
+            </button>
+          </div>
+        </div>
+        <div id="minionStripGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
+      </section>
+
+      <!-- 4. DIGITAL PRODUCT, KDP & STOREFRONT ASSET GENERATOR STUDIO -->
+      <section id="section-asset-studio" class="rounded-2xl glass-panel border border-fuchsia-400/50 p-4 sm:p-5 shadow-[0_0_28px_rgba(236,72,153,0.14)] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/90 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-9 h-9 rounded-xl bg-fuchsia-500/20 border border-fuchsia-400/60 flex items-center justify-center text-lg">🎨</span>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-sm sm:text-base font-extrabold text-white">Digital Product, KDP &amp; Storefront Asset Generator Studio</h3>
+                <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-[10px] font-black">
+                  REAL CLIENT-SIDE EXPORTS &bull; ZIP &bull; PNG &bull; KDP &amp; PLANNERS
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-400">Generate real downloadable files across Publishing/KDP, Digital Planners, Design Kits, and Storefront/PLR Bundles</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="bundlePresetSelect" class="text-[11px] font-bold text-slate-300">Preset:</label>
+            <select id="bundlePresetSelect" onchange="applyBundlePreset()" class="bg-slate-900/95 border border-fuchsia-400/50 text-xs font-bold text-fuchsia-200 rounded-lg px-2.5 py-1.5 outline-none cursor-pointer">
+              <option value="kdp-launch">ColorPopMart KDP &amp; Planner Launch Kit</option>
+              <option value="etsy-planner">Etsy Hyperlinked Planner + Sticker ZIP</option>
+              <option value="shopify-bundle">Shopify Digital &amp; Merch Bundle</option>
+            </select>
+            <button onclick="openAssetInspectorModal()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-cyan-400/50 text-cyan-300 text-xs font-extrabold transition cursor-pointer">
+              🔍 Inspector (<span id="studioAssetBadge">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 bg-slate-950/75 border border-slate-800 rounded-xl p-3 text-xs">
+          <div class="lg:col-span-2">
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Product Niche / Title</label>
+            <input id="studioNicheInput" type="text" value="ColorPopMart Pop-Art Habit & Goal Planner" onchange="syncStudioConfigFromInputs()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Target Platform</label>
+            <select id="studioPlatformSelect" onchange="syncStudioConfigFromInputs()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400">
+              <option value="Shopify">Shopify</option>
+              <option value="Amazon KDP">Amazon KDP</option>
+              <option value="Etsy">Etsy</option>
+              <option value="Gumroad">Gumroad</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Trim / Dimensions</label>
+            <select id="studioTrimSelect" onchange="syncStudioConfigFromInputs()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400">
+              <option value="6x9">6&quot; x 9&quot; (KDP / Book)</option>
+              <option value="8.5x11">8.5&quot; x 11&quot; (Planner / Letter)</option>
+              <option value="A4">A4 (210 x 297 mm)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Page Count</label>
+            <input id="studioPagesInput" type="number" min="24" max="600" value="120" onchange="syncStudioConfigFromInputs()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">License Mode</label>
+            <select id="studioLicenseSelect" onchange="syncStudioConfigFromInputs()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400">
+              <option value="Personal Use">Personal Use</option>
+              <option value="Commercial Rights">Commercial Rights</option>
+              <option value="PLR / Resell Rights">PLR / Resell Rights</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+          <div class="rounded-xl bg-slate-900/90 border border-cyan-500/35 p-3.5 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="text-xs font-black text-cyan-300 mb-1">1. Publishing &amp; KDP Assets</div>
+              <p class="text-[11px] text-slate-400 leading-snug">EPUB/Kindle package, bleed/spine PDF layout, KDP SEO CSV/JSON &amp; narration script.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="generateAsset('epub')" class="px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 text-[11px] font-bold cursor-pointer">EPUB + MOBI</button>
+              <button onclick="generateAsset('kdp-pdf')" class="px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 text-[11px] font-bold cursor-pointer">Print PDF</button>
+              <button onclick="generateAsset('kdp-meta')" class="px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 text-[11px] font-bold cursor-pointer">KDP CSV/JSON</button>
+              <button onclick="generateAsset('audio-script')" class="px-2 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 text-[11px] font-bold cursor-pointer">Audio Script</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900/90 border border-pink-500/35 p-3.5 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="text-xs font-black text-pink-300 mb-1">2. Digital Planners &amp; Templates</div>
+              <p class="text-[11px] text-slate-400 leading-snug">Hyperlinked planner PDF/tabs, GoodNotes sticker ZIP + PNGs, XLS tracker &amp; Notion/Trello.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button onclick="generateAsset('planner-pdf')" class="px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/50 text-pink-200 text-[11px] font-bold cursor-pointer">Planner PDF</button>
+              <button onclick="generateAsset('sticker-zip')" class="px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/50 text-pink-200 text-[11px] font-bold cursor-pointer">Stickers ZIP</button>
+              <button onclick="generateAsset('dynamic-xls')" class="px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/50 text-pink-200 text-[11px] font-bold cursor-pointer">Sheet (.XLS)</button>
+              <button onclick="generateAsset('notion-kit')" class="px-2 py-1.5 rounded-lg bg-pink-500/15 hover:bg-pink-500/25 border border-pink-400/50 text-pink-200 text-[11px] font-bold cursor-pointer">Notion/Trello</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-900/90 border border-purple-500/35 p-3.5 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="text-xs font-black text-purple-300 mb-1">3. Design, Branding &amp; Social</div>
+            <button data-tab="settings" onclick="safeInvoke(openSetupModal)" class="nav-btn flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent transition cursor-pointer">
+              <span class="flex items-center gap-2"><span>⚙️</span> Settings &amp; Sync</span>
+            </button>
+          </nav>
+
+          <!-- Guardrail & Persistence Summary Card -->
+          <div class="rounded-xl bg-slate-900/90 border border-cyan-500/25 p-3 text-xs space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-cyan-300">Autopilot 2.0</span>
+              <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">NO FAKE DATA</span>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              All tasks, minions, approvals &amp; generated assets persist locally with explicit Owner Approval gating.
+            </p>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="safeInvoke(openSetupModal)" class="flex-1 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 font-bold text-[11px] border border-cyan-400/40 transition cursor-pointer">
+                Configure Links
+              </button>
+              <button type="button" onclick="safeInvoke(resetAllLocalState)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-red-950/60 text-slate-300 hover:text-red-300 font-bold text-[11px] border border-slate-700 transition cursor-pointer" title="Reset local workspace state">
+                Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="studioRecentAssets" class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+          <span>No generated assets yet. Click any generator button above to create a downloadable file.</span>
+        </div>
+      </section>
+
+      <!-- 5. MIDDLE 3-COLUMN SHOPIFY, ANALYTICS & TASK QUEUE ROW -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <!-- Shopify Store Card -->
+        <div class="lg:col-span-4 rounded-2xl glass-panel border border-cyan-400/40 p-4 flex flex-col justify-between gap-3.5 shadow-[0_0_25px_rgba(0,240,255,0.08)]">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-base">🛍️</div>
+              <div>
+                <h3 class="text-sm font-extrabold text-white leading-tight">Shopify Store</h3>
+                <p id="shopifyDomainLabel" class="text-[11px] text-slate-400">ColorPopMart &bull; No endpoint set</p>
+              </div>
+            </div>
+            <span id="shopifyStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/70 text-amber-300 text-[11px] font-bold">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              UNVERIFIED
+            </span>
+          </div>
+
+          <div class="relative rounded-xl overflow-hidden bg-gradient-to-br from-sky-100 via-white to-amber-50 p-3.5 border border-white/60 flex items-center justify-between gap-3">
+            <div class="w-20 h-20 shrink-0 rounded-xl bg-gradient-to-tr from-cyan-400 via-pink-500 to-amber-300 p-1 shadow-md flex items-center justify-center">
+              <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <circle cx="50" cy="50" r="44" fill="#ffffff" fill-opacity="0.9" />
+                <path d="M70 40H78C82.4183 40 86 43.5817 86 48V62C86 66.4183 82.4183 70 78 70H70" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+                <rect x="24" y="30" width="48" height="48" rx="10" fill="#facc15" stroke="#d97706" stroke-width="2" />
+                <rect x="30" y="42" width="16" height="11" rx="3" fill="#0f172a" />
+                <rect x="50" y="42" width="16" height="11" rx="3" fill="#0f172a" />
+                <line x1="46" y1="45" x2="50" y2="45" stroke="#0f172a" stroke-width="2.5" />
+                <path d="M40 61C43 66 53 66 56 61" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="flex-1 text-slate-900">
+              <div class="text-base font-black leading-tight text-slate-900">ColorPopMart</div>
+              <div class="text-xs font-semibold text-slate-600 mb-2">Shop &bull; Smile &bull; Save</div>
+              <button onclick="syncShopifyStore()" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-600 hover:to-rose-700 text-white text-xs font-extrabold shadow-md transition active:scale-95 cursor-pointer">
+                Verify &amp; Sync ➔
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-xl bg-slate-900/90 border border-cyan-500/25 p-3">
+              <div class="text-[11px] font-semibold text-slate-400">Orders</div>
+              <div class="text-lg font-black text-white leading-tight" id="kpiOrdersLeft">—</div>
+              <div class="text-[11px] font-bold text-slate-400" id="kpiOrdersSub">Awaiting Live Sync</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/90 border border-cyan-500/25 p-3">
+              <div class="text-[11px] font-semibold text-slate-400">Revenue</div>
+              <div class="text-lg font-black text-white leading-tight" id="kpiRevLeft">—</div>
+              <div class="text-[11px] font-bold text-slate-400" id="kpiRevSub">Awaiting Live Sync</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics Panel -->
+        <div class="lg:col-span-4 rounded-2xl glass-panel border border-purple-400/45 p-4 flex flex-col justify-between gap-3 shadow-[0_0_25px_rgba(168,85,247,0.1)]">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-purple-400 text-base">📊</span>
+              <h3 class="text-sm font-extrabold text-white">Analytics</h3>
+            </div>
+            <select id="timeframeSelect" onchange="updateAnalyticsTimeframe()" class="bg-slate-900/90 border border-purple-400/40 text-xs font-bold text-slate-200 rounded-lg px-2.5 py-1 outline-none cursor-pointer">
+              <option value="30d">Last 30 Days ▾</option>
+              <option value="7d">Last 7 Days ▾</option>
+              <option value="90d">Last 90 Days ▾</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="rounded-xl bg-slate-900/85 border border-slate-700/70 p-2.5">
+              <div class="text-[11px] text-slate-400 font-medium">Total Sales</div>
+              <div class="text-lg font-black text-white" id="metricSales">—</div>
+              <div class="text-[11px] font-bold text-slate-400" id="metricSalesDelta">Awaiting Live Sync</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/85 border border-slate-700/70 p-2.5">
+              <div class="text-[11px] text-slate-400 font-medium">Conversion Rate</div>
+              <div class="text-lg font-black text-white" id="metricConv">—</div>
+              <div class="text-[11px] font-bold text-slate-400" id="metricConvDelta">Awaiting Live Sync</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/85 border border-slate-700/70 p-2.5">
+              <div class="text-[11px] text-slate-400 font-medium">Orders</div>
+              <div class="text-lg font-black text-white" id="metricOrders">—</div>
+              <div class="text-[11px] font-bold text-slate-400" id="metricOrdersDelta">Awaiting Live Sync</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/85 border border-slate-700/70 p-2.5">
+              <div class="text-[11px] text-slate-400 font-medium">Net Profit</div>
+              <div class="text-lg font-black text-white" id="metricProfit">—</div>
+              <div class="text-[11px] font-bold text-slate-400" id="metricProfitDelta">Awaiting Live Sync</div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-slate-950/80 border border-cyan-500/25 p-2 pt-3">
+            <svg id="analyticsChart" class="w-full h-16 overflow-visible" viewBox="0 0 320 65" preserveAspectRatio="none" aria-label="Telemetry trend">
+              <defs>
+                <linearGradient id="chartAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.0" />
+                </linearGradient>
+              </defs>
+              <path id="chartAreaPath" d="M 5 58 L 55 58 L 105 58 L 155 58 L 205 58 L 255 58 L 315 58 L 315 62 L 5 62 Z" fill="url(#chartAreaGrad)" />
+              <path id="chartLinePath" d="M 5 58 L 55 58 L 105 58 L 155 58 L 205 58 L 255 58 L 315 58" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="4 4" stroke-linecap="round" stroke-linejoin="round" />
+              <g id="chartDots"></g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Task Queue Panel -->
+        <div class="lg:col-span-4 rounded-2xl glass-panel border border-cyan-400/45 p-4 flex flex-col justify-between gap-3 shadow-[0_0_25px_rgba(0,240,255,0.08)]">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-cyan-300 text-base">📋</span>
+              <h3 class="text-sm font-extrabold text-white">Task Queue</h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="openBossModal()" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-200 text-[11px] font-bold transition cursor-pointer">
+                + AI Task
+              </button>
+              <button onclick="openTasksModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition cursor-pointer">
+                View All ➔
+              </button>
+          <form onsubmit="safeFormSubmit(event, submitInlineBossTask)" class="rounded-xl bg-slate-950/85 border border-cyan-500/30 p-2.5 space-y-2 text-[11px]">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-extrabold text-cyan-300 uppercase tracking-wider text-[10px]">👑 Boss AI Coordinator</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="safeInvoke(clearInlineBossForm)" class="text-[10px] font-bold text-slate-400 hover:text-white cursor-pointer">Clear</button>
+                <button type="button" onclick="safeInvoke(openBossModal)" class="text-[10px] font-bold text-amber-300 hover:underline cursor-pointer">Full Form ↗</button>
+              </div>
+            </div>
+            <input id="inlineTaskTitle" type="text" required placeholder="Task Title / Objective..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none focus:border-cyan-400" />
+            <div class="grid grid-cols-2 gap-1.5">
+              <select id="inlineTaskDept" onchange="safeInvoke(syncInlineMinionToDept)" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white outline-none focus:border-cyan-400"></select>
+              <select id="inlineTaskMinion" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white outline-none focus:border-cyan-400"></select>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <select id="inlineTaskPriority" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-white outline-none focus:border-cyan-400">
+                <option value="CRITICAL">CRITICAL</option>
+                <option value="HIGH" selected>HIGH</option>
+                <option value="MEDIUM">MEDIUM</option>
+                <option value="LOW">LOW</option>
+              </select>
+              <select id="inlineApprovalGate" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-amber-200 outline-none focus:border-amber-400">
+                <option value="AUTO" selected>Approval Gate: Auto-Detect</option>
+                <option value="REQUIRED">Approval Gate: Required</option>
+                <option value="NOT_REQUIRED">Approval Gate: Not Required</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <input id="inlineTaskDeadline" type="text" placeholder="Target Deadline (e.g. 2026-12-20)" class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] text-slate-200 outline-none focus:border-cyan-400" />
+              <button type="submit" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-[11px] cursor-pointer shrink-0">
+                Dispatch to Minion
+              </button>
+            </div>
+          </form>
+
+          <div id="taskList" class="flex flex-col gap-2 max-h-[210px] overflow-y-auto pr-0.5"></div>
+        </div>
+
+      </section>
+
+      <!-- 6. BOTTOM 2-COLUMN OWNER APPROVAL AIRLOCK & GROWTH MISSION ROW -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <!-- Owner Approval Required Airlock -->
+        <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-amber-500/15 via-[#101938]/95 to-slate-950/95 border border-amber-400/80 p-4 sm:p-5 shadow-[0_0_25px_rgba(250,204,21,0.16)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-amber-400/15 border border-amber-400 flex items-center justify-center text-amber-300 shrink-0 text-2xl">
+              🛡️
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-amber-300 leading-tight">
+                Owner Approval Required
+              </h3>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                Gated before publishing, paid spend, refunds, PLR/commercial licensing or sensitive messages.
+              </p>
+              <button onclick="openApprovalModal()" class="mt-3 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-300 hover:to-yellow-400 text-slate-950 font-black text-xs shadow-[0_0_18px_rgba(250,204,21,0.45)] transition active:scale-95 cursor-pointer">
+                Review Approvals (<span id="btnApprovalCount">0</span>) ➔
+              </button>
+            </div>
+          </div>
+
+          <ul class="text-xs text-slate-200 space-y-1 shrink-0 border-t sm:border-t-0 sm:border-l border-amber-400/25 pt-3 sm:pt-0 sm:pl-4 w-full sm:w-auto">
+            <li><span class="text-amber-400 font-black">✔</span> Publishing Changes</li>
+            <li><span class="text-amber-400 font-black">✔</span> Paid Advertising</li>
+            <li><span class="text-amber-400 font-black">✔</span> Refunds</li>
+            <li><span class="text-amber-400 font-black">✔</span> Sensitive Messages</li>
+            <li><span class="text-amber-400 font-black">✔</span> Commercial / PLR &amp; Major Changes</li>
+          </ul>
+        </div>
+
+        <!-- Growth Mission Progress -->
+        <div class="lg:col-span-7 rounded-2xl bg-gradient-to-br from-cyan-500/12 via-[#0d1736]/95 to-slate-950/95 border border-cyan-400/70 p-4 sm:p-5 shadow-[0_0_25px_rgba(0,240,255,0.14)] flex flex-col justify-between gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">🚀</span>
+              <div>
+                <h3 class="text-base font-extrabold text-white leading-tight">Growth Mission</h3>
+                <div class="text-[11px] font-bold tracking-wider text-cyan-300 uppercase">
+                  MISSION 001 — COLORPOPMART BUSINESS AUDIT &amp; GROWTH PLAN
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="missionMeta" class="px-3 py-1 rounded-full bg-slate-900 border border-cyan-400/40 text-cyan-200 text-xs font-extrabold">
+                0 / 20 Verified Milestones
+              </span>
+              <button onclick="openMissionModal()" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/50 text-cyan-200 text-[11px] font-bold cursor-pointer">
+                Update
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3.5">
+            <div class="flex-1 h-5 rounded-full bg-slate-950 border border-emerald-400/50 p-0.5 overflow-hidden">
+              <div id="missionBar" class="h-full rounded-full bg-gradient-to-r from-emerald-600 via-emerald-400 to-lime-300 transition-all duration-500" style="width: 0%;"></div>
+            </div>
+            <span id="missionPct" class="text-xl font-black text-white tabular-nums">0%</span>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-300 gap-2">
+            <span id="missionStatusText" class="truncate">0 verified milestones recorded. Update count as real milestones complete.</span>
+            <span class="text-[11px] font-mono text-cyan-400 shrink-0">GID: 696593776791</span>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- FOOTER BAR -->
+  <footer class="bg-[#05091a]/95 border-t border-amber-400/30 py-2.5 px-4 text-center">
+    <div class="max-w-[1620px] mx-auto flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-extrabold">
+      <span class="text-amber-300">🏆 Smarter Business. Bigger Growth.</span>
+      <span class="text-slate-600">|</span>
+      <span><span class="text-cyan-400">Color</span><span class="text-pink-500">Pop</span><span class="text-amber-300">Mart</span> Autopilot 2.0</span>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: BOSS AI CEO & MINION TASK DISPATCHER -->
+  <div id="bossModal" onclick="if(event.target===this) closeModals()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-xl rounded-2xl bg-[#0b132b] border border-cyan-400/80 shadow-[0_0_45px_rgba(0,240,255,0.3)] p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">👑</span>
+          <div>
+            <h3 class="text-lg font-black text-cyan-300">Boss AI CEO — Task &amp; Minion Coordinator</h3>
+            <p class="text-xs text-slate-400">Assigns real tasks to a chosen department &amp; specialized minion (no fake completion)</p>
+          </div>
+        </div>
+        <button onclick="closeModals()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="safeFormSubmit(event, submitBossTask)" class="space-y-3 text-xs">
+        <div>
+          <label for="bossTaskTitle" class="block text-slate-300 font-bold mb-1">Task Title / Objective</label>
+          <input id="bossTaskTitle" type="text" required placeholder="e.g., Audit Q1 gift SKU margins or draft SEO product listing" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="bossTaskDept" class="block text-slate-300 font-bold mb-1">Department (10 Autopilot 2.0 Depts)</label>
+            <select id="bossTaskDept" onchange="safeInvoke(syncMinionSelectToDept)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400"></select>
+          </div>
+          <div>
+            <label for="bossTaskMinion" class="block text-slate-300 font-bold mb-1">Assigned Minion</label>
+            <select id="bossTaskMinion" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="bossTaskPriority" class="block text-slate-300 font-bold mb-1">Priority</label>
+            <select id="bossTaskPriority" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400">
+              <option value="CRITICAL">CRITICAL</option>
+              <option value="HIGH" selected>HIGH</option>
+              <option value="MEDIUM">MEDIUM</option>
+              <option value="LOW">LOW</option>
+            </select>
+          </div>
+          <div>
+            <label for="bossTaskDeadline" class="block text-slate-300 font-bold mb-1">Target Deadline</label>
+            <input id="bossTaskDeadline" type="text" placeholder="e.g. 2026-12-20 or EOD Friday" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label for="bossTaskApprovalGate" class="block text-slate-300 font-bold mb-1">Approval Gate</label>
+            <select id="bossTaskApprovalGate" class="w-full bg-slate-900 border border-amber-400/50 rounded-xl px-3 py-2 text-amber-200 outline-none focus:border-amber-400">
+              <option value="AUTO" selected>Auto-Detect</option>
+              <option value="REQUIRED">Required (Owner Airlock)</option>
+              <option value="NOT_REQUIRED">Not Required</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+          <button type="button" onclick="safeInvoke(closeModals)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black cursor-pointer">
+            Dispatch to Minion
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: FULL TASK QUEUE MANAGER -->
+  <div id="tasksModal" onclick="if(event.target===this) closeModals()" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-3xl rounded-2xl bg-[#0b132b] border border-cyan-400/80 shadow-[0_0_45px_rgba(0,240,255,0.3)] p-5 sm:p-6 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
+        <div>
+          <h3 class="text-lg font-black text-cyan-300">📋 Persistent Task Queue</h3>
+          <p class="text-xs text-slate-400">Update task statuses manually or add new tasks across all 10 departments</p>
+        </div>
+        <button onclick="closeModals()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="fullTaskModalList" class="flex-1 overflow-y-auto space-y-2 pr-1"></div>
+      <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between items-center">
+        <button onclick="openBossModal()" class="px-3.5 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400 text-cyan-200 text-xs font-bold cursor-pointer">+ Assign New Task</button>
+        <button onclick="closeModals()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: OWNER APPROVAL AIRLOCK -->
+  <div id="approvalModal" onclick="if(event.target===this) safeInvoke(closeModals)" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-2xl rounded-2xl bg-[#0b132b] border border-amber-400/80 shadow-[0_0_45px_rgba(250,204,21,0.3)] p-5 sm:p-6 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🛡️</span>
+          <div>
+            <h3 class="text-lg font-black text-amber-300">Owner Approval Airlock</h3>
+            <p class="text-xs text-slate-400">Human-in-the-loop Shopify Metaobject governance (no automatic publishing or fake revenue)</p>
+          </div>
+        </div>
+        <button type="button" onclick="safeInvoke(closeModals)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div id="approvalList" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
+        <span class="text-[11px] text-slate-400">Decisions record ISO timestamps, unlock gated tasks to Queued, and persist in localStorage.</span>
+        <button type="button" onclick="safeInvoke(closeModals)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: LIVE NEURAL CORE METAOBJECT JSON -->
+  <div id="jsonModal" onclick="if(event.target===this) safeInvoke(closeModals)" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-3xl rounded-2xl bg-[#0b132b] border border-cyan-400/80 shadow-[0_0_45px_rgba(0,240,255,0.3)] p-5 sm:p-6 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-3">
+        <div>
+          <h3 class="text-lg font-black text-cyan-300">📦 Live Neural Core Metaobject State</h3>
+          <p class="text-xs text-slate-400">Persisted commandState &amp; Autopilot 2.0 fleet telemetry</p>
+        </div>
+        <button type="button" onclick="safeInvoke(closeModals)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <pre id="jsonOutput" class="flex-1 overflow-auto rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs font-mono text-cyan-300 leading-relaxed select-text"></pre>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="safeInvoke(copyJson)" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black text-xs cursor-pointer">
+            📋 Copy JSON
+          </button>
+          <button type="button" onclick="safeInvoke(downloadJson)" class="px-4 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/60 text-emerald-200 font-extrabold text-xs cursor-pointer">
+            ⬇ Download JSON
+          </button>
+        </div>
+        <button type="button" onclick="safeInvoke(closeModals)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: ENDPOINT CONFIGURATION & VERIFICATION -->
+  <div id="setupModal" onclick="if(event.target===this) safeInvoke(closeModals)" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-2xl rounded-2xl bg-[#0b132b] border border-purple-400/80 shadow-[0_0_45px_rgba(168,85,247,0.3)] p-5 sm:p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-4">
+        <div>
+          <h3 class="text-lg font-black text-purple-300">⚙️ Endpoint Configuration &amp; Real Health Check</h3>
+          <p class="text-xs text-slate-400">Statuses remain UNVERIFIED until a real endpoint responds successfully</p>
+        </div>
+        <button type="button" onclick="safeInvoke(closeModals)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="safeFormSubmit(event, saveEndpointsAndVerify)" class="space-y-3 text-xs">
+        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5">
+          <label for="cfgShopifyUrl" class="block font-bold text-emerald-300 mb-1">Shopify Sync / Admin Proxy Endpoint URL</label>
+          <input id="cfgShopifyUrl" type="url" placeholder="https://your-shopify-sync-endpoint.example/api/shopify/status" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-emerald-400" />
+          <div id="cfgShopifyStatusNote" class="text-[11px] mt-1 font-bold text-amber-300">Shopify Status: UNVERIFIED</div>
+        </div>
+
+        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5">
+          <label for="cfgAiUrl" class="block font-bold text-cyan-300 mb-1">AI Provider Health / Coordinator Endpoint URL</label>
+          <input id="cfgAiUrl" type="url" placeholder="https://your-ai-provider-endpoint.example/api/health" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-cyan-400" />
+          <div id="cfgAiStatusNote" class="text-[11px] mt-1 font-bold text-amber-300">AI Provider Status: UNVERIFIED</div>
+        </div>
+
+        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5">
+          <label for="cfgSupabaseUrl" class="block font-bold text-purple-300 mb-1">Supabase Edge / REST Endpoint URL</label>
+          <input id="cfgSupabaseUrl" type="url" placeholder="https://your-project.supabase.co/functions/v1/command-state" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white outline-none focus:border-purple-400" />
+          <div id="cfgSupabaseStatusNote" class="text-[11px] mt-1 font-bold text-amber-300">Supabase Status: UNVERIFIED</div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+          <button type="button" onclick="safeInvoke(closeModals)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold cursor-pointer">Close</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-400 hover:to-cyan-400 text-slate-950 font-black cursor-pointer">
+            Save &amp; Verify Endpoints
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: GROWTH MISSION MILESTONE UPDATE -->
+  <div id="missionModal" onclick="if(event.target===this) safeInvoke(closeModals)" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl bg-[#0b132b] border border-cyan-400/80 shadow-[0_0_45px_rgba(0,240,255,0.3)] p-5 sm:p-6">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+        <h3 class="text-base font-black text-cyan-300">🚀 Update Growth Mission Milestones</h3>
+        <button type="button" onclick="safeInvoke(closeModals)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="safeFormSubmit(event, saveMissionUpdate)" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="missionCurrentInput" class="block text-slate-300 font-bold mb-1">Verified Completed</label>
+            <input id="missionCurrentInput" type="number" min="0" value="0" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label for="missionTargetInput" class="block text-slate-300 font-bold mb-1">Target Milestones</label>
+            <input id="missionTargetInput" type="number" min="1" value="20" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400" />
+          </div>
+        </div>
+        <div>
+          <label for="missionNoteInput" class="block text-slate-300 font-bold mb-1">Status Note</label>
+          <input id="missionNoteInput" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-white outline-none focus:border-cyan-400" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+          <button type="button" onclick="safeInvoke(closeModals)" class="px-4 py-2 rounded-xl bg-slate-800 text-slate-200 font-bold cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black cursor-pointer">Save Progress</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 7: ASSET INSPECTOR & DOWNLOAD HISTORY -->
+  <div id="assetInspectorModal" onclick="if(event.target===this) safeInvoke(closeModals)" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-4xl rounded-2xl bg-[#0b132b] border border-fuchsia-400/80 shadow-[0_0_45px_rgba(236,72,153,0.3)] p-5 sm:p-6 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3.5 mb-4">
+        <div>
+          <h3 class="text-lg font-black text-fuchsia-300">🔍 Generated Asset Inspector &amp; History</h3>
+          <p class="text-xs text-slate-400">Inspect and re-download files generated in this session</p>
+        </div>
+        <button type="button" onclick="safeInvoke(closeModals)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 flex-1 min-h-0 overflow-hidden">
+        <div id="assetHistoryList" class="md:col-span-5 overflow-y-auto space-y-2 pr-1"></div>
+        <div class="md:col-span-7 rounded-xl bg-slate-950 border border-slate-800 p-4 flex flex-col justify-between min-h-[220px] overflow-hidden">
+          <div class="overflow-y-auto space-y-2">
+            <div id="assetPreviewTitle" class="text-xs font-extrabold text-cyan-300">No asset selected</div>
+            <div id="assetPreviewBody" class="text-xs font-mono text-slate-300 whitespace-pre-wrap break-words"></div>
+          </div>
+          <div class="pt-3 mt-3 border-t border-slate-800 flex justify-end">
+            <button id="assetPreviewDownloadBtn" type="button" onclick="safeInvoke(downloadInspectedAsset)" class="hidden px-3.5 py-1.5 rounded-lg bg-fuchsia-500 hover:bg-fuchsia-400 text-slate-950 font-black text-xs cursor-pointer">
+              ⬇ Download File
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-3 border-t border-slate-800 flex justify-end">
+        <button type="button" onclick="safeInvoke(closeModals)" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold cursor-pointer">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT & SHOPIFY METAOBJECT STATE -->
+  <script>
+    const STORAGE_KEY = "colorpopmart_autopilot_2_state_v1";
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeInvoke(fn, ...args) {
+      try {
+        if (typeof fn === "function") {
+          const result = fn(...args);
+          if (result && typeof result.catch === "function") {
+            result.catch((err) => {
+              showToast("Action Error", err && err.message ? err.message : "Unexpected async error", "gold");
+            });
+          }
+          return result;
+        }
+      } catch (err) {
+        showToast("Action Error", err && err.message ? err.message : "Unexpected error", "gold");
+      }
+      return undefined;
+    }
+
+    function safeFormSubmit(event, handler) {
+      if (event && typeof event.preventDefault === "function") {
+        event.preventDefault();
+      }
+      return safeInvoke(handler, event);
+    }
+
+    window.addEventListener("error", (event) => {
+      showToast("Runtime Guard", event && event.message ? event.message : "Caught script error", "gold");
+    });
+
+    window.addEventListener("unhandledrejection", (event) => {
+      const reason = event && event.reason ? (event.reason.message || String(event.reason)) : "Unhandled promise error";
+      showToast("Async Guard", reason, "gold");
+    });
+
+    function jsStringLiteral(value) {
+      return JSON.stringify(String(value ?? "")).replace(/"/g, "&quot;");
+    }
+
+    // All 10 Autopilot 2.0 Departments mapped to 10 Specialized Minions (MIN-01 .. MIN-10)
+    const AUTOPILOT_DEPARTMENTS = [
+      {
+        name: "Product Research & Development",
+        tagline: "Validate Niches & Product Concepts",
+        minionId: "MIN-01",
+        accent: "border-cyan-400/75 text-cyan-300",
+        badgeBg: "bg-cyan-500/15 text-cyan-200 border-cyan-400/40",
+        icon: "🔬"
+      },
+      {
+        name: "Product Studio & Manufacturing",
+        tagline: "Prototypes, Trim Specs & Production",
+        minionId: "MIN-02",
+        accent: "border-pink-400/75 text-pink-300",
+        badgeBg: "bg-pink-500/15 text-pink-200 border-pink-400/40",
+        icon: "🏭"
+      },
+      {
+        name: "Quality Assurance",
+        tagline: "Defect Checks, Bleed & Spec Audits",
+        minionId: "MIN-03",
+        accent: "border-emerald-400/75 text-emerald-300",
+        badgeBg: "bg-emerald-500/15 text-emerald-200 border-emerald-400/40",
+        icon: "✅"
+      },
+      {
+        name: "Branding & Creative Studio",
+        tagline: "Visuals, Mockups, Stickers & Identity",
+        minionId: "MIN-04",
+        accent: "border-amber-400/75 text-amber-300",
+        badgeBg: "bg-amber-500/15 text-amber-200 border-amber-400/40",
+        icon: "🎨"
+      },
+      {
+        name: "SEO & Listings",
+        tagline: "Keywords, Titles, Tags & Metadata",
+        minionId: "MIN-05",
+        accent: "border-purple-400/75 text-purple-300",
+        badgeBg: "bg-purple-500/15 text-purple-200 border-purple-400/40",
+        icon: "🔎"
+      },
+      {
+        name: "Logistics & Fulfillment",
+        tagline: "Inventory Flow, Packaging & Shipping",
+        minionId: "MIN-06",
+        accent: "border-orange-400/75 text-orange-300",
+        badgeBg: "bg-orange-500/15 text-orange-200 border-orange-400/40",
+        icon: "📦"
+      },
+      {
+        name: "Customer Retention",
+        tagline: "Repeat Buyers, Care & Loyalty Flows",
+        minionId: "MIN-07",
+        accent: "border-sky-400/75 text-sky-300",
+        badgeBg: "bg-sky-500/15 text-sky-200 border-sky-400/40",
+        icon: "💎"
+      },
+      {
+        name: "Finance & Profit Intelligence",
+        tagline: "Unit Economics, Margins & Ledgers",
+        minionId: "MIN-08",
+        accent: "border-lime-400/75 text-lime-300",
+        badgeBg: "bg-lime-500/15 text-lime-200 border-lime-400/40",
+        icon: "📊"
+      },
+      {
+        name: "Publishing & Digital Products",
+        tagline: "KDP Books, Planners, EPUB & Bundles",
+        minionId: "MIN-09",
+        accent: "border-fuchsia-400/75 text-fuchsia-300",
+        badgeBg: "bg-fuchsia-500/15 text-fuchsia-200 border-fuchsia-400/40",
+        icon: "📚"
+      },
+      {
+        name: "Human Resources & Agent Management",
+        tagline: "Agent Roster, SLAs, Licenses & Guardrails",
+        minionId: "MIN-10",
+        accent: "border-indigo-400/75 text-indigo-300",
+        badgeBg: "bg-indigo-500/15 text-indigo-200 border-indigo-400/40",
+        icon: "🛡️"
+      }
+    ];
+
+    function createInitialState() {
+      const stamp = new Date().toISOString();
+      return {
+        app: "ColorPopMart Autopilot 2.0 — AI Command Center",
+        metaobjectRootGid: "gid://shopify/Metaobject/696680743060",
+        updatedAt: stamp,
+        endpoints: {
+          shopifyUrl: "",
+          shopifyVerified: false,
+          shopifyDetail: "UNVERIFIED — No verified Shopify endpoint",
+          aiUrl: "",
+          aiVerified: false,
+          aiDetail: "UNVERIFIED — No verified AI provider endpoint",
+          supabaseUrl: "",
+          supabaseVerified: false,
+          supabaseDetail: "UNVERIFIED — Local storage only"
+        },
+        liveTelemetry: {
+          hasLiveData: false,
+          orders: null,
+          revenue: null,
+          conversion: null,
+          profit: null,
+          lastSyncAt: ""
+        },
+        minions: [
+          {
+            id: "MIN-01",
+            name: "Scout-Pop",
+            department: "Product Research & Development",
+            supervisor: "Boss AI CEO",
+            priority: "HIGH",
+            deadline: "2026-12-18",
+            progress: 15,
+            assignment: "Compile niche demand checklist for ColorPopMart planners & gift items",
+            history: [{ timestamp: stamp, note: "Initialized MIN-01 under Product Research & Development" }]
+          },
+          {
+            id: "MIN-02",
+            name: "Forge-Trim",
+            department: "Product Studio & Manufacturing",
+            supervisor: "Boss AI CEO",
+            priority: "HIGH",
+            deadline: "2026-12-19",
+            progress: 10,
+            assignment: "Verify 6x9 and 8.5x11 print interior trim & bleed dimensions",
+            history: [{ timestamp: stamp, note: "Initialized MIN-02 under Product Studio & Manufacturing" }]
+          },
+          {
+            id: "MIN-03",
+            name: "Guard-QA",
+            department: "Quality Assurance",
+            supervisor: "Boss AI CEO",
+            priority: "CRITICAL",
+            deadline: "2026-12-16",
+            progress: 20,
+            assignment: "Audit listing copy, links, and formatting before owner approval",
+            history: [{ timestamp: stamp, note: "Initialized MIN-03 under Quality Assurance" }]
+          },
+          {
+            id: "MIN-04",
+            name: "Pixel-Pop",
+            department: "Branding & Creative Studio",
+            supervisor: "Boss AI CEO",
+            priority: "MEDIUM",
+            deadline: "2026-12-20",
+            progress: 25,
+            assignment: "Prepare ColorPopMart mockups, sticker sheets & brand style assets",
+            history: [{ timestamp: stamp, note: "Initialized MIN-04 under Branding & Creative Studio" }]
+          },
+          {
+            id: "MIN-05",
+            name: "Rank-Pulse",
+            department: "SEO & Listings",
+            supervisor: "Boss AI CEO",
+            priority: "HIGH",
+            deadline: "2026-12-21",
+            progress: 15,
+            assignment: "Draft keyword sets, tags, and storefront listing copy for owner review",
+            history: [{ timestamp: stamp, note: "Initialized MIN-05 under SEO & Listings" }]
+          },
+          {
+            id: "MIN-06",
+            name: "Dock-Flow",
+            department: "Logistics & Fulfillment",
+            supervisor: "Boss AI CEO",
+            priority: "MEDIUM",
+            deadline: "2026-12-22",
+            progress: 10,
+            assignment: "Track fulfillment readiness and packaging checklist once store sync is active",
+            history: [{ timestamp: stamp, note: "Initialized MIN-06 under Logistics & Fulfillment" }]
+          },
+          {
+            id: "MIN-07",
+            name: "Care-Loop",
+            department: "Customer Retention",
+            supervisor: "Boss AI CEO",
+            priority: "MEDIUM",
+            deadline: "2026-12-23",
+            progress: 5,
+            assignment: "Draft post-purchase thank-you & support templates (gated by Owner Approval)",
+            history: [{ timestamp: stamp, note: "Initialized MIN-07 under Customer Retention" }]
+          },
+          {
+            id: "MIN-08",
+            name: "Ledger-IQ",
+            department: "Finance & Profit Intelligence",
+            supervisor: "Boss AI CEO",
+            priority: "HIGH",
+            deadline: "2026-12-24",
+            progress: 15,
+            assignment: "Track unit cost, fee assumptions, and net margin sheets without fake revenue",
+            history: [{ timestamp: stamp, note: "Initialized MIN-08 under Finance & Profit Intelligence" }]
+          },
+          {
+            id: "MIN-09",
+            name: "Press-KDP",
+            department: "Publishing & Digital Products",
+            supervisor: "Boss AI CEO",
+            priority: "HIGH",
+            deadline: "2026-12-20",
+            progress: 20,
+            assignment: "Assemble EPUB/KDP/planner/bundle packages for owner approval",
+            history: [{ timestamp: stamp, note: "Initialized MIN-09 under Publishing & Digital Products" }]
+          },
+          {
+            id: "MIN-10",
+            name: "Charter-Ops",
+            department: "Human Resources & Agent Management",
+            supervisor: "Boss AI CEO",
+            priority: "CRITICAL",
+            deadline: "2026-12-15",
+            progress: 30,
+            assignment: "Enforce Owner Approval Airlock, license terms & minion audit logs",
+            history: [{ timestamp: stamp, note: "Initialized MIN-10 under Human Resources & Agent Management" }]
+          }
+        ],
+        tasks: [
+          {
+            id: "gid://shopify/Metaobject/696680743063",
+            title: "Mission 001: Configure & verify Shopify, AI, and Supabase endpoints",
+            department: "Human Resources & Agent Management",
+            minionId: "MIN-10",
+            priority: "CRITICAL",
+            status: "Queued",
+            deadline: "2026-12-15",
+            createdAt: stamp
+          },
+          {
+            id: "gid://shopify/Metaobject/696680743064",
+            title: "Build KDP & digital planner launch bundle in Asset Studio",
+            department: "Publishing & Digital Products",
+            minionId: "MIN-09",
+            priority: "HIGH",
+            status: "Queued",
+            deadline: "2026-12-20",
+            createdAt: stamp
+          }
+        ],
+        approvals: [
+          {
+            id: "gid://shopify/Metaobject/696593907863",
+            linkedTaskId: "",
+            category: "Publishing Changes",
+            title: "Publish storefront listing update for ColorPopMart",
+            department: "SEO & Listings",
+            requestedBy: "MIN-05 (Rank-Pulse)",
+            details: "Requires explicit Owner Approval before pushing any listing changes live.",
+            decision: "Pending",
+            requestedAt: stamp,
+            decidedAt: ""
+          }
+        ],
+        mission: {
+          id: "gid://shopify/Metaobject/696593776791",
+          title: "MISSION 001 — COLORPOPMART BUSINESS AUDIT & GROWTH PLAN",
+          current: 0,
+          target: 20,
+          progressPercent: 0,
+          note: "0 verified milestones recorded. Update count as real milestones complete."
+        },
+        studioConfig: {
+          preset: "kdp-launch",
+          niche: "ColorPopMart Pop-Art Habit & Goal Planner",
+          platform: "Shopify",
+          trim: "6x9",
+          pages: 120,
+          license: "Personal Use"
+        },
+        generatedAssets: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        const base = createInitialState();
+        return {
+          ...base,
+          ...parsed,
+          endpoints: { ...base.endpoints, ...(parsed.endpoints || {}) },
+          liveTelemetry: { ...base.liveTelemetry, ...(parsed.liveTelemetry || {}) },
+          mission: { ...base.mission, ...(parsed.mission || {}) },
+          studioConfig: { ...base.studioConfig, ...(parsed.studioConfig || {}) },
+          minions: Array.isArray(parsed.minions) && parsed.minions.length === 10 ? parsed.minions : base.minions,
+          tasks: Array.isArray(parsed.tasks) ? parsed.tasks : base.tasks,
+          approvals: Array.isArray(parsed.approvals) ? parsed.approvals : base.approvals,
+          generatedAssets: Array.isArray(parsed.generatedAssets) ? parsed.generatedAssets : []
+        };
+      } catch (_err) {
+        return createInitialState();
+      }
+    }
+
+    let appState = loadState();
+    let currentActiveTab = "dashboard";
+
+    function saveState() {
+      appState.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_err) {
+        showToast("Storage Notice", "Could not write to localStorage in this browser context.", "gold");
+      }
+    }
+
+    function resetAllLocalState() {
+      appState = createInitialState();
+      saveState();
+      renderDashboard();
+      if (currentActiveTab !== "dashboard") switchTab(currentActiveTab);
+      showToast("Workspace Reset", "Restored clean Autopilot 2.0 state (no fake data).", "gold");
+    }
+
+    function showToast(title, subtitle, accent = "cyan") {
+      const container = document.getElementById("toastContainer");
+      if (!container) return;
+      const palette = {
+        cyan: "border-cyan-400 bg-slate-900/95 text-cyan-200",
+        gold: "border-amber-400 bg-slate-900/95 text-amber-200",
+        green: "border-emerald-400 bg-slate-900/95 text-emerald-200"
+      };
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto rounded-xl border px-4 py-3 shadow-xl transition-all duration-300 ${palette[accent] || palette.cyan}`;
+      const titleDiv = document.createElement("div");
+      titleDiv.className = "text-xs font-black tracking-wide";
+      titleDiv.textContent = title;
+      const subDiv = document.createElement("div");
+      subDiv.className = "text-[11px] text-slate-300 mt-0.5";
+      subDiv.textContent = subtitle;
+      el.appendChild(titleDiv);
+      el.appendChild(subDiv);
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transform = "translateX(12px)";
+        setTimeout(() => el.remove(), 280);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // CONNECTION VERIFICATION (HONEST STATUS — ZERO FAKE CONNECTIONS)
+    // =========================================================================
+    async function pingEndpoint(url) {
+      const trimmed = String(url || "").trim();
+      if (!trimmed) {
+        return { ok: false, detail: "UNVERIFIED — Endpoint URL not configured" };
+      }
+      try {
+        const parsed = new URL(trimmed);
+        if (!["https:", "http:"].includes(parsed.protocol)) {
+          return { ok: false, detail: "UNVERIFIED — Invalid protocol" };
+        }
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 4500);
+        const res = await fetch(trimmed, { method: "GET", signal: controller.signal, mode: "cors" });
+        clearTimeout(timer);
+        if (res.ok) {
+          let payload = null;
+          try { payload = await res.json(); } catch (_e) { payload = null; }
+          return { ok: true, detail: `VERIFIED (HTTP ${res.status})`, payload };
+        }
+        return { ok: false, detail: `UNVERIFIED — HTTP ${res.status}` };
+      } catch (err) {
+        const reason = err && err.name === "AbortError" ? "Timeout" : (err && err.message ? err.message : "Network/CORS error");
+        return { ok: false, detail: `UNVERIFIED — ${reason}` };
+      }
+    }
+
+    async function verifyConfiguredEndpoints({ openModalAfter = false } = {}) {
+      const sUrl = (appState.endpoints.shopifyUrl || "").trim();
+      const aUrl = (appState.endpoints.aiUrl || "").trim();
+      const bUrl = (appState.endpoints.supabaseUrl || "").trim();
+
+      if (!sUrl && !aUrl && !bUrl) {
+        appState.endpoints.shopifyVerified = false;
+        appState.endpoints.shopifyDetail = "UNVERIFIED — No verified Shopify endpoint";
+        appState.endpoints.aiVerified = false;
+        appState.endpoints.aiDetail = "UNVERIFIED — No verified AI provider endpoint";
+        appState.endpoints.supabaseVerified = false;
+        appState.endpoints.supabaseDetail = "UNVERIFIED — Local storage only";
+        saveState();
+        renderDashboard();
+        if (openModalAfter) {
+          openSetupModal();
+        }
+        showToast("Endpoints Unverified", "No endpoint URLs configured yet. Add endpoints in Settings & Sync.", "gold");
+        return;
+      }
+
+      showToast("Verifying Endpoints", "Pinging configured Shopify, AI, and Supabase URLs...", "cyan");
+
+      const [sRes, aRes, bRes] = await Promise.all([
+        pingEndpoint(sUrl),
+        pingEndpoint(aUrl),
+        pingEndpoint(bUrl)
+      ]);
+
+      appState.endpoints.shopifyVerified = Boolean(sRes.ok);
+      appState.endpoints.shopifyDetail = sRes.detail;
+
+      appState.endpoints.aiVerified = Boolean(aRes.ok);
+      appState.endpoints.aiDetail = aRes.detail;
+
+      appState.endpoints.supabaseVerified = Boolean(bRes.ok);
+      appState.endpoints.supabaseDetail = bRes.detail;
+
+      if (sRes.ok && sRes.payload && typeof sRes.payload === "object") {
+        const p = sRes.payload;
+        appState.liveTelemetry = {
+          hasLiveData: true,
+          orders: p.orders ?? appState.liveTelemetry.orders,
+          revenue: p.revenue ?? appState.liveTelemetry.revenue,
+          conversion: p.conversion ?? appState.liveTelemetry.conversion,
+          profit: p.profit ?? appState.liveTelemetry.profit,
+          lastSyncAt: new Date().toISOString()
+        };
+      }
+
+      if (bRes.ok) {
+        try {
+          await fetch(bUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ state: appState })
+          });
+        } catch (_e) {
+          // Keep verification status honest if POST fails
+        }
+      }
+
+      saveState();
+      renderDashboard();
+      if (document.getElementById("cfgShopifyUrl")) {
+        populateSetupModalInputs();
+      }
+      showToast("Verification Complete", "Statuses reflect real endpoint check results.", "gold");
+    }
+
+    async function runEndpointHealthCheck() {
+      await verifyConfiguredEndpoints({ openModalAfter: true });
+    }
+
+    async function saveEndpointsAndVerify(event) {
+      if (event && typeof event.preventDefault === "function") event.preventDefault();
+      appState.endpoints.shopifyUrl = (document.getElementById("cfgShopifyUrl").value || "").trim();
+      appState.endpoints.aiUrl = (document.getElementById("cfgAiUrl").value || "").trim();
+      appState.endpoints.supabaseUrl = (document.getElementById("cfgSupabaseUrl").value || "").trim();
+      await verifyConfiguredEndpoints({ openModalAfter: false });
+    }
+
+    async function syncShopifyStore() {
+      const res = await pingEndpoint(appState.endpoints.shopifyUrl);
+      appState.endpoints.shopifyVerified = Boolean(res.ok);
+      appState.endpoints.shopifyDetail = res.detail;
+      if (res.ok && res.payload && typeof res.payload === "object") {
+        appState.liveTelemetry = {
+          hasLiveData: true,
+          orders: res.payload.orders ?? null,
+          revenue: res.payload.revenue ?? null,
+          conversion: res.payload.conversion ?? null,
+          profit: res.payload.profit ?? null,
+          lastSyncAt: new Date().toISOString()
+        };
+        saveState();
+        renderDashboard();
+        showToast("Shopify Sync Verified", "Live metrics updated from configured Shopify endpoint.", "green");
+      } else {
+        saveState();
+        renderDashboard();
+        showToast("Shopify Unverified", res.detail + " — Open Settings & Sync to configure a real endpoint.", "gold");
+      }
+    }
+
+    function populateSetupModalInputs() {
+      document.getElementById("cfgShopifyUrl").value = appState.endpoints.shopifyUrl || "";
+      document.getElementById("cfgAiUrl").value = appState.endpoints.aiUrl || "";
+      document.getElementById("cfgSupabaseUrl").value = appState.endpoints.supabaseUrl || "";
+
+      const sNote = document.getElementById("cfgShopifyStatusNote");
+      const aNote = document.getElementById("cfgAiStatusNote");
+      const bNote = document.getElementById("cfgSupabaseStatusNote");
+
+      sNote.textContent = `Shopify Status: ${appState.endpoints.shopifyDetail}`;
+      sNote.className = `text-[11px] mt-1 font-bold ${appState.endpoints.shopifyVerified ? "text-emerald-400" : "text-amber-300"}`;
+
+      aNote.textContent = `AI Provider Status: ${appState.endpoints.aiDetail}`;
+      aNote.className = `text-[11px] mt-1 font-bold ${appState.endpoints.aiVerified ? "text-emerald-400" : "text-amber-300"}`;
+
+      bNote.textContent = `Supabase Status: ${appState.endpoints.supabaseDetail}`;
+      bNote.className = `text-[11px] mt-1 font-bold ${appState.endpoints.supabaseVerified ? "text-emerald-400" : "text-amber-300"}`;
+    }
+
+    function openSetupModal() {
+      closeModals();
+      populateSetupModalInputs();
+      const modal = document.getElementById("setupModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    // =========================================================================
+    // DEPARTMENTS, 10 MINIONS, TASKS, APPROVALS & GROWTH MISSION
+    // =========================================================================
+    function renderDepartmentsHub() {
+      const leftEl = document.getElementById("hubLeftDepts");
+      const rightEl = document.getElementById("hubRightDepts");
+      const leftDepts = AUTOPILOT_DEPARTMENTS.slice(0, 5);
+      const rightDepts = AUTOPILOT_DEPARTMENTS.slice(5, 10);
+
+      const makeCard = (d) => {
+        const minion = appState.minions.find(m => m.id === d.minionId);
+        return `
+          <div onclick="safeInvoke(openBossModalForDepartment, ${jsStringLiteral(d.name)})" class="dept-card border ${d.accent} rounded-xl px-3.5 py-2 flex items-center justify-between gap-2.5 cursor-pointer">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-lg bg-slate-900/90 border border-white/10 flex items-center justify-center text-lg shrink-0">${d.icon}</div>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-extrabold text-white truncate">${escapeHtml(d.name)}</div>
+                <div class="text-[11px] text-slate-300 truncate">${escapeHtml(d.tagline)}</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-full border shrink-0 ${d.badgeBg}">
+              ${escapeHtml(d.minionId)} ${minion ? "&bull; " + escapeHtml(minion.name) : ""}
+            </span>
+          </div>
+        `;
+      };
+
+      leftEl.innerHTML = leftDepts.map(makeCard).join("");
+      rightEl.innerHTML = rightDepts.map(makeCard).join("");
+    }
+
+    function renderMinionStrip() {
+      const grid = document.getElementById("minionStripGrid");
+      grid.innerHTML = appState.minions.map(m => `
+        <div onclick="safeInvoke(inspectMinionInSubView, ${jsStringLiteral(m.id)})" class="rounded-xl bg-slate-900/90 hover:bg-slate-800/95 border border-indigo-400/30 hover:border-cyan-400/70 p-3 flex flex-col justify-between gap-2 cursor-pointer transition">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-xs font-black text-cyan-300">${escapeHtml(m.id)} &bull; ${escapeHtml(m.name)}</span>
+            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-800 text-amber-300 border border-amber-400/30">${escapeHtml(m.priority)}</span>
+          </div>
+          <div class="text-[11px] font-semibold text-slate-200 truncate">${escapeHtml(m.department)}</div>
+          <div class="text-[11px] text-slate-400 line-clamp-2 min-h-[28px]">${escapeHtml(m.assignment)}</div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[10px] text-slate-400">
+              <span>Due: ${escapeHtml(m.deadline || "TBD")}</span>
+              <span class="font-bold text-cyan-200">${Number(m.progress) || 0}%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-slate-950 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-cyan-400 to-indigo-400" style="width: ${Math.min(100, Math.max(0, Number(m.progress) || 0))}%;"></div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("sidebarMinionCount").textContent = String(appState.minions.length);
+    }
+
+    function priorityClasses(p) {
+      return {
+        CRITICAL: "bg-red-500/20 text-red-300 border-red-500/70",
+        HIGH: "bg-orange-500/20 text-orange-300 border-orange-500/70",
+        MEDIUM: "bg-sky-500/20 text-sky-300 border-sky-500/70",
+        LOW: "bg-emerald-500/20 text-emerald-300 border-emerald-500/70"
+      }[p] || "bg-slate-800 text-slate-300 border-slate-600";
+    }
+
+    function renderDashboard() {
+      renderDepartmentsHub();
+      renderMinionStrip();
+      renderStudioControls();
+
+      const allVerified = appState.endpoints.shopifyVerified && appState.endpoints.aiVerified;
+      const pill = document.getElementById("headerSystemPill");
+      const dot = document.getElementById("headerSystemDot");
+      const txt = document.getElementById("headerSystemText");
+      const sideDot = document.getElementById("sidebarShopifyDot");
+      const sBadge = document.getElementById("shopifyStatusBadge");
+      const sDomain = document.getElementById("shopifyDomainLabel");
+
+      if (allVerified) {
+        pill.className = "flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/80 border border-emerald-400 text-left transition cursor-pointer";
+        dot.className = "w-3.5 h-3.5 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center text-[10px] font-black";
+        dot.textContent = "✓";
+        txt.className = "text-[11px] font-black tracking-wide text-emerald-200";
+        txt.textContent = "VERIFIED";
+      } else {
+        pill.className = "flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-950/80 border border-amber-400/80 text-left transition cursor-pointer";
+        dot.className = "w-3.5 h-3.5 rounded-full bg-amber-400 text-slate-950 flex items-center justify-center text-[10px] font-black";
+        dot.textContent = "!";
+        txt.className = "text-[11px] font-black tracking-wide text-amber-200";
+        txt.textContent = "UNVERIFIED";
+      }
+
+      if (appState.endpoints.shopifyVerified) {
+        sideDot.className = "w-2 h-2 rounded-full bg-emerald-400";
+        sBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/60 text-emerald-300 text-[11px] font-bold";
+        sBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>VERIFIED';
+      } else {
+        sideDot.className = "w-2 h-2 rounded-full bg-amber-400";
+        sBadge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/70 text-amber-300 text-[11px] font-bold";
+        sBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span>UNVERIFIED';
+      }
+
+      sDomain.textContent = appState.endpoints.shopifyUrl
+        ? `ColorPopMart • ${appState.endpoints.shopifyUrl}`
+        : "ColorPopMart • No verified endpoint set";
+
+      const hasLive = Boolean(appState.liveTelemetry && appState.liveTelemetry.hasLiveData);
+      const ordersDisplay = hasLive && appState.liveTelemetry.orders !== null ? String(appState.liveTelemetry.orders) : "—";
+      const revDisplay = hasLive && appState.liveTelemetry.revenue !== null ? String(appState.liveTelemetry.revenue) : "—";
+      const convDisplay = hasLive && appState.liveTelemetry.conversion !== null ? String(appState.liveTelemetry.conversion) : "—";
+      const profDisplay = hasLive && appState.liveTelemetry.profit !== null ? String(appState.liveTelemetry.profit) : "—";
+      const subLabel = hasLive ? `Synced ${String(appState.liveTelemetry.lastSyncAt || "").slice(0, 16).replace("T", " ")}` : "Awaiting Live Sync";
+
+      document.getElementById("kpiOrdersLeft").textContent = ordersDisplay;
+      document.getElementById("kpiRevLeft").textContent = revDisplay;
+      document.getElementById("kpiOrdersSub").textContent = subLabel;
+      document.getElementById("kpiRevSub").textContent = subLabel;
+
+      document.getElementById("metricSales").textContent = revDisplay;
+      document.getElementById("metricSalesDelta").textContent = subLabel;
+      document.getElementById("metricConv").textContent = convDisplay;
+      document.getElementById("metricConvDelta").textContent = subLabel;
+      document.getElementById("metricOrders").textContent = ordersDisplay;
+      document.getElementById("metricOrdersDelta").textContent = subLabel;
+      document.getElementById("metricProfit").textContent = profDisplay;
+      document.getElementById("metricProfitDelta").textContent = subLabel;
+
+      updateAnalyticsTimeframe(hasLive);
+
+      const taskList = document.getElementById("taskList");
+      if (appState.tasks.length === 0) {
+        taskList.innerHTML = `<div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 text-xs text-slate-400">No tasks queued. Use the Boss AI Coordinator above or click a department.</div>`;
+      } else {
+        taskList.innerHTML = appState.tasks.slice(0, 6).map(t => `
+          <div class="rounded-xl bg-slate-900/90 border border-slate-700/70 px-3 py-2 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-100 truncate">${escapeHtml(t.title)}</div>
+              <div class="text-[10px] text-slate-400 truncate">${escapeHtml(t.department)} &bull; ${escapeHtml(t.minionId || "Unassigned")} &bull; ${escapeHtml(t.status)}</div>
+            </div>
+            <span class="text-[10px] font-black px-2 py-0.5 rounded-md border shrink-0 ${priorityClasses(t.priority)}">${escapeHtml(t.priority)}</span>
+          </div>
+        `).join("");
+      }
+      document.getElementById("sidebarTaskCount").textContent = String(appState.tasks.length);
+
+      const pendingCount = appState.approvals.filter(a => a.decision === "Pending").length;
+      document.getElementById("approvalBadge").textContent = String(pendingCount);
+      document.getElementById("btnApprovalCount").textContent = String(pendingCount);
+      const mobCount = document.getElementById("mobileApprovalCount");
+      if (mobCount) mobCount.textContent = String(pendingCount);
+
+      const m = appState.mission;
+      const pct = Math.max(0, Math.min(100, Number(m.progressPercent) || 0));
+      document.getElementById("missionBar").style.width = `${pct}%`;
+      document.getElementById("missionPct").textContent = `${pct}%`;
+      document.getElementById("missionMeta").textContent = `${Number(m.current) || 0} / ${Number(m.target) || 20} Verified Milestones`;
+      document.getElementById("missionStatusText").textContent = m.note || "0 verified milestones recorded.";
+    }
+
+    function updateAnalyticsTimeframe(hasLive = Boolean(appState.liveTelemetry && appState.liveTelemetry.hasLiveData)) {
+      const tf = document.getElementById("timeframeSelect").value;
+      const linePath = document.getElementById("chartLinePath");
+      const areaPath = document.getElementById("chartAreaPath");
+      const dotsGroup = document.getElementById("chartDots");
+
+      if (!hasLive) {
+        linePath.setAttribute("d", "M 5 56 L 315 56");
+        linePath.setAttribute("stroke", "#64748b");
+        linePath.setAttribute("stroke-dasharray", "4 4");
+        areaPath.setAttribute("d", "M 5 56 L 315 56 L 315 62 L 5 62 Z");
+        dotsGroup.innerHTML = "";
+        return;
+      }
+
+      const curves = {
+        "7d": [50, 44, 46, 34, 28, 20, 12],
+        "30d": [54, 48, 50, 38, 41, 24, 10],
+        "90d": [56, 51, 43, 35, 27, 17, 7]
+      };
+      const pts = (curves[tf] || curves["30d"]).map((y, idx) => ({ x: 5 + idx * 51.66, y }));
+      const dStr = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y}`).join(" ");
+      linePath.setAttribute("d", dStr);
+      linePath.setAttribute("stroke", "#00f0ff");
+      linePath.removeAttribute("stroke-dasharray");
+      areaPath.setAttribute("d", `${dStr} L ${pts[pts.length - 1].x.toFixed(1)} 62 L ${pts[0].x.toFixed(1)} 62 Z`);
+      dotsGroup.innerHTML = pts.map((p, i) =>
+        `<circle cx="${p.x.toFixed(1)}" cy="${p.y}" r="${i === pts.length - 1 ? 4.5 : 3}" fill="${i === pts.length - 1 ? "#ffffff" : "#00f0ff"}" stroke="#00f0ff" stroke-width="1.5" />`
+      ).join("");
+    }
+
+    function selectPipelineStep(idx) {
+      const stages = [
+        "DATA AUDIT: Inspect store records & configured endpoints before action.",
+        "OPPORTUNITIES: Identify product, SEO, and planner bundle opportunities.",
+        "TASKS: Prioritize tasks in the persistent Metaobject queue.",
+        "AGENTS: Coordinate 10 specialized minions under Boss AI CEO.",
+        "AI EXECUTION: Queue & prepare work without simulated completion.",
+        "QUALITY CHECK: Verify specs, dimensions, and copy accuracy.",
+        "APPROVALS: Gate publishing, ads, refunds, messages & PLR behind Owner Approval."
+      ];
+      showToast("Pipeline Stage", stages[idx] || stages[0], "cyan");
+    }
+
+    // =========================================================================
+    // BOSS AI CEO — TASK & MINION COORDINATOR (MODAL + INLINE)
+    // =========================================================================
+    function evaluateApprovalGate(title, dept, gateMode) {
+      if (gateMode === "REQUIRED") {
+        return { required: true, reason: "Approval Gate: Required" };
+      }
+      if (gateMode === "NOT_REQUIRED") {
+        return { required: false, reason: "Approval Gate: Not Required" };
+      }
+      const text = `${title} ${dept}`.toLowerCase();
+      if (/\b(publish|publishing|push live|go live|deploy|ad spend|paid ad|refund|plr|resell|sensitive message|email blast|customer dm)\b/.test(text)) {
+        return { required: true, reason: "Approval Gate: Auto-Detected (External/Gated Action)" };
+      }
+      return { required: false, reason: "Approval Gate: Auto-Detected (Standard Queue)" };
+    }
+
+    function populateDepartmentSelects(selectedDept = "") {
+      const deptSelect = document.getElementById("bossTaskDept");
+      const inlineDept = document.getElementById("inlineTaskDept");
+      const optionsHtml = AUTOPILOT_DEPARTMENTS.map(d =>
+        `<option value="${escapeHtml(d.name)}" ${d.name === selectedDept ? "selected" : ""}>${escapeHtml(d.name)} (${escapeHtml(d.minionId)})</option>`
+      ).join("");
+
+      if (deptSelect) {
+        deptSelect.innerHTML = optionsHtml;
+        syncMinionSelectToDept();
+      }
+      if (inlineDept) {
+        inlineDept.innerHTML = optionsHtml;
+        syncInlineMinionToDept();
+      }
+    }
+
+    function syncMinionSelectToDept() {
+      const dept = document.getElementById("bossTaskDept").value;
+      const minionSelect = document.getElementById("bossTaskMinion");
+      const matched = AUTOPILOT_DEPARTMENTS.find(d => d.name === dept);
+      const preferredId = matched ? matched.minionId : "MIN-01";
+      minionSelect.innerHTML = appState.minions.map(m =>
+        `<option value="${escapeHtml(m.id)}" ${m.id === preferredId ? "selected" : ""}>${escapeHtml(m.id)} — ${escapeHtml(m.name)} (${escapeHtml(m.department)})</option>`
+      ).join("");
+    }
+
+    function syncInlineMinionToDept() {
+      const dept = document.getElementById("inlineTaskDept").value;
+      const minionSelect = document.getElementById("inlineTaskMinion");
+      const matched = AUTOPILOT_DEPARTMENTS.find(d => d.name === dept);
+      const preferredId = matched ? matched.minionId : "MIN-01";
+      minionSelect.innerHTML = appState.minions.map(m =>
+        `<option value="${escapeHtml(m.id)}" ${m.id === preferredId ? "selected" : ""}>${escapeHtml(m.id)} — ${escapeHtml(m.name)}</option>`
+      ).join("");
+    }
+
+    function clearInlineBossForm() {
+      document.getElementById("inlineTaskTitle").value = "";
+      document.getElementById("inlineTaskDeadline").value = "";
+      document.getElementById("inlineApprovalGate").value = "AUTO";
+      document.getElementById("inlineTaskPriority").value = "HIGH";
+      showToast("Form Cleared", "Inline Boss AI Coordinator reset.", "cyan");
+    }
+
+    function openBossModal() {
+      closeModals();
+      populateDepartmentSelects(AUTOPILOT_DEPARTMENTS[0].name);
+      document.getElementById("bossTaskTitle").value = "";
+      document.getElementById("bossTaskDeadline").value = "2026-12-20";
+      document.getElementById("bossTaskApprovalGate").value = "AUTO";
+      const modal = document.getElementById("bossModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function openBossModalForDepartment(deptName) {
+      closeModals();
+      populateDepartmentSelects(deptName);
+      document.getElementById("bossTaskTitle").value = "";
+      document.getElementById("bossTaskDeadline").value = "2026-12-20";
+      document.getElementById("bossTaskApprovalGate").value = "AUTO";
+      const modal = document.getElementById("bossModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function dispatchCoordinatorTask({ title, dept, minionId, priority, deadline, gateMode, closeAfter = false }) {
+      const cleanTitle = String(title || "").trim();
+      if (!cleanTitle) {
+        showToast("Validation Required", "Please enter a non-empty Task Title / Objective.", "gold");
+        return false;
+      }
+
+      const nowIso = new Date().toISOString();
+      const gate = evaluateApprovalGate(cleanTitle, dept, gateMode);
+      const initialStatus = gate.required ? "Awaiting Owner Approval" : "Queued";
+      const taskId = "gid://shopify/Metaobject/" + Math.floor(696680000000 + Math.random() * 999999);
+
+      appState.tasks.unshift({
+        id: taskId,
+        title: cleanTitle,
+        department: dept,
+        minionId,
+        priority,
+        status: initialStatus,
+        approvalGate: gate.reason,
+        deadline: String(deadline || "").trim() || "TBD",
+        createdAt: nowIso
+      });
+
+      const minion = appState.minions.find(m => m.id === minionId);
+      if (minion) {
+        minion.assignment = cleanTitle;
+        minion.department = dept;
+        minion.priority = priority;
+        minion.deadline = String(deadline || "").trim() || minion.deadline || "TBD";
+        minion.history.push({
+          timestamp: nowIso,
+          note: `Dispatched (${initialStatus}): "${cleanTitle}" [${priority}, ${gate.reason}]`
+        });
+      }
+
+      if (gate.required) {
+        appState.approvals.unshift({
+          id: "gid://shopify/Metaobject/" + Math.floor(696590000000 + Math.random() * 999999),
+          linkedTaskId: taskId,
+          category: gate.reason,
+          title: cleanTitle,
+          department: dept,
+          requestedBy: `${minionId} (${minion ? minion.name : "Minion"})`,
+          details: `Owner Approval Airlock required before proceeding. Deadline: ${String(deadline || "").trim() || "TBD"}.`,
+          decision: "Pending",
+          requestedAt: nowIso,
+          decidedAt: ""
+        });
+      }
+
+      saveState();
+      renderDashboard();
+      if (currentActiveTab === "minions") {
+        renderMinionsDetailSubView(minionId);
+      } else if (currentActiveTab === "tasks") {
+        switchTab("tasks");
+      }
+      if (closeAfter) {
+        closeModals();
+      }
+      showToast(
+        gate.required ? "Queued — Awaiting Approval" : "Dispatched to Minion",
+        `${minionId} assigned "${cleanTitle}" (${initialStatus}).`,
+        gate.required ? "gold" : "cyan"
+      );
+      return true;
+    }
+
+    function submitBossTask(_event) {
+      dispatchCoordinatorTask({
+        title: document.getElementById("bossTaskTitle").value,
+        dept: document.getElementById("bossTaskDept").value,
+        minionId: document.getElementById("bossTaskMinion").value,
+        priority: document.getElementById("bossTaskPriority").value,
+        deadline: document.getElementById("bossTaskDeadline").value,
+        gateMode: document.getElementById("bossTaskApprovalGate").value,
+        closeAfter: true
+      });
+    }
+
+    function submitInlineBossTask(_event) {
+      const titleEl = document.getElementById("inlineTaskTitle");
+      const deadEl = document.getElementById("inlineTaskDeadline");
+      const ok = dispatchCoordinatorTask({
+        title: titleEl.value,
+        dept: document.getElementById("inlineTaskDept").value,
+        minionId: document.getElementById("inlineTaskMinion").value,
+        priority: document.getElementById("inlineTaskPriority").value,
+        deadline: deadEl.value,
+        gateMode: document.getElementById("inlineApprovalGate").value,
+        closeAfter: false
+      });
+      if (ok) {
+        titleEl.value = "";
+        deadEl.value = "";
+      }
+    }
+
+    // Full Task Queue Modal
+    function openTasksModal() {
+      closeModals();
+      renderFullTaskModalList();
+      const modal = document.getElementById("tasksModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function renderFullTaskModalList() {
+      const list = document.getElementById("fullTaskModalList");
+      if (appState.tasks.length === 0) {
+        list.innerHTML = `<div class="text-xs text-slate-400 p-3">No tasks in queue.</div>`;
+        return;
+      }
+      list.innerHTML = appState.tasks.map((t, idx) => `
+        <div class="rounded-xl bg-slate-900/95 border border-slate-800 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-white">${escapeHtml(t.title)}</div>
+            <div class="text-[11px] text-slate-400">${escapeHtml(t.department)} &bull; ${escapeHtml(t.minionId || "Unassigned")} &bull; Due: ${escapeHtml(t.deadline || "N/A")}</div>
+            <div class="text-[10px] font-mono text-slate-500 truncate">${escapeHtml(t.id)}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <select onchange="safeInvoke(updateTaskStatus, ${idx}, this.value)" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-[11px] font-bold text-cyan-200 cursor-pointer">
+              ${["Queued", "Awaiting Owner Approval", "Assigned", "In Review", "Completed"].map(st =>
+                `<option value="${st}" ${t.status === st ? "selected" : ""}>${st}</option>`
+              ).join("")}
+            </select>
+            <button type="button" onclick="safeInvoke(deleteTask, ${idx})" class="px-2 py-1 rounded-lg bg-red-950/60 hover:bg-red-900/70 border border-red-500/40 text-red-300 text-[11px] font-bold cursor-pointer">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateTaskStatus(index, status) {
+      const task = appState.tasks[index];
+      if (!task) return;
+      task.status = status;
+      const minion = appState.minions.find(m => m.id === task.minionId);
+      if (minion) {
+        minion.history.push({
+          timestamp: new Date().toISOString(),
+          note: `Task "${task.title}" marked as ${status}`
+        });
+      }
+      saveState();
+      renderDashboard();
+      renderFullTaskModalList();
+    }
+
+    function deleteTask(index) {
+      appState.tasks.splice(index, 1);
+      saveState();
+      renderDashboard();
+      renderFullTaskModalList();
+    }
+
+    // Owner Approval Airlock Modal (Unlocks linked gated task to 'Queued' when Approved)
+    function openApprovalModal() {
+      closeModals();
+      const list = document.getElementById("approvalList");
+      if (appState.approvals.length === 0) {
+        list.innerHTML = `<div class="rounded-xl bg-slate-900/90 border border-slate-800 p-4 text-xs text-slate-400">No approval requests recorded.</div>`;
+      } else {
+        list.innerHTML = appState.approvals.map((a, idx) => `
+          <div class="rounded-xl bg-slate-900/95 border ${a.decision === "Pending" ? "border-amber-400/60" : "border-slate-700"} p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-extrabold text-white">${escapeHtml(a.title)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/40">${escapeHtml(a.category || "Approval")}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">${escapeHtml(a.department)}</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-1">${escapeHtml(a.details)}</p>
+              <div class="text-[10px] font-mono text-slate-400 mt-1">
+                By ${escapeHtml(a.requestedBy || "Agent")} &bull; Status:
+                <strong class="${a.decision === "Approved" ? "text-emerald-400" : a.decision === "Rejected" ? "text-red-400" : "text-amber-300"}">${escapeHtml(a.decision)}</strong>
+                ${a.decidedAt ? ` (${escapeHtml(a.decidedAt)})` : ""}
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${a.decision === "Pending" ? `
+                <button type="button" onclick="safeInvoke(decideApproval, ${idx}, 'Approved')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition cursor-pointer">✔ Approve</button>
+                <button type="button" onclick="safeInvoke(decideApproval, ${idx}, 'Rejected')" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-300 border border-red-500/50 font-bold text-xs transition cursor-pointer">✕ Reject</button>
+              ` : `
+                <span class="px-3 py-1 rounded-lg bg-slate-800 text-xs font-bold ${a.decision === "Approved" ? "text-emerald-300" : "text-red-300"}">${a.decision === "Approved" ? "✅ Approved" : "⛔ Rejected"}</span>
+              `}
+            </div>
+          </div>
+        `).join("");
+      }
+      const modal = document.getElementById("approvalModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function decideApproval(index, decision) {
+      const item = appState.approvals[index];
+      if (!item) return;
+      const nowIso = new Date().toISOString();
+      item.decision = decision;
+      item.decidedAt = nowIso;
+
+      if (item.linkedTaskId) {
+        const task = appState.tasks.find(t => t.id === item.linkedTaskId);
+        if (task) {
+          task.status = decision === "Approved" ? "Queued" : "Rejected by Owner";
+          const minion = appState.minions.find(m => m.id === task.minionId);
+          if (minion) {
+            minion.history.push({
+              timestamp: nowIso,
+              note: `Owner ${decision} airlock for "${task.title}" -> status: ${task.status}`
+            });
+          }
+        }
+      }
+
+      saveState();
+      renderDashboard();
+      openApprovalModal();
+      showToast(
+        decision === "Approved" ? "Approval Recorded" : "Rejection Recorded",
+        decision === "Approved"
+          ? `${item.title} approved & unlocked to Queued.`
+          : `${item.title} rejected in Owner Approval Airlock.`,
+        decision === "Approved" ? "green" : "gold"
+      );
+    }
+
+    // Metaobject JSON Modal (Copy + Download)
+    function buildMetaobjectPayload() {
+      appState.updatedAt = new Date().toISOString();
+      return JSON.stringify({
+        ...appState,
+        departments: AUTOPILOT_DEPARTMENTS
+      }, null, 2);
+    }
+
+    function openJsonModal() {
+      closeModals();
+      document.getElementById("jsonOutput").textContent = buildMetaobjectPayload();
+      const modal = document.getElementById("jsonModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    async function copyJson() {
+      const text = document.getElementById("jsonOutput").textContent || buildMetaobjectPayload();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast("JSON Copied", "Metaobject JSON copied to clipboard.", "cyan");
+          return;
+        }
+      } catch (_e) {
+        // Fallback below
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast("JSON Copied", "Metaobject JSON copied to clipboard.", "cyan");
+    }
+
+    function downloadJson() {
+      const text = document.getElementById("jsonOutput").textContent || buildMetaobjectPayload();
+      const blob = new Blob([text], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "colorpopmart-metaobject-state.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast("JSON Downloaded", "Saved colorpopmart-metaobject-state.json", "green");
+    }
+
+    // Growth Mission Update Modal
+    function openMissionModal() {
+      closeModals();
+      document.getElementById("missionCurrentInput").value = Number(appState.mission.current) || 0;
+      document.getElementById("missionTargetInput").value = Number(appState.mission.target) || 20;
+      document.getElementById("missionNoteInput").value = appState.mission.note || "";
+      const modal = document.getElementById("missionModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function saveMissionUpdate(_event) {
+      const current = Math.max(0, parseInt(document.getElementById("missionCurrentInput").value, 10) || 0);
+      const target = Math.max(1, parseInt(document.getElementById("missionTargetInput").value, 10) || 20);
+      const note = document.getElementById("missionNoteInput").value.trim() || `${current} of ${target} verified milestones recorded.`;
+      appState.mission.current = current;
+      appState.mission.target = target;
+      appState.mission.progressPercent = Math.min(100, Math.round((current / target) * 100));
+      appState.mission.note = note;
+      saveState();
+      renderDashboard();
+      closeModals();
+      showToast("Mission Updated", `${current} / ${target} (${appState.mission.progressPercent}%)`, "green");
+    }
+
+    // =========================================================================
+    // SIDEBAR FUNCTIONAL VIEWS (10 DEPARTMENTS, 10 MINIONS, SHOPIFY, TASKS, ANALYTICS)
+    // =========================================================================
+    function switchTab(tab) {
+      currentActiveTab = tab;
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.getAttribute("data-tab") === tab;
+        btn.className = active
+          ? "nav-btn active flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-cyan-500/25 to-blue-600/20 border border-cyan-400/70 shadow-[0_0_14px_rgba(0,240,255,0.2)] transition cursor-pointer"
+          : "nav-btn flex items-center justify-between px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent transition cursor-pointer";
+      });
+
+      const subView = document.getElementById("workspaceSubView");
+      const subTag = document.getElementById("subViewTag");
+      const subTitle = document.getElementById("subViewTitle");
+      const subDesc = document.getElementById("subViewDesc");
+      const subBody = document.getElementById("subViewBody");
+
+      if (tab === "dashboard") {
+        subView.classList.add("hidden");
+        return;
+      }
+
+      if (tab === "asset-studio") {
+        subView.classList.add("hidden");
+        const el = document.getElementById("section-asset-studio");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+
+      subView.classList.remove("hidden");
+
+      if (tab === "departments") {
+        subTag.textContent = "AUTOPILOT 2.0 • 10 DEPARTMENTS";
+        subTitle.textContent = "All 10 Autopilot 2.0 Departments";
+        subDesc.textContent = "Select any department to dispatch a task directly to its assigned minion.";
+        subBody.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">` + AUTOPILOT_DEPARTMENTS.map(d => {
+          const minion = appState.minions.find(m => m.id === d.minionId);
+          return `
+            <div class="rounded-xl bg-slate-900/95 border border-slate-700/80 p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span>${d.icon}</span>
+                  <span class="text-sm font-extrabold text-white truncate">${escapeHtml(d.name)}</span>
+                </div>
+                <p class="text-xs text-slate-300 mt-1">${escapeHtml(d.tagline)}</p>
+                <div class="text-[11px] text-cyan-300 mt-1">Assigned Minion: <strong>${escapeHtml(d.minionId)}</strong> ${minion ? `(${escapeHtml(minion.name)})` : ""}</div>
+              </div>
+              <button type="button" onclick="safeInvoke(openBossModalForDepartment, ${jsStringLiteral(d.name)})" class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-200 text-xs font-bold shrink-0 cursor-pointer">
+                + Task
+              </button>
+            </div>
+          `;
+        }).join("") + `</div>`;
+      } else if (tab === "minions") {
+        renderMinionsDetailSubView(null);
+      } else if (tab === "shopify") {
+        subTag.textContent = "SHOPIFY ENDPOINT & TELEMETRY";
+        subTitle.textContent = "Shopify Connection & Store Telemetry";
+        subDesc.textContent = appState.endpoints.shopifyDetail;
+        subBody.innerHTML = `
+          <div class="rounded-xl bg-slate-900/95 border border-slate-800 p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+            <div>
+              <div class="font-bold text-white">Endpoint: <span class="font-mono text-cyan-300">${escapeHtml(appState.endpoints.shopifyUrl || "Not configured")}</span></div>
+              <div class="text-slate-400 mt-1">Status: <strong class="${appState.endpoints.shopifyVerified ? "text-emerald-400" : "text-amber-300"}">${escapeHtml(appState.endpoints.shopifyDetail)}</strong></div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="safeInvoke(syncShopifyStore)" class="px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold cursor-pointer">Run Sync Check</button>
+              <button type="button" onclick="safeInvoke(openSetupModal)" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-200 font-bold cursor-pointer">Edit URL</button>
+            </div>
+          </div>
+        `;
+      } else if (tab === "tasks") {
+        subTag.textContent = "TASK QUEUE OVERVIEW";
+        subTitle.textContent = `Queued & Active Tasks (${appState.tasks.length})`;
+        subDesc.textContent = "All tasks are persisted in localStorage with department and minion ownership.";
+        subBody.innerHTML = `
+          <div class="flex justify-end mb-2">
+            <button type="button" onclick="safeInvoke(openBossModal)" class="px-3 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400 text-xs font-bold text-cyan-200 cursor-pointer">+ Assign New Task</button>
+          </div>
+          <div class="space-y-2">` + appState.tasks.map(t => `
+            <div class="rounded-xl bg-slate-900/95 border border-slate-800 p-3 flex items-center justify-between gap-2 text-xs">
+              <div>
+                <div class="font-extrabold text-white">${escapeHtml(t.title)}</div>
+                <div class="text-[11px] text-slate-400">${escapeHtml(t.department)} &bull; ${escapeHtml(t.minionId || "Unassigned")} &bull; Status: ${escapeHtml(t.status)} &bull; Due: ${escapeHtml(t.deadline || "TBD")}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded border text-[10px] font-black ${priorityClasses(t.priority)}">${escapeHtml(t.priority)}</span>
+            </div>
+          `).join("") + `</div>`;
+      } else if (tab === "analytics") {
+        subTag.textContent = "TELEMETRY & VERIFICATION";
+        subTitle.textContent = "Store & AI Provider Telemetry";
+        subDesc.textContent = appState.liveTelemetry.hasLiveData
+          ? `Verified live telemetry synced at ${appState.liveTelemetry.lastSyncAt}`
+          : "No fabricated numbers shown. Configure a real endpoint in Settings & Sync to populate live metrics.";
+        subBody.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="rounded-xl bg-slate-900/95 border border-slate-800 p-3.5">
+              <div class="text-slate-400 font-bold">Shopify Link</div>
+              <div class="text-sm font-extrabold mt-1 ${appState.endpoints.shopifyVerified ? "text-emerald-400" : "text-amber-300"}">${escapeHtml(appState.endpoints.shopifyDetail)}</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/95 border border-slate-800 p-3.5">
+              <div class="text-slate-400 font-bold">AI Provider Link</div>
+              <div class="text-sm font-extrabold mt-1 ${appState.endpoints.aiVerified ? "text-emerald-400" : "text-amber-300"}">${escapeHtml(appState.endpoints.aiDetail)}</div>
+            </div>
+            <div class="rounded-xl bg-slate-900/95 border border-slate-800 p-3.5">
+              <div class="text-slate-400 font-bold">Supabase Link</div>
+              <div class="text-sm font-extrabold mt-1 ${appState.endpoints.supabaseVerified ? "text-emerald-400" : "text-amber-300"}">${escapeHtml(appState.endpoints.supabaseDetail)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      subView.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function inspectMinionInSubView(minionId) {
+      currentActiveTab = "minions";
+      const subView = document.getElementById("workspaceSubView");
+      subView.classList.remove("hidden");
+      renderMinionsDetailSubView(minionId);
+      subView.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function renderMinionsDetailSubView(focusedId) {
+      const subTag = document.getElementById("subViewTag");
+      const subTitle = document.getElementById("subViewTitle");
+      const subDesc = document.getElementById("subViewDesc");
+      const subBody = document.getElementById("subViewBody");
+
+      subTag.textContent = "AUTOPILOT 2.0 • 10 SPECIALIZED MINIONS";
+      subTitle.textContent = "Minion Fleet Roster, Progress & Append-Only Work History";
+      subDesc.textContent = "Each minion tracks supervisor, priority, deadline, manual progress, and work history.";
+
+      subBody.innerHTML = `<div class="grid grid-cols-1 lg:grid-cols-2 gap-3">` + appState.minions.map((m, mIdx) => {
+        const isFocused = focusedId === m.id;
+        const histHtml = (m.history || []).slice(-5).reverse().map(h =>
+          `<div class="text-[11px] text-slate-300"><span class="font-mono text-[10px] text-slate-400">${escapeHtml(String(h.timestamp || "").slice(0, 19).replace("T", " "))}</span> — ${escapeHtml(h.note)}</div>`
+        ).join("");
+        return `
+          <div class="rounded-xl bg-slate-900/95 border ${isFocused ? "border-cyan-400 shadow-[0_0_18px_rgba(0,240,255,0.2)]" : "border-slate-800"} p-4 space-y-2.5 text-xs">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-sm font-black text-cyan-300">${escapeHtml(m.id)} &bull; ${escapeHtml(m.name)}</div>
+                <div class="text-[11px] font-bold text-white">${escapeHtml(m.department)}</div>
+                <div class="text-[10px] text-slate-400">Supervisor: ${escapeHtml(m.supervisor)} &bull; Deadline: ${escapeHtml(m.deadline || "TBD")}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded border text-[10px] font-black ${priorityClasses(m.priority)}">${escapeHtml(m.priority)}</span>
+            </div>
+
+            <div class="rounded-lg bg-slate-950/80 border border-slate-800 p-2.5 text-slate-200">
+              <span class="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">Current Assignment</span>
+              ${escapeHtml(m.assignment)}
+            </div>
+
+            <div class="flex items-center gap-2">
+              <label class="text-[11px] text-slate-400 shrink-0">Progress %:</label>
+              <input type="number" min="0" max="100" value="${Number(m.progress) || 0}" onchange="safeInvoke(updateMinionProgress, ${mIdx}, this.value)" class="w-20 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-cyan-200" />
+              <div class="flex-1 h-2 rounded-full bg-slate-950 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-cyan-400 to-indigo-400" style="width: ${Math.min(100, Math.max(0, Number(m.progress) || 0))}%;"></div>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-slate-950/70 border border-slate-800/80 p-2.5 space-y-1">
+              <div class="text-[10px] font-bold uppercase text-indigo-300">Work History Log</div>
+              ${histHtml}
+            </div>
+          </div>
+        `;
+      }).join("") + `</div>`;
+    }
+
+    function updateMinionProgress(index, rawVal) {
+      const m = appState.minions[index];
+      if (!m) return;
+      const nextPct = Math.min(100, Math.max(0, parseInt(rawVal, 10) || 0));
+      m.progress = nextPct;
+      m.history.push({
+        timestamp: new Date().toISOString(),
+        note: `Updated progress to ${nextPct}%`
+      });
+      saveState();
+      renderMinionStrip();
+      renderMinionsDetailSubView(m.id);
+      showToast("Minion Updated", `${m.id} (${m.name}) progress set to ${nextPct}%.`, "cyan");
+    }
+
+    // =========================================================================
+    // DIGITAL PRODUCT, KDP & STOREFRONT ASSET GENERATOR STUDIO ENGINE
+    // =========================================================================
+    const runtimeAssetRegistry = new Map();
+    let inspectedAssetId = null;
+
+    const CRC32_TABLE = (() => {
+      const table = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) {
+          c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        }
+        table[n] = c >>> 0;
+      }
+      return table;
+    })();
+
+    function crc32Bytes(uint8) {
+      let crc = 0xffffffff;
+      for (let i = 0; i < uint8.length; i++) {
+        crc = CRC32_TABLE[(crc ^ uint8[i]) & 0xff] ^ (crc >>> 8);
+      }
+      return (crc ^ 0xffffffff) >>> 0;
+    }
+
+    function buildZipBlob(entries) {
+      const encoder = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const entry of entries) {
+        const nameBytes = encoder.encode(entry.name);
+        const dataBytes = entry.bytes instanceof Uint8Array ? entry.bytes : encoder.encode(String(entry.bytes));
+        const checksum = crc32Bytes(dataBytes);
+
+        const localHeader = new Uint8Array(30 + nameBytes.length);
+        const lv = new DataView(localHeader.buffer);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true);
+        lv.setUint16(8, 0, true);
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x21, true);
+        lv.setUint32(14, checksum, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localHeader.set(nameBytes, 30);
+
+        localParts.push(localHeader, dataBytes);
+
+        const centralHeader = new Uint8Array(46 + nameBytes.length);
+        const cv = new DataView(centralHeader.buffer);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x21, true);
+        cv.setUint32(16, checksum, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralHeader.set(nameBytes, 46);
+
+        centralParts.push(centralHeader);
+        offset += localHeader.length + dataBytes.length;
+      }
+
+      const centralSize = centralParts.reduce((acc, b) => acc + b.length, 0);
+      const eocd = new Uint8Array(22);
+      const ev = new DataView(eocd.buffer);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, centralSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...localParts, ...centralParts, eocd], { type: "application/zip" });
+    }
+
+    function slugifyName(str) {
+      return String(str || "colorpopmart-asset")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 48) || "colorpopmart-asset";
+    }
+
+    function calculateSpineInches(pages, trim) {
+      const safePages = Math.max(24, Number(pages) || 120);
+      const factor = trim === "6x9" ? 0.00225 : 0.0025;
+      return (safePages * factor).toFixed(3);
+    }
+
+    function renderStudioControls() {
+      const cfg = appState.studioConfig;
+      const presetEl = document.getElementById("bundlePresetSelect");
+      const nicheEl = document.getElementById("studioNicheInput");
+      const platEl = document.getElementById("studioPlatformSelect");
+      const trimEl = document.getElementById("studioTrimSelect");
+      const pagesEl = document.getElementById("studioPagesInput");
+      const licEl = document.getElementById("studioLicenseSelect");
+
+      if (presetEl) presetEl.value = cfg.preset || "kdp-launch";
+      if (nicheEl) nicheEl.value = cfg.niche || "";
+      if (platEl) platEl.value = cfg.platform || "Shopify";
+      if (trimEl) trimEl.value = cfg.trim || "6x9";
+      if (pagesEl) pagesEl.value = cfg.pages || 120;
+      if (licEl) licEl.value = cfg.license || "Personal Use";
+
+      const total = appState.generatedAssets.length;
+      const sideBadge = document.getElementById("sidebarAssetCount");
+      const inspBadge = document.getElementById("studioAssetBadge");
+      if (sideBadge) sideBadge.textContent = String(total);
+      if (inspBadge) inspBadge.textContent = String(total);
+
+      const recentEl = document.getElementById("studioRecentAssets");
+      if (!recentEl) return;
+      if (total === 0) {
+        recentEl.innerHTML = `<span>No generated assets yet. Click any generator button above to create a downloadable file.</span>`;
+        return;
+      }
+      recentEl.innerHTML = `<span class="font-bold text-slate-300">Recent Exports:</span>` + appState.generatedAssets.slice(0, 6).map(a =>
+        `<button type="button" onclick="safeInvoke(inspectAssetById, ${jsStringLiteral(a.id)})" class="px-2.5 py-1 rounded-full bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-200 font-bold text-[10px] cursor-pointer">${escapeHtml(a.fileName)}</button>`
+      ).join("");
+    }
+
+    function applyBundlePreset() {
+      const preset = document.getElementById("bundlePresetSelect").value;
+      const presets = {
+        "kdp-launch": {
+          preset: "kdp-launch",
+          niche: "ColorPopMart Pop-Art Habit & Goal Planner",
+          platform: "Amazon KDP",
+          trim: "6x9",
+          pages: 120,
+          license: "Personal Use"
+        },
+        "etsy-planner": {
+          preset: "etsy-planner",
+          niche: "Hyperlinked iPad Daily & Monthly Pop Planner",
+          platform: "Etsy",
+          trim: "8.5x11",
+          pages: 160,
+          license: "Personal Use"
+        },
+        "shopify-bundle": {
+          preset: "shopify-bundle",
+          niche: "ColorPopMart Creator & Reseller Digital Kit",
+          platform: "Shopify",
+          trim: "A4",
+          pages: 96,
+          license: "Commercial Rights"
+        }
+      };
+      appState.studioConfig = { ...appState.studioConfig, ...(presets[preset] || presets["kdp-launch"]) };
+      saveState();
+      renderStudioControls();
+      showToast("Preset Loaded", `Applied ${appState.studioConfig.niche}`, "cyan");
+    }
+
+    function syncStudioConfigFromInputs() {
+      appState.studioConfig = {
+        preset: document.getElementById("bundlePresetSelect").value,
+        niche: (document.getElementById("studioNicheInput").value || "").trim() || "ColorPopMart Digital Kit",
+        platform: document.getElementById("studioPlatformSelect").value,
+        trim: document.getElementById("studioTrimSelect").value,
+        pages: Math.max(24, parseInt(document.getElementById("studioPagesInput").value, 10) || 120),
+        license: document.getElementById("studioLicenseSelect").value
+      };
+      saveState();
+    }
+
+    function buildSimplePdfBlob(titleLines) {
+      const escapedLines = titleLines.map(l => String(l).replace(/[()\\]/g, "\\$&"));
+      const streamBody = [
+        "BT",
+        "/F1 16 Tf",
+        "50 720 Td",
+        `(${escapedLines[0] || "ColorPopMart Document"}) Tj`,
+        "/F1 11 Tf",
+        "0 -26 Td",
+        ...escapedLines.slice(1).map(line => `(${line}) Tj -18 Td`)
+      ].join("\n") + "\nET";
+
+      const objs = [
+        "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+        "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+        "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n",
+        `4 0 obj\n<< /Length ${streamBody.length} >>\nstream\n${streamBody}\nendstream\nendobj\n`,
+        "5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n"
+      ];
+
+      let pdf = "%PDF-1.4\n";
+      const offsets = [0];
+      for (const obj of objs) {
+        offsets.push(pdf.length);
+        pdf += obj;
+      }
+      const xrefStart = pdf.length;
+      pdf += `xref\n0 ${objs.length + 1}\n0000000000 65535 f \n`;
+      for (let i = 1; i < offsets.length; i++) {
+        pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+      }
+      pdf += `trailer\n<< /Size ${objs.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+      return new Blob([pdf], { type: "application/pdf" });
+    }
+
+    async function renderStickerPngBytes(label, accentColor) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, 256, 256);
+
+      ctx.fillStyle = "#0a122e";
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.arc(128, 128, 104, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 24px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("ColorPopMart", 128, 114);
+
+      ctx.fillStyle = accentColor;
+      ctx.font = "bold 20px Inter, sans-serif";
+      ctx.fillText(label, 128, 150);
+
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+      return new Uint8Array(await blob.arrayBuffer());
+    }
+
+    async function renderMockupOrPromoPngBlob(kind, cfg) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = kind === "social-png" ? 1350 : 1080;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, "#040714");
+      grad.addColorStop(0.55, "#111f4d");
+      grad.addColorStop(1, "#2a0e3d");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "#00f0ff";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(36, 36, canvas.width - 72, canvas.height - 72);
+
+      ctx.fillStyle = "#00f0ff";
+      ctx.font = "bold 28px Inter, sans-serif";
+      ctx.fillText("COLORPOPMART AUTOPILOT 2.0", 80, 115);
+
+      ctx.fillStyle = "#facc15";
+      ctx.font = "bold 44px Inter, sans-serif";
+      ctx.fillText(kind === "social-png" ? "LAUNCH PROMO KIT" : "STOREFRONT LISTING MOCKUP", 80, 180);
+
+      ctx.fillStyle = "#0f172a";
+      ctx.strokeStyle = "#ec4899";
+      ctx.lineWidth = 4;
+      ctx.fillRect(110, 235, canvas.width - 220, 520);
+      ctx.strokeRect(110, 235, canvas.width - 220, 520);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 36px Inter, sans-serif";
+      ctx.fillText(cfg.niche.slice(0, 38), 150, 320);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "24px Inter, sans-serif";
+      ctx.fillText(`Platform: ${cfg.platform}  |  Trim: ${cfg.trim}  |  Pages: ${cfg.pages}`, 150, 380);
+      ctx.fillText(`License: ${cfg.license}`, 150, 425);
+
+      ctx.fillStyle = "#22c55e";
+      ctx.fillRect(150, 480, 320, 62);
+      ctx.fillStyle = "#040714";
+      ctx.font = "bold 24px Inter, sans-serif";
+      ctx.fillText("SHOP • SMILE • SAVE", 174, 520);
+
+      return await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    }
+
+    async function generateAsset(kind) {
+      syncStudioConfigFromInputs();
+      const cfg = appState.studioConfig;
+      const slug = slugifyName(cfg.niche);
+      const spine = calculateSpineInches(cfg.pages, cfg.trim);
+      const nowIso = new Date().toISOString();
+
+      let fileName = `${slug}-${kind}.txt`;
+      let mimeType = "text/plain;charset=utf-8";
+      let blob = null;
+      let previewText = "";
+      let dataUrlPreview = "";
+      let department = "Publishing & Digital Products";
+      let minionId = "MIN-09";
+      let requiresApproval = false;
+
+      if (kind === "epub") {
+        department = "Publishing & Digital Products";
+        minionId = "MIN-09";
+        fileName = `${slug}-kindle-epub.zip`;
+        mimeType = "application/zip";
+        const opf = `<?xml version="1.0" encoding="UTF-8"?>\n<package version="3.0" xmlns="http://www.idpf.org/2007/opf">\n  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">\n    <dc:title>${escapeHtml(cfg.niche)}</dc:title>\n    <dc:creator>ColorPopMart</dc:creator>\n    <dc:language>en</dc:language>\n  </metadata>\n  <manifest>\n    <item id="ch1" href="chapter1.xhtml" media-type="application/xhtml+xml"/>\n  </manifest>\n  <spine><itemref idref="ch1"/></spine>\n</package>`;
+        const xhtml = `<?xml version="1.0" encoding="UTF-8"?>\n<html xmlns="http://www.w3.org/1999/xhtml"><head><title>${escapeHtml(cfg.niche)}</title></head><body><h1>${escapeHtml(cfg.niche)}</h1><p>Reflowable Kindle/EPUB source for ${escapeHtml(cfg.platform)} (${cfg.pages} pages equivalent).</p></body></html>`;
+        const mobiSpec = `KINDLE / MOBI CONVERSION SPEC\nTitle: ${cfg.niche}\nPlatform: ${cfg.platform}\nUse Kindle Previewer to compile EPUB/XHTML into KPF/MOBI for Amazon KDP.`;
+        blob = buildZipBlob([
+          { name: "mimetype", bytes: "application/epub+zip" },
+          { name: "OEBPS/content.opf", bytes: opf },
+          { name: "OEBPS/chapter1.xhtml", bytes: xhtml },
+          { name: "KINDLE_MOBI_SPEC.txt", bytes: mobiSpec }
+        ]);
+        previewText = `${opf}\n\n--- MOBI / KINDLE SPEC ---\n${mobiSpec}`;
+      } else if (kind === "kdp-pdf") {
+        department = "Product Studio & Manufacturing";
+        minionId = "MIN-02";
+        fileName = `${slug}-${cfg.trim}-print-interior.pdf`;
+        mimeType = "application/pdf";
+        blob = buildSimplePdfBlob([
+          `ColorPopMart Print-Ready Interior (${cfg.trim})`,
+          `Title: ${cfg.niche}`,
+          `Trim Size: ${cfg.trim} | Bleed: 0.125 in | Pages: ${cfg.pages}`,
+          `Calculated Spine Width: ${spine} in | License: ${cfg.license}`
+        ]);
+        previewText = `Generated Print-Ready PDF (${fileName})\nTrim: ${cfg.trim}\nBleed Margin: 0.125 in\nPage Count: ${cfg.pages}\nCalculated Spine Width: ${spine} inches`;
+      } else if (kind === "kdp-meta") {
+        department = "SEO & Listings";
+        minionId = "MIN-05";
+        fileName = `${slug}-kdp-metadata.json`;
+        mimeType = "application/json";
+        const metaObj = {
+          title: cfg.niche,
+          subtitle: `${cfg.platform} Edition (${cfg.trim}, ${cfg.pages} Pages)`,
+          platform: cfg.platform,
+          trimSize: cfg.trim,
+          spineInches: Number(spine),
+          sevenBackendKeywords: [
+            "colorpopmart planner",
+            "daily goal habit tracker",
+            "pop art journal notebook",
+            "productivity workbook",
+            "gift planner for creators",
+            "structured routine organizer",
+            "actionable planning book"
+          ],
+          categoryCodes: ["BISAC: BUS071000", "BISAC: SELF010000"],
+          aPlusContentCopy: `Designed for ${cfg.niche} on ${cfg.platform} (${cfg.trim}, ${cfg.pages} pages).`
+        };
+        const jsonStr = JSON.stringify(metaObj, null, 2);
+        blob = new Blob([jsonStr], { type: mimeType });
+        previewText = jsonStr;
+      } else if (kind === "audio-script") {
+        department = "Branding & Creative Studio";
+        minionId = "MIN-04";
+        fileName = `${slug}-audiobook-script.txt`;
+        mimeType = "text/plain;charset=utf-8";
+        const script = `[NARRATOR]\nWelcome to ${cfg.niche} by ColorPopMart.\n\n[CHAPTER 1 — OVERVIEW]\nStructured guidance for ${cfg.platform} (${cfg.pages} pages).`;
+        blob = new Blob([script], { type: mimeType });
+        previewText = script;
+      } else if (kind === "planner-pdf") {
+        department = "Publishing & Digital Products";
+        minionId = "MIN-09";
+        fileName = `${slug}-hyperlinked-planner.pdf`;
+        mimeType = "application/pdf";
+        blob = buildSimplePdfBlob([
+          `Hyperlinked Digital Planner (${cfg.trim})`,
+          `Title: ${cfg.niche}`,
+          `Tabs: [Index] [Monthly] [Weekly] [Daily] [Habits] [Notes]`,
+          `Target Platform: ${cfg.platform}`
+        ]);
+        previewText = `Hyperlinked Digital Planner (${fileName})\nTabs: Index, Monthly, Weekly, Daily, Habits, Notes`;
+      } else if (kind === "sticker-zip") {
+        department = "Branding & Creative Studio";
+        minionId = "MIN-04";
+        fileName = `${slug}-goodnotes-stickers.zip`;
+        mimeType = "application/zip";
+        const s1 = await renderStickerPngBytes("POP GOAL", "#00f0ff");
+        const s2 = await renderStickerPngBytes("FOCUS ON", "#ec4899");
+        const s3 = await renderStickerPngBytes("WIN DAY", "#facc15");
+        const sheetReadme = `GoodNotes Sticker Book (${cfg.niche})\nIncludes transparent PNG stickers (256x256).`;
+        blob = buildZipBlob([
+          { name: "stickers/pop-goal.png", bytes: s1 },
+          { name: "stickers/focus-on.png", bytes: s2 },
+          { name: "stickers/win-day.png", bytes: s3 },
+          { name: "STICKER_SHEET_GUIDE.txt", bytes: sheetReadme }
+        ]);
+        previewText = `${sheetReadme}\n- stickers/pop-goal.png (${s1.length} bytes)\n- stickers/focus-on.png (${s2.length} bytes)\n- stickers/win-day.png (${s3.length} bytes)`;
+      } else if (kind === "dynamic-xls") {
+        department = "Finance & Profit Intelligence";
+        minionId = "MIN-08";
+        fileName = `${slug}-tracker-dashboard.xls`;
+        mimeType = "application/vnd.ms-excel";
+        const xlsXml = `<?xml version="1.0"?>\n<?mso-application progid="Excel.Sheet"?>\n<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">\n  <Worksheet ss:Name="Tracker">\n    <Table>\n      <Row><Cell><Data ss:Type="String">Item</Data></Cell><Cell><Data ss:Type="String">Target</Data></Cell><Cell><Data ss:Type="String">Actual</Data></Cell></Row>\n      <Row><Cell><Data ss:Type="String">Pages Planned</Data></Cell><Cell><Data ss:Type="Number">${cfg.pages}</Data></Cell><Cell><Data ss:Type="Number">${cfg.pages}</Data></Cell></Row>\n    </Table>\n  </Worksheet>\n</Workbook>`;
+        blob = new Blob([xlsXml], { type: mimeType });
+        previewText = xlsXml;
+      } else if (kind === "notion-kit") {
+        department = "Product Research & Development";
+        minionId = "MIN-01";
+        fileName = `${slug}-notion-trello-template.md`;
+        mimeType = "text/markdown;charset=utf-8";
+        const md = `# ${cfg.niche} — Notion & Trello Import Template\n\n- Backlog\n- Active Sprint\n- Review & QA\n- Published (${cfg.platform})\n\nCSV:\nTitle,Stage\n"${cfg.niche.replace(/"/g, '""')}","Active Sprint"`;
+        blob = new Blob([md], { type: mimeType });
+        previewText = md;
+      } else if (kind === "mockup-png" || kind === "social-png") {
+        department = "Branding & Creative Studio";
+        minionId = "MIN-04";
+        fileName = `${slug}-${kind}.png`;
+        mimeType = "image/png";
+        blob = await renderMockupOrPromoPngBlob(kind, cfg);
+        previewText = `Generated ${fileName} (${blob.size} bytes) for ${cfg.platform}.`;
+        dataUrlPreview = await new Promise(resolve => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ""));
+          reader.readAsDataURL(blob);
+        });
+      } else if (kind === "vector-svg") {
+        department = "Branding & Creative Studio";
+        minionId = "MIN-04";
+        fileName = `${slug}-vector-badge.svg`;
+        mimeType = "image/svg+xml";
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">\n  <rect width="400" height="400" rx="36" fill="#0a122e" stroke="#00f0ff" stroke-width="8"/>\n  <text x="200" y="175" text-anchor="middle" fill="#facc15" font-family="sans-serif" font-size="26" font-weight="bold">ColorPopMart</text>\n  <text x="200" y="210" text-anchor="middle" fill="#00f0ff" font-family="sans-serif" font-size="16">${escapeHtml(cfg.trim)} EDITION</text>\n  <text x="200" y="315" text-anchor="middle" fill="#f8fafc" font-family="sans-serif" font-size="15">Shop • Smile • Save</text>\n</svg>`;
+        blob = new Blob([svg], { type: mimeType });
+        previewText = svg;
+      } else if (kind === "brand-guide") {
+        department = "Branding & Creative Studio";
+        minionId = "MIN-04";
+        fileName = `${slug}-brand-style-guide.md`;
+        mimeType = "text/markdown;charset=utf-8";
+        const guide = `# ColorPopMart Brand Style Guide\n\n- Deep Navy: #040714 / #0a122e\n- Neon Cyan: #00f0ff\n- Pop Pink: #ec4899\n- Crown Gold: #facc15\n- Tagline: Shop • Smile • Save`;
+        blob = new Blob([guide], { type: mimeType });
+        previewText = guide;
+      } else if (kind === "listing-copy") {
+        department = "SEO & Listings";
+        minionId = "MIN-05";
+        requiresApproval = true;
+        fileName = `${slug}-${slugifyName(cfg.platform)}-listing.md`;
+        mimeType = "text/markdown;charset=utf-8";
+        const copy = `# ${cfg.niche} (${cfg.platform})\n\nFormat: ${cfg.trim} | Pages: ${cfg.pages} | License: ${cfg.license}\n\nReady for owner review before publishing.`;
+        blob = new Blob([copy], { type: mimeType });
+        previewText = copy;
+      } else if (kind === "plr-license") {
+        department = "Human Resources & Agent Management";
+        minionId = "MIN-10";
+        requiresApproval = cfg.license !== "Personal Use";
+        fileName = `${slug}-license-agreement.txt`;
+        mimeType = "text/plain;charset=utf-8";
+        const licText = `COLORPOPMART LICENSE AGREEMENT\nProduct: ${cfg.niche}\nSelected License Tier: ${cfg.license}\n\nSubject to Owner Approval and platform terms before commercial/PLR distribution.`;
+        blob = new Blob([licText], { type: mimeType });
+        previewText = licText;
+      } else if (kind === "master-zip") {
+        department = "Publishing & Digital Products";
+        minionId = "MIN-09";
+        requiresApproval = true;
+        fileName = `${slug}-complete-bundle.zip`;
+        mimeType = "application/zip";
+        const readme = `ColorPopMart Master Bundle: ${cfg.niche}\nPlatform: ${cfg.platform} | Trim: ${cfg.trim} | Pages: ${cfg.pages} | License: ${cfg.license}`;
+        const csvMeta = `Title,Platform,Trim,Pages,License\n"${cfg.niche.replace(/"/g, '""')}","${cfg.platform}","${cfg.trim}",${cfg.pages},"${cfg.license}"`;
+        const svgBadge = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#0a122e"/><text x="100" y="105" text-anchor="middle" fill="#00f0ff" font-size="18">ColorPopMart</text></svg>`;
+        blob = buildZipBlob([
+          { name: "README.txt", bytes: readme },
+          { name: "metadata/listing-summary.csv", bytes: csvMeta },
+          { name: "graphics/badge.svg", bytes: svgBadge }
+        ]);
+        previewText = `${readme}\n\nBundle Contents:\n- README.txt\n- metadata/listing-summary.csv\n- graphics/badge.svg`;
+      }
+
+      if (!blob) {
+        showToast("Asset Error", "Unable to build asset blob for requested format.", "gold");
+        return;
+      }
+
+      const assetId = "AST-" + Math.floor(10000 + Math.random() * 90000);
+      runtimeAssetRegistry.set(assetId, { blob, fileName });
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+
+      const record = {
+        id: assetId,
+        kind,
+        fileName,
+        mimeType,
+        sizeBytes: blob.size,
+        department,
+        minionId,
+        createdAt: nowIso,
+        previewText,
+        dataUrlPreview
+      };
+
+      appState.generatedAssets.unshift(record);
+      appState.generatedAssets = appState.generatedAssets.slice(0, 25);
+
+      const minion = appState.minions.find(m => m.id === minionId);
+      if (minion) {
+        minion.history.push({
+          timestamp: nowIso,
+          note: `Generated asset ${fileName} (${blob.size} bytes)`
+        });
+      }
+
+      const taskId = "gid://shopify/Metaobject/" + Math.floor(696680000000 + Math.random() * 999999);
+      appState.tasks.unshift({
+        id: taskId,
+        title: `Review generated asset: ${fileName}`,
+        department,
+        minionId,
+        priority: "MEDIUM",
+        status: requiresApproval ? "Awaiting Owner Approval" : "Queued",
+        deadline: cfg.trim,
+        createdAt: nowIso
+      });
+
+      if (requiresApproval) {
+        appState.approvals.unshift({
+          id: "gid://shopify/Metaobject/" + Math.floor(696590000000 + Math.random() * 999999),
+          linkedTaskId: taskId,
+          category: cfg.license !== "Personal Use" ? "Commercial / PLR License" : "Publishing Changes",
+          title: `Approve publishing/distribution of ${fileName}`,
+          department,
+          requestedBy: `${minionId} (${minion ? minion.name : "Minion"})`,
+          details: `License mode: ${cfg.license} on ${cfg.platform}. Requires Owner Approval before publishing.`,
+          decision: "Pending",
+          requestedAt: nowIso,
+          decidedAt: ""
+        });
+      }
+
+      saveState();
+      renderDashboard();
+      showToast("Asset Generated", `${fileName} (${blob.size} bytes) downloaded.`, "green");
+    }
+
+    function openAssetInspectorModal() {
+      closeModals();
+      renderAssetInspector();
+      const modal = document.getElementById("assetInspectorModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function inspectAssetById(id) {
+      inspectedAssetId = id;
+      openAssetInspectorModal();
+    }
+
+    function renderAssetInspector() {
+      const listEl = document.getElementById("assetHistoryList");
+      const titleEl = document.getElementById("assetPreviewTitle");
+      const bodyEl = document.getElementById("assetPreviewBody");
+      const dlBtn = document.getElementById("assetPreviewDownloadBtn");
+
+      if (appState.generatedAssets.length === 0) {
+        listEl.innerHTML = `<div class="rounded-xl bg-slate-900/80 border border-slate-800 p-3 text-xs text-slate-400">No generated assets in history yet.</div>`;
+        titleEl.textContent = "No asset selected";
+        bodyEl.textContent = "Generate a file in Asset Studio to inspect its contents.";
+        dlBtn.classList.add("hidden");
+        return;
+      }
+
+      if (!inspectedAssetId || !appState.generatedAssets.some(a => a.id === inspectedAssetId)) {
+        inspectedAssetId = appState.generatedAssets[0].id;
+      }
+
+      listEl.innerHTML = appState.generatedAssets.map(a => `
+        <div onclick="safeInvoke(selectAssetPreview, ${jsStringLiteral(a.id)})" class="rounded-xl p-3 border cursor-pointer transition ${a.id === inspectedAssetId ? "bg-fuchsia-950/50 border-fuchsia-400" : "bg-slate-900/90 border-slate-800 hover:border-cyan-500/40"}">
+          <div class="text-xs font-extrabold text-white truncate">${escapeHtml(a.fileName)}</div>
+          <div class="text-[10px] text-cyan-300 mt-0.5">${escapeHtml(a.id)} &bull; ${Number(a.sizeBytes) || 0} bytes &bull; ${escapeHtml(a.minionId)}</div>
+          <div class="text-[10px] text-slate-400 mt-0.5">${escapeHtml(String(a.createdAt || "").slice(0, 19).replace("T", " "))}</div>
+        </div>
+      `).join("");
+
+      const active = appState.generatedAssets.find(a => a.id === inspectedAssetId);
+      if (!active) return;
+
+      titleEl.textContent = `${active.fileName} (${active.mimeType})`;
+      if (active.dataUrlPreview) {
+        bodyEl.innerHTML = `<img src="${escapeHtml(active.dataUrlPreview)}" alt="${escapeHtml(active.fileName)}" class="max-w-full h-auto rounded-lg border border-slate-700 mb-2" /><div>${escapeHtml(active.previewText)}</div>`;
+      } else {
+        bodyEl.textContent = active.previewText || "";
+      }
+
+      if (runtimeAssetRegistry.has(active.id)) {
+        dlBtn.classList.remove("hidden");
+      } else {
+        dlBtn.classList.add("hidden");
+      }
+    }
+
+    function selectAssetPreview(id) {
+      inspectedAssetId = id;
+      renderAssetInspector();
+    }
+
+    function downloadInspectedAsset() {
+      const entry = runtimeAssetRegistry.get(inspectedAssetId);
+      if (!entry) {
+        showToast("Re-generate Required", "Session file blob is no longer in memory; generate again to download.", "gold");
+        return;
+      }
+      const url = URL.createObjectURL(entry.blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = entry.fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function closeModals() {
+      ["bossModal", "tasksModal", "approvalModal", "jsonModal", "setupModal", "missionModal", "assetInspectorModal"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add("hidden");
+          el.classList.remove("flex");
+        }
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") safeInvoke(closeModals);
+    });
+
+    // Initial render
+    safeInvoke(populateDepartmentSelects, AUTOPILOT_DEPARTMENTS[0].name);
+    safeInvoke(renderDashboard);
+  </script>
+</body>
+</html>
