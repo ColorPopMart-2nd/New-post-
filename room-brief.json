@@ -1,0 +1,80 @@
+{
+  "schema": "game-room.room-brief.v1",
+  "roomId": "colorpopmart-ai-business-factory-hq",
+  "family": "custom",
+  "purpose": "An interactive executive and production headquarters for ColorPopMart's AI Business Factory, organized as five navigable command zones around a central Boss AI hologram.",
+  "runtimeSurface": "Browser-based interactive 3D environment; runtime engine and deployment target remain to be selected and verified.",
+  "boundsMeters": [
+    18,
+    14,
+    6
+  ],
+  "hero": {
+    "id": "boss-ai-hologram",
+    "role": "Central executive intelligence focal point and navigation anchor",
+    "reservedBoundsMeters": [
+      3.2,
+      3.2,
+      3.8
+    ]
+  },
+  "symmetry": {
+    "mode": "bilateral",
+    "order": 2,
+    "appliesTo": [
+      "architecture",
+      "barriers",
+      "circulation",
+      "repeatedProps"
+    ],
+    "exceptions": [
+      "Five command-zone identities use distinct accent lighting and signage; their paired placements remain mirrored across the central axis."
+    ]
+  },
+  "circulation": {
+    "description": "A clear 1.8 m minimum circulation loop connects the south arrival, central Boss AI hub, five command zones, showroom, and executive approval chamber. Equipment bays remain outside the central hero reserve.",
+    "minimumClearanceMeters": 1.8
+  },
+  "productionCamera": {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "location": [
+      0,
+      -12,
+      8
+    ],
+    "target": [
+      0,
+      0,
+      2.7
+    ],
+    "verticalFovDegrees": 58
+  },
+  "performanceBudget": {
+    "maxSceneTriangles": 1800000,
+    "maxVLowBytes": 45000000,
+    "maxHighTextureBytes": 350000000
+  },
+  "creditBudget": {
+    "maximumCredits": 0,
+    "approvalRequired": true
+  },
+  "environment": {
+    "type": "none",
+    "identity": "",
+    "source": "",
+    "assignmentKey": ""
+  },
+  "artifacts": {
+    "floorPlan": "plans/floor-plan-from-geometry.png",
+    "reflectedCeilingPlan": "plans/reflected-ceiling-from-geometry.png",
+    "planMetadata": "plan-metadata.json",
+    "wallElevations": [
+      "plans/wall-elevations.pdf"
+    ],
+    "visualTarget": "renders/visual-target.png",
+    "openingContactSheet": "masks/opening-contact-sheet.png"
+  }
+}

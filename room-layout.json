@@ -1,0 +1,785 @@
+{
+  "schema": "game-room.layout.v1",
+  "roomId": "colorpopmart-ai-business-factory-hq",
+  "units": "meters",
+  "surfaces": [
+    {
+      "id": "floor-main",
+      "kind": "floor",
+      "dimensionsMeters": [
+        18,
+        14,
+        0.25
+      ],
+      "location": [
+        0,
+        0,
+        -0.125
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "baseColor": [
+          0.045,
+          0.06,
+          0.085,
+          1
+        ],
+        "metallic": 0.72,
+        "roughness": 0.32
+      }
+    },
+    {
+      "id": "wall-south",
+      "kind": "wall",
+      "dimensionsMeters": [
+        18,
+        0.3,
+        6
+      ],
+      "location": [
+        0,
+        -7,
+        3
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "baseColor": [
+          0.025,
+          0.035,
+          0.055,
+          1
+        ],
+        "metallic": 0.68,
+        "roughness": 0.38
+      }
+    },
+    {
+      "id": "wall-north",
+      "kind": "wall",
+      "dimensionsMeters": [
+        18,
+        0.3,
+        6
+      ],
+      "location": [
+        0,
+        7,
+        3
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "baseColor": [
+          0.025,
+          0.035,
+          0.055,
+          1
+        ],
+        "metallic": 0.68,
+        "roughness": 0.38
+      }
+    },
+    {
+      "id": "wall-west",
+      "kind": "wall",
+      "dimensionsMeters": [
+        0.3,
+        14,
+        6
+      ],
+      "location": [
+        -9,
+        0,
+        3
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "baseColor": [
+          0.025,
+          0.035,
+          0.055,
+          1
+        ],
+        "metallic": 0.68,
+        "roughness": 0.38
+      }
+    },
+    {
+      "id": "wall-east",
+      "kind": "wall",
+      "dimensionsMeters": [
+        0.3,
+        14,
+        6
+      ],
+      "location": [
+        9,
+        0,
+        3
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "baseColor": [
+          0.025,
+          0.035,
+          0.055,
+          1
+        ],
+        "metallic": 0.68,
+        "roughness": 0.38
+      }
+    },
+    {
+      "id": "ceiling-main",
+      "kind": "ceiling",
+      "dimensionsMeters": [
+        18,
+        14,
+        0.3
+      ],
+      "location": [
+        0,
+        0,
+        6.15
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "material": {
+        "baseColor": [
+          0.018,
+          0.025,
+          0.04,
+          1
+        ],
+        "metallic": 0.7,
+        "roughness": 0.42
+      }
+    }
+  ],
+  "instances": [
+    {
+      "id": "machine-01",
+      "assetId": "production-machine",
+      "location": [
+        -6,
+        -1.8,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "machine-02",
+      "assetId": "production-machine",
+      "location": [
+        -6,
+        1.0,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "machine-03",
+      "assetId": "production-machine",
+      "location": [
+        -6,
+        3.8,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "machine-04",
+      "assetId": "production-machine",
+      "location": [
+        -6,
+        5.6,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "machine-05",
+      "assetId": "production-machine",
+      "location": [
+        6,
+        -1.8,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "machine-06",
+      "assetId": "production-machine",
+      "location": [
+        6,
+        1.0,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "machine-07",
+      "assetId": "production-machine",
+      "location": [
+        6,
+        3.8,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "machine-08",
+      "assetId": "production-machine",
+      "location": [
+        6,
+        5.6,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "agent-station-01",
+      "assetId": "agent-workstation",
+      "location": [
+        -3.8,
+        -4.7,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "agent-station-02",
+      "assetId": "agent-workstation",
+      "location": [
+        -3.8,
+        -3.0,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "agent-station-03",
+      "assetId": "agent-workstation",
+      "location": [
+        -3.8,
+        -1.3,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "agent-station-04",
+      "assetId": "agent-workstation",
+      "location": [
+        -3.8,
+        0.4,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "agent-station-05",
+      "assetId": "agent-workstation",
+      "location": [
+        -3.8,
+        2.1,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "agent-station-06",
+      "assetId": "agent-workstation",
+      "location": [
+        -3.8,
+        3.8,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "agent-station-07",
+      "assetId": "agent-workstation",
+      "location": [
+        3.8,
+        -4.7,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "agent-station-08",
+      "assetId": "agent-workstation",
+      "location": [
+        3.8,
+        -3.0,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "agent-station-09",
+      "assetId": "agent-workstation",
+      "location": [
+        3.8,
+        -1.3,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "agent-station-10",
+      "assetId": "agent-workstation",
+      "location": [
+        3.8,
+        0.4,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "agent-station-11",
+      "assetId": "agent-workstation",
+      "location": [
+        3.8,
+        2.1,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "agent-station-12",
+      "assetId": "agent-workstation",
+      "location": [
+        3.8,
+        3.8,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "boss-ai-central",
+      "assetId": "boss-ai-hologram",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "showroom-plinth-01",
+      "assetId": "product-display-plinth",
+      "location": [
+        -2.2,
+        5.1,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "showroom-plinth-02",
+      "assetId": "product-display-plinth",
+      "location": [
+        2.2,
+        5.1,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "showroom-plinth-03",
+      "assetId": "product-display-plinth",
+      "location": [
+        -2.2,
+        3.4,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "showroom-plinth-04",
+      "assetId": "product-display-plinth",
+      "location": [
+        2.2,
+        3.4,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "approval-console-01",
+      "assetId": "approval-console",
+      "location": [
+        5.4,
+        -4.8,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        180
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "zone-pylon-01",
+      "assetId": "zone-wayfinding-pylon",
+      "location": [
+        0,
+        -5.5,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "zone-pylon-02",
+      "assetId": "zone-wayfinding-pylon",
+      "location": [
+        -7.2,
+        0,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "zone-pylon-03",
+      "assetId": "zone-wayfinding-pylon",
+      "location": [
+        7.2,
+        0,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "zone-pylon-04",
+      "assetId": "zone-wayfinding-pylon",
+      "location": [
+        -3.4,
+        5.5,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "zone-pylon-05",
+      "assetId": "zone-wayfinding-pylon",
+      "location": [
+        3.4,
+        5.5,
+        0
+      ],
+      "rotationDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "productionCamera": {
+    "location": [
+      0,
+      -12,
+      8
+    ],
+    "target": [
+      0,
+      0,
+      2.7
+    ],
+    "verticalFovDegrees": 58
+  }
+}

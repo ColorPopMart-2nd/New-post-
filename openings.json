@@ -1,0 +1,22 @@
+{
+  "schema": "game-room.opening-schedule.v1",
+  "roomId": "colorpopmart-ai-business-factory-hq",
+  "primaryArrival": {
+    "openingId": "primary-arrival-south",
+    "exception": ""
+  },
+  "openings": [
+    {
+      "id": "primary-arrival-south",
+      "kind": "door",
+      "wall": "wall-south",
+      "widthMeters": 3.2,
+      "heightMeters": 3.4,
+      "thresholdMeters": 0,
+      "mask": "masks/primary-arrival-mask.png",
+      "cutter": "masks/primary-arrival-cutter.json",
+      "destination": "Exterior arrival apron leading directly into the central CEO Bridge / Boss AI hub.",
+      "approved": false
+    }
+  ]
+}

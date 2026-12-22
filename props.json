@@ -1,0 +1,207 @@
+{
+  "schema": "game-room.prop-manifest.v1",
+  "roomId": "colorpopmart-ai-business-factory-hq",
+  "generation": {
+    "provider": "meshy",
+    "apiModel": "meshy-5",
+    "pricingSource": "https://docs.meshy.ai/en/api/pricing",
+    "pricingVerifiedAt": "",
+    "creditsPerTexturedTask": 15,
+    "hardCreditCeiling": 0,
+    "maxChargedAttemptsPerAsset": 2
+  },
+  "assets": [
+    {
+      "id": "boss-ai-hologram",
+      "function": "Central executive AI focal object and room navigation anchor",
+      "class": "hero",
+      "description": "A freestanding circular holographic emitter with a readable, complete base, vertical light cage, and central abstract AI orb; no floating unsupported parts.",
+      "dimensionsMeters": [
+        2.4,
+        2.4,
+        3.4
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "positive-y",
+      "intendedInstances": 1,
+      "image": {
+        "prompt": "One isolated, complete futuristic holographic command emitter, circular engineered base, full-height transparent light cage, abstract luminous AI orb, visible rear construction and supports, three-quarter studio view, neutral lighting, plain background, no room, no people, no text, no crop, no watermark.",
+        "generator": "OpenAI ImageGen (planned; not yet generated)",
+        "model": "not generated",
+        "source": "images/boss-ai-hologram-reference.png",
+        "approved": false,
+        "approvedBy": ""
+      },
+      "targetPolycount": 45000,
+      "texturePrompt": "Dark titanium, brushed gunmetal, restrained emissive cyan/blue and emerald accents, physically plausible seams and service panels; no text or logos.",
+      "rejectionCriteria": [
+        "unsupported floating geometry",
+        "cropped silhouette",
+        "unreadable rear construction",
+        "base narrower than upper assembly"
+      ],
+      "attempts": [],
+      "acceptedMesh": null
+    },
+    {
+      "id": "production-machine",
+      "function": "Reusable modular production machine for the eight factory bays",
+      "class": "reusable",
+      "description": "A compact industrial automation station with a solid floor base, serviceable front face, enclosed moving assembly, and visible maintenance access.",
+      "dimensionsMeters": [
+        1.7,
+        1.5,
+        2.2
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "positive-y",
+      "intendedInstances": 8,
+      "image": {
+        "prompt": "One isolated modular futuristic production machine, full uncropped silhouette, complete base and rear housing, serviceable front panel, enclosed mechanical assembly, physically plausible supports, three-quarter studio view, neutral lighting, plain background, no room, no people, no text, no watermark.",
+        "generator": "OpenAI ImageGen (planned; not yet generated)",
+        "model": "not generated",
+        "source": "images/production-machine-reference.png",
+        "approved": false,
+        "approvedBy": ""
+      },
+      "targetPolycount": 28000,
+      "texturePrompt": "Dark titanium, brushed gunmetal, restrained emissive cyan/blue and emerald accents, physically plausible seams and service panels; no text or logos.",
+      "rejectionCriteria": [
+        "missing support base",
+        "open or fused mechanical parts",
+        "unreadable front",
+        "impossible unsupported overhangs"
+      ],
+      "attempts": [],
+      "acceptedMesh": null
+    },
+    {
+      "id": "agent-workstation",
+      "function": "Twelve repeatable AI agent operator stations",
+      "class": "reusable",
+      "description": "A compact workstation pod with integrated desk, upright display housing, seat clearance, and cable-managed pedestal.",
+      "dimensionsMeters": [
+        1.4,
+        1.2,
+        1.6
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "positive-y",
+      "intendedInstances": 12,
+      "image": {
+        "prompt": "One isolated futuristic AI agent workstation pod, integrated desk and upright display housing, complete pedestal and cable-managed base, clear chair approach, full silhouette and visible back, three-quarter studio view, neutral lighting, plain background, no room, no people, no text, no watermark.",
+        "generator": "OpenAI ImageGen (planned; not yet generated)",
+        "model": "not generated",
+        "source": "images/agent-workstation-reference.png",
+        "approved": false,
+        "approvedBy": ""
+      },
+      "targetPolycount": 18000,
+      "texturePrompt": "Dark titanium, brushed gunmetal, restrained emissive cyan/blue and emerald accents, physically plausible seams and service panels; no text or logos.",
+      "rejectionCriteria": [
+        "missing floor contact",
+        "screen fused into desk",
+        "blocked approach clearance",
+        "ambiguous front/back"
+      ],
+      "attempts": [],
+      "acceptedMesh": null
+    },
+    {
+      "id": "product-display-plinth",
+      "function": "Showroom plinth for featured ColorPopMart products",
+      "class": "reusable",
+      "description": "A low, stable, modular product presentation plinth with a broad top and concealed base lighting.",
+      "dimensionsMeters": [
+        1.2,
+        1.2,
+        0.85
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "positive-y",
+      "intendedInstances": 4,
+      "image": {
+        "prompt": "One isolated premium futuristic product showroom plinth, broad stable top, complete low pedestal, restrained edge lighting, full silhouette, three-quarter studio view, neutral lighting, plain background, no product, no room, no text, no watermark.",
+        "generator": "OpenAI ImageGen (planned; not yet generated)",
+        "model": "not generated",
+        "source": "images/product-display-plinth-reference.png",
+        "approved": false,
+        "approvedBy": ""
+      },
+      "targetPolycount": 9000,
+      "texturePrompt": "Dark titanium, brushed gunmetal, restrained emissive cyan/blue and emerald accents, physically plausible seams and service panels; no text or logos.",
+      "rejectionCriteria": [
+        "unstable narrow base",
+        "cropped silhouette",
+        "floating light strips",
+        "excessive ornament"
+      ],
+      "attempts": [],
+      "acceptedMesh": null
+    },
+    {
+      "id": "approval-console",
+      "function": "Executive approval chamber control console",
+      "class": "reusable",
+      "description": "A single executive console with a broad support footprint, clear operator side, and restrained status-light strip.",
+      "dimensionsMeters": [
+        2.0,
+        0.9,
+        1.2
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "positive-y",
+      "intendedInstances": 1,
+      "image": {
+        "prompt": "One isolated executive approval chamber console, broad stable base, clear operator side, angled control surface, restrained status-light strip, complete rear and underside, three-quarter studio view, neutral lighting, plain background, no room, no people, no text, no watermark.",
+        "generator": "OpenAI ImageGen (planned; not yet generated)",
+        "model": "not generated",
+        "source": "images/approval-console-reference.png",
+        "approved": false,
+        "approvedBy": ""
+      },
+      "targetPolycount": 14000,
+      "texturePrompt": "Dark titanium, brushed gunmetal, restrained emissive cyan/blue and emerald accents, physically plausible seams and service panels; no text or logos.",
+      "rejectionCriteria": [
+        "no clear operator side",
+        "unstable support",
+        "unreadable control surface",
+        "floating components"
+      ],
+      "attempts": [],
+      "acceptedMesh": null
+    },
+    {
+      "id": "zone-wayfinding-pylon",
+      "function": "Five command-zone wayfinding pylons",
+      "class": "reusable",
+      "description": "A slim freestanding navigation pylon with a solid weighted base and a blank, readable vertical display surface.",
+      "dimensionsMeters": [
+        0.45,
+        0.45,
+        2.4
+      ],
+      "attachmentFace": "floor",
+      "semanticFront": "positive-y",
+      "intendedInstances": 5,
+      "image": {
+        "prompt": "One isolated slim futuristic wayfinding pylon, weighted floor base, blank vertical display panel, complete rear and supports, clean silhouette, three-quarter studio view, neutral lighting, plain background, no room, no people, no text, no watermark.",
+        "generator": "OpenAI ImageGen (planned; not yet generated)",
+        "model": "not generated",
+        "source": "images/zone-wayfinding-pylon-reference.png",
+        "approved": false,
+        "approvedBy": ""
+      },
+      "targetPolycount": 7000,
+      "texturePrompt": "Dark titanium, brushed gunmetal, restrained emissive cyan/blue and emerald accents, physically plausible seams and service panels; no text or logos.",
+      "rejectionCriteria": [
+        "missing weighted base",
+        "panel fused to background",
+        "cropped top",
+        "ambiguous mounting"
+      ],
+      "attempts": [],
+      "acceptedMesh": null
+    }
+  ]
+}
